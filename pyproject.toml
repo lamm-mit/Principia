@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "principia-discovery"
+version = "0.1.0"
+description = "PRINCIPIA: Open-Ended Compositional Scientific Discovery World with Lean 4 Verification, Continuum Multiphysics PDEs, and Gemma-4 Dual-LoRA Self-Evolution"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Markus J. Buehler", email = "mbuehler@mit.edu"},
+]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "sympy>=1.12",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+torch = [
+  "torch>=2.3",
+  "transformers>=4.48",
+  "safetensors>=0.4",
+]
+jax = [
+  "jax>=0.4.28",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+principia = "principia.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["principia*"]

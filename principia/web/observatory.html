@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PRINCIPIA Observatory — Compositional Discovery & Dual-LoRA Evolution</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #070b14; --panel: #0f172a; --border: #1e293b;
+      --fg: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, sans-serif; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--border); }
+    .badge { font-family: ui-monospace, monospace; font-size: 12px; padding: 4px 10px; border-radius: 6px; background: #1e293b; color: #38bdf8; }
+    main { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; padding: 14px 20px; height: calc(100vh - 60px); }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .card-hdr { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    #mapCanvas { width: 100%; flex: 1; display: block; cursor: grab; }
+    .side-scroll { padding: 12px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .reg-item { padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: #090e1a; font-size: 12px; }
+    .pill { display: inline-block; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 11px; margin-right: 4px; }
+    .pill-green { background: #14532d; color: #bbf7d0; }
+    .pill-yellow { background: #713f12; color: #fef08a; }
+    .pill-gold { background: #78350f; color: #fde68a; }
+    button { background: #1e293b; color: var(--fg); border: 1px solid #334155; border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>PRINCIPIA: Odyssey of Laws</strong>
+      <span style="color:var(--muted); font-size:13px; margin-left:10px;">FormalGen String Diagrams · Lean 4.36 Kernel · Gemma-4-E4B Dual-LoRA</span>
+    </div>
+    <div id="topStats" class="badge">Loading trace...</div>
+  </header>
+  <main>
+    <div class="card">
+      <div class="card-hdr">
+        <span>5-Frontier Archipelago & Active Guilds</span>
+        <div>
+          <button onclick="setCam(500,280,1.0)">Full Map</button>
+          <button onclick="setCam(195,305,2.4)">Academy</button>
+          <button onclick="setCam(470,425,2.4)">Magma Rift</button>
+          <button onclick="setCam(485,145,2.4)">Prism Caves</button>
+          <button onclick="setCam(775,410,2.4)">Piezo Peaks</button>
+          <button onclick="setCam(800,165,2.4)">Horizon Collider</button>
+        </div>
+      </div>
+      <canvas id="mapCanvas"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-hdr">
+        <span>Accepted Royal Academy Registry (Lean 4 ∩ 2D PDE)</span>
+        <span id="regCount" style="color:var(--muted); font-family:monospace;">0 items</span>
+      </div>
+      <div id="regList" class="side-scroll"></div>
+    </div>
+  </main>
+  <script>
+    const canvas = document.getElementById("mapCanvas");
+    const ctx = canvas.getContext("2d");
+    let cam = { x: 500, y: 280, z: 1.0, tx: 500, ty: 280, tz: 1.0 };
+    let tick = 0;
+    let traceData = null;
+
+    function setCam(x, y, z) { cam.tx = x; cam.ty = y; cam.tz = z; }
+
+    async function loadTrace() {
+      try {
+        const res = await fetch("/api/trace");
+        traceData = await res.json();
+        if (traceData && traceData.final_summary) {
+          const s = traceData.final_summary;
+          const p = traceData.final_lora_phylogeny || {};
+          document.getElementById("topStats").textContent =
+            `Era ${s.era}/5 · Collider=${s.horizon_collider_ignited} · R_d=${s.discovery_reproduction_Rd} · Lean=${s.total_lean_passes}/${s.total_lean_checks} · N_eff=${p.n_eff_weights || 0}/${traceData.n_players}`;
+          const entries = Object.values(traceData.accepted_registry || {});
+          document.getElementById("regCount").textContent = `${entries.length} verified`;
+          const list = document.getElementById("regList");
+          list.innerHTML = entries.reverse().map(r => {
+            const mapsHtml = (r.comp.maps || []).map(m => {
+              const cls = m.provenance_color === "green" ? "pill-green" : m.provenance_color === "pale_yellow" ? "pill-yellow" : "pill-gold";
+              return `<span class="pill ${cls}">${m.name}</span>`;
+            }).join("");
+            const pde = r.pde_outcome ? `<div>PDE Metric: <b>${r.pde_outcome.simulated_pde_metric}</b> (Prior R²=${r.pde_outcome.r2_uncoupled_prior})</div>` : "";
+            return `<div class="reg-item">
+              <div style="font-weight:600; margin-bottom:4px;">${r.comp.name}</div>
+              <div style="color:var(--muted); margin-bottom:6px;">Author: ${r.comp.creator_id} · Hash: ${r.lean_hash.slice(0,10)}</div>
+              <div style="margin-bottom:6px;">${mapsHtml}</div>
+              ${pde}
+            </div>`;
+          }).join("");
+        }
+      } catch (e) {}
+    }
+    loadTrace();
+
+    const ZONES = [
+      { name: "Cradle Valley & Academy", x: 195, y: 305, r: 115, col: "#22c55e" },
+      { name: "Boiling Magma Rift", x: 470, y: 425, r: 100, col: "#f97316" },
+      { name: "Prism Crystal Caverns", x: 485, y: 145, r: 100, col: "#38bdf8" },
+      { name: "Thunderhead Piezo Peaks", x: 775, y: 410, r: 100, col: "#eab308" },
+      { name: "Apex Horizon Collider", x: 800, y: 165, r: 110, col: "#a855f7" }
+    ];
+
+    function draw() {
+      tick++;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      cam.x += (cam.tx - cam.x) * 0.12;
+      cam.y += (cam.ty - cam.y) * 0.12;
+      cam.z += (cam.tz - cam.z) * 0.12;
+
+      ctx.save();
+      ctx.fillStyle = "#06101f";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const scale = Math.min(canvas.width / (1000 / cam.z), canvas.height / (560 / cam.z));
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.scale(scale, scale);
+      ctx.translate(-cam.x, -cam.y);
+
+      const links = [[195,305,470,425,"#38bdf8"],[195,305,485,145,"#22d3ee"],[470,425,775,410,"#fbbf24"],[485,145,800,165,"#c084fc"],[775,410,800,165,"#c084fc"]];
+      for (const [x1,y1,x2,y2,c] of links) {
+        ctx.strokeStyle = c; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+      }
+      for (const z of ZONES) {
+        ctx.fillStyle = z.col + "33";
+        ctx.strokeStyle = z.col; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(z.x, z.y, z.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(z.name, z.x, z.y - z.r + 18);
+      }
+      for (let i = 0; i < 160; i++) {
+        const z = ZONES[i % 5];
+        const a = tick * 0.02 + i * 1.9;
+        const rad = 16 + (i % 9) * 8;
+        ctx.fillStyle = ["#38bdf8","#f59e0b","#a78bfa","#34d399"][i % 4];
+        ctx.beginPath(); ctx.arc(z.x + Math.cos(a) * rad, z.y + Math.sin(a) * rad, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>

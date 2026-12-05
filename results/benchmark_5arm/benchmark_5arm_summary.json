@@ -1,0 +1,88 @@
+{
+  "1_dual_lora_lean": {
+    "era_reached": 5,
+    "horizon_collider_ignited": true,
+    "unlocked_zones": [
+      "caverns",
+      "collider",
+      "peaks",
+      "rift",
+      "valley"
+    ],
+    "novel_u_perp_discoveries": 927,
+    "discovery_reproduction_Rd": 2.048,
+    "ood_contraption_explosions": 0,
+    "lean_passes": 5143,
+    "n_eff_weights": 34.63,
+    "trunk_frob": 5.59272,
+    "phi2_index": 0.93637,
+    "elapsed_sec": 24.07
+  },
+  "2_dual_lora_no_lean": {
+    "era_reached": 4,
+    "horizon_collider_ignited": false,
+    "unlocked_zones": [
+      "caverns",
+      "peaks",
+      "rift",
+      "valley"
+    ],
+    "novel_u_perp_discoveries": 940,
+    "discovery_reproduction_Rd": 1.988,
+    "ood_contraption_explosions": 162,
+    "lean_passes": 0,
+    "n_eff_weights": 39.73,
+    "trunk_frob": 5.64843,
+    "phi2_index": 1.01128,
+    "elapsed_sec": 20.34
+  },
+  "3_frozen_rag": {
+    "era_reached": 1,
+    "horizon_collider_ignited": false,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "novel_u_perp_discoveries": 0,
+    "discovery_reproduction_Rd": 0.275,
+    "ood_contraption_explosions": 0,
+    "lean_passes": 1605,
+    "n_eff_weights": 0.0,
+    "trunk_frob": 0.0,
+    "phi2_index": 0.0,
+    "elapsed_sec": 6.76
+  },
+  "4_shared_lora_only": {
+    "era_reached": 1,
+    "horizon_collider_ignited": false,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "novel_u_perp_discoveries": 0,
+    "discovery_reproduction_Rd": 0.275,
+    "ood_contraption_explosions": 0,
+    "lean_passes": 1728,
+    "n_eff_weights": 0.0,
+    "trunk_frob": 0.0,
+    "phi2_index": 0.0,
+    "elapsed_sec": 6.78
+  },
+  "5_personal_loras_only": {
+    "era_reached": 5,
+    "horizon_collider_ignited": true,
+    "unlocked_zones": [
+      "caverns",
+      "collider",
+      "peaks",
+      "rift",
+      "valley"
+    ],
+    "novel_u_perp_discoveries": 706,
+    "discovery_reproduction_Rd": 2.0756,
+    "ood_contraption_explosions": 0,
+    "lean_passes": 4835,
+    "n_eff_weights": 20.536,
+    "trunk_frob": 0.0,
+    "phi2_index": 0.0,
+    "elapsed_sec": 16.0
+  }
+}

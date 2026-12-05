@@ -1,0 +1,33 @@
+# Python & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Lean 4 build & cache artifacts (keep source .lean files, ignore .lake & .olean)
+lean/.lake/
+*.olean
+*.ilean
+*.trace
+lean/certificates_tmp/
+
+# Checkpoints, large LoRA weights & runtime traces
+runs/
+results/*.pt
+results/*.safetensors
+results/*.npz
+results/*.jsonl.gz
+checkpoints/
+*.log
+*.pid
+
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/

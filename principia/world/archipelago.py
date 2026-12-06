@@ -433,6 +433,8 @@ class PrincipiaWorld:
                         )
                     )
                 player.direct_reward_day -= 0.05
+                short_err = res.failure_reason.splitlines()[-1][:110] if res.failure_reason else "Lean failed"
+                player.notebook.append(f"Lean4 REJECTED `{cand_comp.maps[-1].lean_expr_int}`: {short_err}")
                 return {
                     "status": "lean_rejected_safe_block",
                     "reason": res.failure_reason[:200],
@@ -461,6 +463,9 @@ class PrincipiaWorld:
             player.stamina = max(20.0, player.stamina - 35.0)
             player.direct_reward_day -= 0.35
             player.cumulative_reward -= 0.35
+            player.notebook.append(
+                f"OOD EXPLOSION on {target_challenge}! Diagnostics={outcome.field_diagnostics}"
+            )
             # Knock player back to Royal Academy Infirmary!
             vx, vy = ZONE_COORDS["valley"]
             player.x, player.y = vx, vy
@@ -541,6 +546,10 @@ class PrincipiaWorld:
         prox_bonus = max(0.0, 0.45 * (0.65 - outcome.rel_model_error))
         player.direct_reward_day += prox_bonus - 0.02
         player.cumulative_reward += prox_bonus - 0.02
+        player.notebook.append(
+            f"PDE Assay {target_challenge}: sim={outcome.simulated_pde_metric:.1f} (need>={outcome.target_threshold:.0f}), "
+            f"your expr pred={outcome.predicted_metric:.1f} (rel_err={outcome.rel_model_error:.2f})"
+        )
         return {"status": "pde_subthreshold", "pde": outcome.to_dict()}
 
     def snapshot_summary(self) -> dict[str, Any]:

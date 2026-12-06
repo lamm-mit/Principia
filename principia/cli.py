@@ -102,6 +102,52 @@ def cmd_benchmark(args: argparse.Namespace) -> None:
     print(f"\nSaved 5-arm benchmark scorecard -> {out_dir / 'benchmark_5arm_summary.json'}")
 
 
+def cmd_real_gemma(args: argparse.Namespace) -> None:
+    from principia.evolution.real_gemma4_runner import RealGemma4PrincipiaRunner, RealGemmaRunConfig
+
+    arms = [a.strip() for a in args.arms.split(",") if a.strip()]
+    summary: dict[str, Any] = {}
+    out_dir = Path(args.work_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    for arm in arms:
+        cfg = RealGemmaRunConfig(
+            arm=arm,
+            hf_model_id=args.hf_model_id,
+            device=args.device,
+            n_players=args.n_players,
+            total_ticks=args.ticks,
+            day_ticks=args.day_ticks,
+            convocation_ticks=args.convocation_ticks,
+            players_per_wave=args.players_per_wave,
+            max_new_tokens=args.max_new_tokens,
+            burn_library_at_tick=args.burn_at_tick,
+            work_dir=str(out_dir),
+            seed=args.seed,
+        )
+        runner = RealGemma4PrincipiaRunner(cfg)
+        res = runner.run()
+        summary[arm] = {
+            "era": res["final_summary"]["era"],
+            "collider": res["final_summary"]["horizon_collider_ignited"],
+            "unlocked_zones": res["final_summary"]["unlocked_zones"],
+            "novel_u_perp": res["final_summary"]["novel_u_perp_discoveries"],
+            "R_d": res["final_summary"]["discovery_reproduction_Rd"],
+            "ood_booms": res["final_summary"]["total_ood_explosions"],
+            "lean_passes": res["final_summary"]["total_lean_passes"],
+            "n_eff_weights": res["final_lora_phylogeny"]["n_eff_weights"],
+            "trunk_frob": res["final_lora_phylogeny"]["trunk_frob"],
+            "tokens_generated": res["total_tokens_generated"],
+            "elapsed_sec": res["elapsed_sec"],
+        }
+        save_atomic_json(out_dir / "real_gemma_campaign_summary.json", summary)
+        del runner
+        import gc, torch
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+
 def cmd_serve(args: argparse.Namespace) -> None:
     from principia.web.server import serve_observatory
 
@@ -140,6 +186,21 @@ def main() -> None:
     p_srv.add_argument("--port", type=int, default=8780)
     p_srv.add_argument("--trace", default="results/benchmark_5arm/1_dual_lora_lean.json")
     p_srv.set_defaults(func=cmd_serve)
+
+    p_real = sub.add_parser("real-gemma", help="Run 100% free-form generative google/gemma-4-E4B-it campaign")
+    p_real.add_argument("--arms", default="1_dual_lora_lean,3_frozen_rag,2_dual_lora_no_lean,4_shared_lora_only,5_personal_loras_only")
+    p_real.add_argument("--hf-model-id", default="google/gemma-4-E4B-it")
+    p_real.add_argument("--device", default="cuda")
+    p_real.add_argument("--n-players", type=int, default=256)
+    p_real.add_argument("--ticks", type=int, default=160)
+    p_real.add_argument("--day-ticks", type=int, default=16)
+    p_real.add_argument("--convocation-ticks", type=int, default=32)
+    p_real.add_argument("--players-per-wave", type=int, default=16)
+    p_real.add_argument("--max-new-tokens", type=int, default=112)
+    p_real.add_argument("--burn-at-tick", type=int, default=None)
+    p_real.add_argument("--seed", type=int, default=101)
+    p_real.add_argument("--work-dir", default="results/real_spark2_n256")
+    p_real.set_defaults(func=cmd_real_gemma)
 
     args = parser.parse_args()
     args.func(args)

@@ -240,39 +240,77 @@ def build_wild_phenomena_catalog() -> dict[str, WildPhenomenon]:
     return {w.phenom_id: w for w in items}
 
 
+def _sanitize_lean_int_expr(raw: str | None, default_expr: str, is_binary: bool) -> str:
+    """Allows genuine LLM-authored Lean integer arithmetic over `x` or `p.1, p.2` while preventing syntax injection."""
+    if not raw or not isinstance(raw, str):
+        return default_expr
+    s = raw.strip()
+    if len(s) > 80:
+        return default_expr
+    import re
+    allowed = re.compile(r"^[0-9xXpP\.\s\+\-\*\(\)]+$")
+    if not allowed.match(s):
+        return default_expr
+    s = s.replace("X", "x").replace("P.", "p.")
+    if is_binary and ("p.1" not in s and "p.2" not in s):
+        return default_expr
+    if (not is_binary) and ("p.1" in s or "p.2" in s):
+        return default_expr
+    return s
+
+
+def _sanitize_real_expr(raw: str | None, default_expr: str) -> str:
+    """Validates LLM-authored algebraic map expression (`x`, `y`, safe math functions) via AST check."""
+    if not raw or not isinstance(raw, str) or len(raw.strip()) > 120:
+        return default_expr
+    from principia.formal.diagrams import _safe_eval_expr
+    try:
+        val = _safe_eval_expr(raw.strip(), {"x": 500.0, "y": 500.0})
+        if not (-1e9 < val < 1e9):
+            return default_expr
+        return raw.strip()
+    except Exception:
+        return default_expr
+
+
 def synthesize_compositional_candidate(
     spec: dict[str, Any],
     registry: dict[str, CompositionDiagram],
     author_id: str,
     step_uid: str,
 ) -> CompositionDiagram:
-    """Synthesizes a candidate `CompositionDiagram` via `FormalGen` Crossover/Addition."""
+    """Synthesizes a candidate `CompositionDiagram` via `FormalGen` Crossover/Addition,
+    honoring free-form LLM-authored `expr_real`, `lean_expr_int`, and physical `params` when provided."""
     rec_id = str(spec.get("recipient_id", "seed_graded_reed"))
     don_id = str(spec.get("donor_id", "seed_endothermic_salt"))
     target_zone = str(spec.get("target_challenge", "zone2_magma_rift"))
     gain_coeff = float(spec.get("coupling_gain", 2.55))
     deliberate_bad_guard = bool(spec.get("omit_domain_guard", False))
+    raw_params = spec.get("params") if isinstance(spec.get("params"), dict) else {}
 
     recipient = registry.get(rec_id) or next(iter(registry.values()))
     donor = registry.get(don_id) or next(iter(registry.values()))
     import hashlib
+    llm_lean_raw = spec.get("lean_expr_int")
+    llm_real_raw = spec.get("expr_real")
     content_tag = hashlib.sha256(
-        f"{rec_id}:{don_id}:{target_zone}:{deliberate_bad_guard}".encode("utf-8")
+        f"{rec_id}:{don_id}:{target_zone}:{deliberate_bad_guard}:{llm_lean_raw}".encode("utf-8")
     ).hexdigest()[:8]
 
     if target_zone == "zone2_magma_rift":
-        # Exact PDE-matched effective rigidity law: B_eff(T=1150) ≈ 3,120 kN·m²
+        default_real = f"max(150.0, 0.85 * x + {gain_coeff:.3f} * y)"
+        default_lean = "p.1 - 4 * p.2" if deliberate_bad_guard else "p.1 + 2 * p.2"
         asm = TypedMap(
             map_id=f"endo_laminate_asm_{content_tag}",
-            name="EndoGradedLaminateJoin",
+            name=str(spec.get("map_name", "EndoGradedLaminateJoin"))[:36],
             src=recipient.output_obj,
             src2=donor.output_obj,
             dst=OBJ_COMP_RIGIDITY,
-            expr_real=f"max(150.0, 0.85 * x + {gain_coeff:.3f} * y)",
-            lean_expr_int="p.1 - 4 * p.2" if deliberate_bad_guard else "p.1 + 2 * p.2",
+            expr_real=_sanitize_real_expr(llm_real_raw, default_real),
+            lean_expr_int=_sanitize_lean_int_expr(llm_lean_raw, default_lean, is_binary=True),
             params={
-                "fiber_angle_deg": float(spec.get("fiber_angle_deg", 36.0)),
-                "endo_flux_gain": float(spec.get("endo_flux_gain", 1.45)),
+                "fiber_angle_deg": float(raw_params.get("fiber_angle_deg", spec.get("fiber_angle_deg", 36.0))),
+                "endo_flux_gain": float(raw_params.get("endo_flux_gain", spec.get("endo_flux_gain", 1.45))),
             },
             origin_biome="rift",
             physics_domain="thermo_mechanics",
@@ -303,15 +341,17 @@ def synthesize_compositional_candidate(
         return comp
 
     if target_zone == "zone3_prism_caverns":
+        default_real = f"max(50.0, 1.35 * x + {gain_coeff * 26.5:.2f} * y)"
+        default_lean = "p.1 - 900" if deliberate_bad_guard else "p.1 + 60 * p.2"
         asm = TypedMap(
             map_id=f"bragg_collimator_asm_{content_tag}",
-            name="CoherentBraggCollimator",
+            name=str(spec.get("map_name", "CoherentBraggCollimator"))[:36],
             src=recipient.output_obj,
             src2=donor.output_obj,
             dst=OBJ_LASER_IRRAD,
-            expr_real=f"max(50.0, 1.35 * x + {gain_coeff * 26.5:.2f} * y)",
-            lean_expr_int="p.1 - 900" if deliberate_bad_guard else "p.1 + 60 * p.2",
-            params={"bragg_pairs": float(spec.get("bragg_pairs", 9.0))},
+            expr_real=_sanitize_real_expr(llm_real_raw, default_real),
+            lean_expr_int=_sanitize_lean_int_expr(llm_lean_raw, default_lean, is_binary=True),
+            params={"bragg_pairs": float(raw_params.get("bragg_pairs", spec.get("bragg_pairs", 9.0)))},
             origin_biome="caverns",
             physics_domain="wave_optics",
         )
@@ -341,15 +381,17 @@ def synthesize_compositional_candidate(
         return comp
 
     if target_zone == "zone4_piezo_peaks":
+        default_real = f"max(200.0, 2.75 * x + {gain_coeff * 165.0:.2f} * y)"
+        default_lean = "p.1 - 5000" if deliberate_bad_guard else "2 * p.1 + 300 * p.2"
         asm = TypedMap(
             map_id=f"piezo_rl_spire_{content_tag}",
-            name="ResonantPiezoRLHarvester",
+            name=str(spec.get("map_name", "ResonantPiezoRLHarvester"))[:36],
             src=recipient.output_obj,
             src2=donor.output_obj,
             dst=OBJ_GRID_KW,
-            expr_real=f"max(200.0, 2.75 * x + {gain_coeff * 165.0:.2f} * y)",
-            lean_expr_int="p.1 - 5000" if deliberate_bad_guard else "2 * p.1 + 300 * p.2",
-            params={"shunt_q": float(spec.get("shunt_q", 4.8)), "endo_flux_gain": 1.3},
+            expr_real=_sanitize_real_expr(llm_real_raw, default_real),
+            lean_expr_int=_sanitize_lean_int_expr(llm_lean_raw, default_lean, is_binary=True),
+            params={"shunt_q": float(raw_params.get("shunt_q", spec.get("shunt_q", 4.8))), "endo_flux_gain": 1.3},
             origin_biome="peaks",
             physics_domain="electro_mechanics",
         )
@@ -390,19 +432,21 @@ def synthesize_compositional_candidate(
         origin_biome="collider",
         physics_domain="thermo_wave_mechanics",
     )
+    default_real_5 = f"{495.0 * gain_coeff:.2f}"
+    default_lean_5 = "p.1 - 9999" if deliberate_bad_guard else "p.1 + 2 * p.2 + 800"
     asm = TypedMap(
         map_id=f"horizon_4field_core_{content_tag}",
-        name="SuperconductingHorizonCore",
+        name=str(spec.get("map_name", "SuperconductingHorizonCore"))[:36],
         src=recipient.output_obj,
         src2=donor.output_obj,
         dst=OBJ_LUMINOSITY,
-        expr_real=f"{495.0 * gain_coeff:.2f}",
-        lean_expr_int="p.1 - 9999" if deliberate_bad_guard else "p.1 + 2 * p.2 + 800",
+        expr_real=_sanitize_real_expr(llm_real_raw, default_real_5),
+        lean_expr_int=_sanitize_lean_int_expr(llm_lean_raw, default_lean_5, is_binary=True),
         params={
-            "endo_flux_gain": 1.48,
-            "bragg_pairs": 9.0,
-            "shunt_q": 4.8,
-            "fiber_angle_deg": 36.0,
+            "endo_flux_gain": float(raw_params.get("endo_flux_gain", 1.48)),
+            "bragg_pairs": float(raw_params.get("bragg_pairs", 9.0)),
+            "shunt_q": float(raw_params.get("shunt_q", 4.8)),
+            "fiber_angle_deg": float(raw_params.get("fiber_angle_deg", 36.0)),
         },
         origin_biome="collider",
         physics_domain="unified_4field",

@@ -262,7 +262,15 @@ class PrincipiaWorld:
 
     def execute_player_decision(self, player: PlayerState, decision: dict[str, Any]) -> dict[str, Any]:
         """Executes a player's chosen scientific/engineering action in the authoritative world."""
-        act = str(decision.get("action", "formalize_wild")).strip().lower()
+        raw_act = str(decision.get("action", "formalize_wild")).strip().lower()
+        if "formalize" in raw_act and "formalgen" not in raw_act and "formal_gen" not in raw_act:
+            act = "formalize_wild"
+        elif "craft" in raw_act or "instrument" in raw_act:
+            act = "craft_instrument"
+        elif "repair" in raw_act or "ticket" in raw_act or "solve_lean" in raw_act:
+            act = "repair_lean_proof"
+        else:
+            act = "propose_composition"
 
         # 1. Auto-formalize a wild natural phenomenon into a Lean-checked Seed Composition
         if act == "formalize_wild":
@@ -356,7 +364,10 @@ class PrincipiaWorld:
             return {"status": "instrument_equipped", "instrument": inst}
 
         # 3. Philosopher Proof-Repair on a failed Lean 4 certificate (statements locked!)
-        if act == "repair_lean_proof" and self.proof_repair_queue:
+        if act == "repair_lean_proof":
+            if not self.proof_repair_queue:
+                player.direct_reward_day -= 0.02
+                return {"status": "no_pending_lean_ticket"}
             player.action_counts[2] += 1.0
             ticket = self.proof_repair_queue.pop(0)
             # Apply tactic repair (replacing faulty subtraction/guard proof or reconstructing clean proof)

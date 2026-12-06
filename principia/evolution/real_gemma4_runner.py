@@ -48,11 +48,11 @@ class RealGemmaRunConfig:
     n_players: int = 256
     r_pers: int = 8
     trunk_keep_rank: int = 24
-    total_ticks: int = 160
+    total_ticks: int = 512
     day_ticks: int = 16
     convocation_ticks: int = 32
     players_per_wave: int = 16
-    max_new_tokens: int = 112
+    max_new_tokens: int = 192
     temperature: float = 0.80
     lr_personal: float = 2e-4
     lr_trunk: float = 1.5e-4
@@ -136,13 +136,21 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
             public_notes.append(f"{ev.get('type')}: {ev.get('comp_name', ev.get('instrument', ''))} ({ev.get('zone', '')})")
 
     next_ch = (
-        "zone2_magma_rift (parents: recipient=seed_graded_reed [x=482], donor=seed_endothermic_salt [y=1508]; need B_eff>=2400 & Lean int bounds in [150,15000])"
+        "zone2_magma_rift (parents: recipient=seed_graded_reed [x=482, Lean p.1∈[50,4000] wit=700], "
+        "donor=seed_endothermic_salt [y=1508, Lean p.2∈[50,3000] wit=1370]; "
+        "need real B_eff>=2400 & Lean int codomain∈[150,15000] with fn(wit)>=2400)"
         if "rift" not in world.unlocked_zones
-        else "zone3_prism_caverns (parents: recipient=seed_biolum_spore [x=172], donor=seed_bragg_quartz [y=12]; need Irrad>=520 & Lean int bounds in [50,5000])"
+        else "zone3_prism_caverns (parents: recipient=seed_biolum_spore [x=172, Lean p.1∈[10,600] wit=140], "
+        "donor=seed_bragg_quartz [y=12, Lean p.2∈[1,20] wit=10]; "
+        "need real Irrad>=520 & Lean int codomain∈[50,5000] with fn(wit)>=520)"
         if "caverns" not in world.unlocked_zones
-        else "zone4_piezo_peaks (parents: recipient=seed_piezo_basalt [x=647], donor=seed_inductive_shunt [y=5]; need Power>=2500 & Lean int bounds in [200,12000])"
+        else "zone4_piezo_peaks (parents: recipient=seed_piezo_basalt [x=647, Lean p.1∈[20,2200] wit=840], "
+        "donor=seed_inductive_shunt [y=5, Lean p.2∈[1,12] wit=5]; "
+        "need real Power>=2500 & Lean int codomain∈[200,12000] with fn(wit)>=2500)"
         if "peaks" not in world.unlocked_zones
-        else "zone5_horizon_collider (parents: recipient=seed_piezo_basalt [x=647], donor=seed_supercond_perov [y=300]; need Luminosity>=1000 & Lean int bounds in [100,25000])"
+        else "zone5_horizon_collider (parents: recipient=seed_piezo_basalt [x=647, Lean p.1∈[20,2200] wit=840], "
+        "donor=seed_supercond_perov [y=300, Lean p.2∈[20,2000] wit=300]; "
+        "need real Luminosity>=1000 & Lean int codomain∈[100,25000] with fn(wit)>=1000)"
     )
 
     nb_tail = player.notebook[-4:] if player.notebook else ["No experiments run yet."]
@@ -306,7 +314,7 @@ class RealGemma4PrincipiaRunner:
         self.tok.padding_side = "right"
         try:
             p_enc = self.tok(prompt_texts, padding=False, truncation=True, max_length=1024)
-            f_enc = self.tok(full_texts, return_tensors="pt", padding=True, truncation=True, max_length=1200).to(self.dev)
+            f_enc = self.tok(full_texts, return_tensors="pt", padding=True, truncation=True, max_length=1280).to(self.dev)
         finally:
             self.tok.padding_side = old_side
 
@@ -651,6 +659,17 @@ class RealGemma4PrincipiaRunner:
             "final_lora_phylogeny": final_phylo,
             "timeline": self.timeline,
             "accepted_registry": {k: v.to_dict() for k, v in self.world.registry.items()},
+            "player_phenotypes": [
+                {
+                    "player_id": p.player_id,
+                    "archetype": p.dominant_archetype,
+                    "action_counts": [round(float(x), 3) for x in p.action_counts],
+                    "discoveries_made": int(p.discoveries_made),
+                    "cumulative_reward": round(float(p.cumulative_reward), 4),
+                    "royalty_reward": round(float(p.royalty_reward_day), 4),
+                }
+                for p in self.world.players
+            ],
         }
         _atomic_write_json(self.work_dir / f"final_{self.cfg.arm}.json", result)
         return result

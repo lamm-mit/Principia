@@ -1,0 +1,78 @@
+{
+  "1_dual_lora_lean": {
+    "era": 2,
+    "collider": false,
+    "unlocked_zones": [
+      "rift",
+      "valley"
+    ],
+    "novel_u_perp": 1,
+    "R_d": 0.6629,
+    "ood_booms": 0,
+    "lean_passes": 11,
+    "n_eff_weights": 59.4,
+    "trunk_frob": 0.36176,
+    "tokens_generated": 227952,
+    "elapsed_sec": 4041.78
+  },
+  "3_frozen_rag": {
+    "era": 1,
+    "collider": false,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "novel_u_perp": 0,
+    "R_d": 0.275,
+    "ood_booms": 0,
+    "lean_passes": 5,
+    "n_eff_weights": 0.0,
+    "trunk_frob": 0.0,
+    "tokens_generated": 84224,
+    "elapsed_sec": 900.93
+  },
+  "2_dual_lora_no_lean": {
+    "era": 1,
+    "collider": false,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "novel_u_perp": 0,
+    "R_d": 0.275,
+    "ood_booms": 0,
+    "lean_passes": 0,
+    "n_eff_weights": 18.276,
+    "trunk_frob": 0.36198,
+    "tokens_generated": 70896,
+    "elapsed_sec": 2295.35
+  },
+  "4_shared_lora_only": {
+    "era": 1,
+    "collider": false,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "novel_u_perp": 0,
+    "R_d": 0.275,
+    "ood_booms": 0,
+    "lean_passes": 4,
+    "n_eff_weights": 0.0,
+    "trunk_frob": 0.36378,
+    "tokens_generated": 81264,
+    "elapsed_sec": 1191.14
+  },
+  "5_personal_loras_only": {
+    "era": 1,
+    "collider": false,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "novel_u_perp": 0,
+    "R_d": 0.275,
+    "ood_booms": 0,
+    "lean_passes": 6,
+    "n_eff_weights": 17.951,
+    "trunk_frob": 0.0,
+    "tokens_generated": 88160,
+    "elapsed_sec": 1973.05
+  }
+}

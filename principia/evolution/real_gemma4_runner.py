@@ -304,8 +304,8 @@ class RealGemma4PrincipiaRunner:
         old_side = self.tok.padding_side
         self.tok.padding_side = "right"
         try:
-            p_enc = self.tok(prompt_texts, padding=False, truncation=True, max_length=512)
-            f_enc = self.tok(full_texts, return_tensors="pt", padding=True, truncation=True, max_length=640).to(self.dev)
+            p_enc = self.tok(prompt_texts, padding=False, truncation=True, max_length=1024)
+            f_enc = self.tok(full_texts, return_tensors="pt", padding=True, truncation=True, max_length=1200).to(self.dev)
         finally:
             self.tok.padding_side = old_side
 
@@ -502,7 +502,7 @@ class RealGemma4PrincipiaRunner:
             ]
 
             enc = self.tok(
-                prompt_fmts, return_tensors="pt", padding=True, truncation=True, max_length=512
+                prompt_fmts, return_tensors="pt", padding=True, truncation=True, max_length=1024
             ).to(self.dev)
             in_len = enc["input_ids"].shape[1]
 

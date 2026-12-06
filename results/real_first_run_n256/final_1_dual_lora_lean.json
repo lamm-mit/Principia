@@ -1,0 +1,1782 @@
+{
+  "status": "completed",
+  "arm": "1_dual_lora_lean",
+  "hf_model_id": "google/gemma-4-E4B-it",
+  "device": "cuda",
+  "n_players": 256,
+  "total_ticks": 160,
+  "total_tokens_generated": 227952,
+  "json_parse_rate": 0.8715,
+  "elapsed_sec": 4041.78,
+  "final_summary": {
+    "tick": 160,
+    "era": 2,
+    "horizon_collider_ignited": false,
+    "unlocked_zones": [
+      "rift",
+      "valley"
+    ],
+    "global_instruments": [
+      "calorimeter",
+      "oscilloscope",
+      "spectrometer"
+    ],
+    "registry_size": 7,
+    "novel_u_perp_discoveries": 1,
+    "discovery_reproduction_Rd": 0.6629,
+    "total_lean_checks": 13,
+    "total_lean_passes": 11,
+    "total_ood_explosions": 0,
+    "canon_buffer_size": 1,
+    "archetype_distribution": {
+      "Frontier Delver": 80,
+      "Crossover Alchemist": 166,
+      "Continuum Artificer": 10
+    },
+    "avalanche_sizes": [
+      3,
+      3,
+      14,
+      4
+    ],
+    "eureka_events": [
+      {
+        "tick": 1,
+        "type": "instrument",
+        "name": "calorimeter",
+        "author": "Turing-009"
+      },
+      {
+        "tick": 1,
+        "type": "instrument",
+        "name": "spectrometer",
+        "author": "Hooke-015"
+      },
+      {
+        "tick": 49,
+        "type": "frontier_unlocked",
+        "zone": "rift",
+        "comp_id": "comp_rift_t49_p9",
+        "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+        "author": "Nova-010",
+        "pde_metric": 4197.44,
+        "r2_prior": -0.929
+      },
+      {
+        "tick": 49,
+        "type": "instrument",
+        "name": "oscilloscope",
+        "author": "Maxwell-011"
+      }
+    ]
+  },
+  "final_lora_phylogeny": {
+    "n_players": 256,
+    "n_eff_weights": 59.4,
+    "mean_player_frob": 0.08128,
+    "trunk_frob": 0.36176,
+    "mean_pairwise_cos": 0.00761,
+    "phi2_index": 0.00233,
+    "player_norms": [
+      0.3911,
+      0.4406,
+      0.429,
+      0.4158,
+      0.3806,
+      0.3158,
+      0.3403,
+      0.3995,
+      0.4181,
+      0.39,
+      0.3655,
+      0.316,
+      0.3648,
+      0.329,
+      0.4694,
+      0.0,
+      0.1691,
+      0.1772,
+      0.0,
+      0.0,
+      0.1172,
+      0.0,
+      0.0,
+      0.0,
+      0.0521,
+      0.3131,
+      0.0,
+      0.1885,
+      0.3316,
+      0.1767,
+      0.1938,
+      0.1
+    ],
+    "cos_matrix_sample": [
+      [
+        1.0,
+        0.035999998450279236,
+        -0.1120000034570694,
+        -0.03700000047683716,
+        -0.07400000095367432,
+        0.09099999815225601,
+        0.10700000077486038,
+        0.003000000026077032,
+        -0.027000000700354576,
+        0.02500000037252903,
+        -0.03400000184774399,
+        -0.041999999433755875,
+        0.0949999988079071,
+        0.1120000034570694,
+        0.03099999949336052,
+        0.026000000536441803
+      ],
+      [
+        0.035999998450279236,
+        1.0,
+        -0.02199999988079071,
+        0.004000000189989805,
+        0.006000000052154064,
+        -0.0560000017285347,
+        0.01899999938905239,
+        0.061000000685453415,
+        0.07400000095367432,
+        0.14100000262260437,
+        0.01899999938905239,
+        -0.009999999776482582,
+        0.03400000184774399,
+        0.03400000184774399,
+        0.029999999329447746,
+        0.019999999552965164
+      ],
+      [
+        -0.1120000034570694,
+        -0.02199999988079071,
+        1.0,
+        0.006000000052154064,
+        -0.03400000184774399,
+        0.07400000095367432,
+        0.09700000286102295,
+        0.07999999821186066,
+        0.05299999937415123,
+        0.03099999949336052,
+        0.09000000357627869,
+        0.10700000077486038,
+        -0.012000000104308128,
+        -0.008999999612569809,
+        0.009999999776482582,
+        0.032999999821186066
+      ],
+      [
+        -0.03700000047683716,
+        0.004000000189989805,
+        0.006000000052154064,
+        1.0,
+        0.017000000923871994,
+        -0.0860000029206276,
+        -0.039000000804662704,
+        -0.0,
+        0.007000000216066837,
+        0.017000000923871994,
+        0.02800000086426735,
+        -0.029999999329447746,
+        -0.019999999552965164,
+        0.0860000029206276,
+        0.03500000014901161,
+        0.03099999949336052
+      ],
+      [
+        -0.07400000095367432,
+        0.006000000052154064,
+        -0.03400000184774399,
+        0.017000000923871994,
+        1.0,
+        0.09000000357627869,
+        -0.1550000011920929,
+        0.08900000154972076,
+        -0.0010000000474974513,
+        0.0560000017285347,
+        -0.052000001072883606,
+        -0.03500000014901161,
+        0.09399999678134918,
+        -0.04500000178813934,
+        -0.08100000023841858,
+        -0.054999999701976776
+      ],
+      [
+        0.09099999815225601,
+        -0.0560000017285347,
+        0.07400000095367432,
+        -0.0860000029206276,
+        0.09000000357627869,
+        1.0,
+        0.019999999552965164,
+        0.01600000075995922,
+        -0.11800000071525574,
+        -0.04399999976158142,
+        -0.10300000011920929,
+        0.0560000017285347,
+        -0.10300000011920929,
+        0.004000000189989805,
+        -0.04100000113248825,
+        -0.04500000178813934
+      ],
+      [
+        0.10700000077486038,
+        0.01899999938905239,
+        0.09700000286102295,
+        -0.039000000804662704,
+        -0.1550000011920929,
+        0.019999999552965164,
+        1.0,
+        0.0020000000949949026,
+        0.00800000037997961,
+        0.017000000923871994,
+        -0.03099999949336052,
+        0.06800000369548798,
+        0.10599999874830246,
+        0.057999998331069946,
+        -0.03500000014901161,
+        0.02800000086426735
+      ],
+      [
+        0.003000000026077032,
+        0.061000000685453415,
+        0.07999999821186066,
+        -0.0,
+        0.08900000154972076,
+        0.01600000075995922,
+        0.0020000000949949026,
+        1.0,
+        0.10400000214576721,
+        0.0010000000474974513,
+        0.050999999046325684,
+        0.05000000074505806,
+        0.07900000363588333,
+        -0.04699999839067459,
+        -0.06800000369548798,
+        0.003000000026077032
+      ],
+      [
+        -0.027000000700354576,
+        0.07400000095367432,
+        0.05299999937415123,
+        0.007000000216066837,
+        -0.0010000000474974513,
+        -0.11800000071525574,
+        0.00800000037997961,
+        0.10400000214576721,
+        1.0,
+        0.09600000083446503,
+        0.017999999225139618,
+        0.020999999716877937,
+        0.0989999994635582,
+        0.020999999716877937,
+        0.10899999737739563,
+        0.006000000052154064
+      ],
+      [
+        0.02500000037252903,
+        0.14100000262260437,
+        0.03099999949336052,
+        0.017000000923871994,
+        0.0560000017285347,
+        -0.04399999976158142,
+        0.017000000923871994,
+        0.0010000000474974513,
+        0.09600000083446503,
+        1.0,
+        -0.02199999988079071,
+        -0.0560000017285347,
+        0.035999998450279236,
+        0.019999999552965164,
+        -0.06599999964237213,
+        0.0010000000474974513
+      ],
+      [
+        -0.03400000184774399,
+        0.01899999938905239,
+        0.09000000357627869,
+        0.02800000086426735,
+        -0.052000001072883606,
+        -0.10300000011920929,
+        -0.03099999949336052,
+        0.050999999046325684,
+        0.017999999225139618,
+        -0.02199999988079071,
+        1.0,
+        0.013000000268220901,
+        -0.004999999888241291,
+        0.010999999940395355,
+        -0.11900000274181366,
+        0.07000000029802322
+      ],
+      [
+        -0.041999999433755875,
+        -0.009999999776482582,
+        0.10700000077486038,
+        -0.029999999329447746,
+        -0.03500000014901161,
+        0.0560000017285347,
+        0.06800000369548798,
+        0.05000000074505806,
+        0.020999999716877937,
+        -0.0560000017285347,
+        0.013000000268220901,
+        1.0,
+        -0.11599999666213989,
+        0.04399999976158142,
+        -0.020999999716877937,
+        0.03099999949336052
+      ],
+      [
+        0.0949999988079071,
+        0.03400000184774399,
+        -0.012000000104308128,
+        -0.019999999552965164,
+        0.09399999678134918,
+        -0.10300000011920929,
+        0.10599999874830246,
+        0.07900000363588333,
+        0.0989999994635582,
+        0.035999998450279236,
+        -0.004999999888241291,
+        -0.11599999666213989,
+        1.0,
+        -0.00800000037997961,
+        0.02199999988079071,
+        -0.017999999225139618
+      ],
+      [
+        0.1120000034570694,
+        0.03400000184774399,
+        -0.008999999612569809,
+        0.0860000029206276,
+        -0.04500000178813934,
+        0.004000000189989805,
+        0.057999998331069946,
+        -0.04699999839067459,
+        0.020999999716877937,
+        0.019999999552965164,
+        0.010999999940395355,
+        0.04399999976158142,
+        -0.00800000037997961,
+        1.0,
+        -0.020999999716877937,
+        0.009999999776482582
+      ],
+      [
+        0.03099999949336052,
+        0.029999999329447746,
+        0.009999999776482582,
+        0.03500000014901161,
+        -0.08100000023841858,
+        -0.04100000113248825,
+        -0.03500000014901161,
+        -0.06800000369548798,
+        0.10899999737739563,
+        -0.06599999964237213,
+        -0.11900000274181366,
+        -0.020999999716877937,
+        0.02199999988079071,
+        -0.020999999716877937,
+        1.0,
+        0.03200000151991844
+      ],
+      [
+        0.026000000536441803,
+        0.019999999552965164,
+        0.032999999821186066,
+        0.03099999949336052,
+        -0.054999999701976776,
+        -0.04500000178813934,
+        0.02800000086426735,
+        0.003000000026077032,
+        0.006000000052154064,
+        0.0010000000474974513,
+        0.07000000029802322,
+        0.03099999949336052,
+        -0.017999999225139618,
+        0.009999999776482582,
+        0.03200000151991844,
+        1.0
+      ]
+    ]
+  },
+  "timeline": [
+    {
+      "tick": 16,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 4,
+      "total_lean_passes": 4,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -2.50119,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 4656,
+      "elapsed_sec": 157.4,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 5.888,
+        "mean_player_frob": 0.00268,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.03503,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 32,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 4,
+      "total_lean_passes": 4,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -0.10883,
+      "json_parse_rate": 0.9941,
+      "total_tokens_generated": 14896,
+      "elapsed_sec": 383.4,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 18.877,
+        "mean_player_frob": 0.01052,
+        "trunk_frob": 0.16454,
+        "mean_pairwise_cos": 0.01244,
+        "phi2_index": 5e-05
+      },
+      "convocation": {
+        "apprentices_crossed": 6,
+        "trunk_rank": 4,
+        "trunk_nll": 0.1422
+      }
+    },
+    {
+      "tick": 48,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 4,
+      "total_lean_passes": 4,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -0.15486,
+      "json_parse_rate": 0.9883,
+      "total_tokens_generated": 27248,
+      "elapsed_sec": 663.7,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 19.772,
+        "mean_player_frob": 0.01405,
+        "trunk_frob": 0.16454,
+        "mean_pairwise_cos": 0.0109,
+        "phi2_index": 7e-05
+      }
+    },
+    {
+      "tick": 64,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 9,
+      "total_lean_passes": 8,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Frontier Delver": 79,
+        "Continuum Artificer": 177
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        },
+        {
+          "tick": 49,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t49_p9",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Nova-010",
+          "pde_metric": 4197.44,
+          "r2_prior": -0.929
+        },
+        {
+          "tick": 49,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Maxwell-011"
+        }
+      ],
+      "grpo_loss": -0.98451,
+      "json_parse_rate": 0.9385,
+      "total_tokens_generated": 55920,
+      "elapsed_sec": 1157.1,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 29.612,
+        "mean_player_frob": 0.02428,
+        "trunk_frob": 0.22805,
+        "mean_pairwise_cos": 0.00879,
+        "phi2_index": 0.00023
+      },
+      "convocation": {
+        "apprentices_crossed": 10,
+        "trunk_rank": 8,
+        "trunk_nll": 0.0742
+      }
+    },
+    {
+      "tick": 80,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 10,
+      "total_lean_passes": 9,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Continuum Artificer": 216,
+        "Frontier Delver": 40
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        },
+        {
+          "tick": 49,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t49_p9",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Nova-010",
+          "pde_metric": 4197.44,
+          "r2_prior": -0.929
+        },
+        {
+          "tick": 49,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Maxwell-011"
+        }
+      ],
+      "grpo_loss": -0.52789,
+      "json_parse_rate": 0.9078,
+      "total_tokens_generated": 84592,
+      "elapsed_sec": 1620.1,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 36.355,
+        "mean_player_frob": 0.02913,
+        "trunk_frob": 0.22805,
+        "mean_pairwise_cos": 0.00446,
+        "phi2_index": 0.00034
+      }
+    },
+    {
+      "tick": 96,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 11,
+      "total_lean_passes": 9,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Continuum Artificer": 213,
+        "Frontier Delver": 38,
+        "Crossover Alchemist": 5
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        },
+        {
+          "tick": 49,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t49_p9",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Nova-010",
+          "pde_metric": 4197.44,
+          "r2_prior": -0.929
+        },
+        {
+          "tick": 49,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Maxwell-011"
+        }
+      ],
+      "grpo_loss": -0.92279,
+      "json_parse_rate": 0.8783,
+      "total_tokens_generated": 113264,
+      "elapsed_sec": 2115.5,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 42.043,
+        "mean_player_frob": 0.03755,
+        "trunk_frob": 0.27621,
+        "mean_pairwise_cos": 0.0051,
+        "phi2_index": 0.0006
+      },
+      "convocation": {
+        "apprentices_crossed": 11,
+        "trunk_rank": 12,
+        "trunk_nll": 0.0765
+      }
+    },
+    {
+      "tick": 112,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 11,
+      "total_lean_passes": 9,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Continuum Artificer": 105,
+        "Crossover Alchemist": 63,
+        "Frontier Delver": 88
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        },
+        {
+          "tick": 49,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t49_p9",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Nova-010",
+          "pde_metric": 4197.44,
+          "r2_prior": -0.929
+        },
+        {
+          "tick": 49,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Maxwell-011"
+        }
+      ],
+      "grpo_loss": -0.74268,
+      "json_parse_rate": 0.8756,
+      "total_tokens_generated": 141936,
+      "elapsed_sec": 2576.9,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 49.458,
+        "mean_player_frob": 0.04539,
+        "trunk_frob": 0.27621,
+        "mean_pairwise_cos": 0.00379,
+        "phi2_index": 0.00086
+      }
+    },
+    {
+      "tick": 128,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 12,
+      "total_lean_passes": 10,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Frontier Delver": 93,
+        "Crossover Alchemist": 103,
+        "Continuum Artificer": 60
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        },
+        {
+          "tick": 49,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t49_p9",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Nova-010",
+          "pde_metric": 4197.44,
+          "r2_prior": -0.929
+        },
+        {
+          "tick": 49,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Maxwell-011"
+        }
+      ],
+      "grpo_loss": -0.52951,
+      "json_parse_rate": 0.8691,
+      "total_tokens_generated": 170608,
+      "elapsed_sec": 3078.5,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 56.312,
+        "mean_player_frob": 0.06073,
+        "trunk_frob": 0.32233,
+        "mean_pairwise_cos": 0.00545,
+        "phi2_index": 0.00149
+      },
+      "convocation": {
+        "apprentices_crossed": 15,
+        "trunk_rank": 16,
+        "trunk_nll": 0.073
+      }
+    },
+    {
+      "tick": 144,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 12,
+      "total_lean_passes": 10,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Frontier Delver": 88,
+        "Crossover Alchemist": 144,
+        "Continuum Artificer": 24
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        },
+        {
+          "tick": 49,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t49_p9",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Nova-010",
+          "pde_metric": 4197.44,
+          "r2_prior": -0.929
+        },
+        {
+          "tick": 49,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Maxwell-011"
+        }
+      ],
+      "grpo_loss": -0.79681,
+      "json_parse_rate": 0.872,
+      "total_tokens_generated": 199280,
+      "elapsed_sec": 3542.1,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 57.825,
+        "mean_player_frob": 0.06864,
+        "trunk_frob": 0.32233,
+        "mean_pairwise_cos": 0.00517,
+        "phi2_index": 0.00173
+      }
+    },
+    {
+      "tick": 160,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 13,
+      "total_lean_passes": 11,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Frontier Delver": 80,
+        "Crossover Alchemist": 166,
+        "Continuum Artificer": 10
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        },
+        {
+          "tick": 49,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t49_p9",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Nova-010",
+          "pde_metric": 4197.44,
+          "r2_prior": -0.929
+        },
+        {
+          "tick": 49,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Maxwell-011"
+        }
+      ],
+      "grpo_loss": -0.45647,
+      "json_parse_rate": 0.8715,
+      "total_tokens_generated": 227952,
+      "elapsed_sec": 4041.5,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 59.4,
+        "mean_player_frob": 0.08128,
+        "trunk_frob": 0.36176,
+        "mean_pairwise_cos": 0.00761,
+        "phi2_index": 0.00233
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 20,
+        "trunk_nll": 0.0729
+      }
+    }
+  ],
+  "accepted_registry": {
+    "seed_graded_reed": {
+      "comp": {
+        "comp_id": "seed_graded_reed",
+        "name": "Seed: Radially Graded Valley Reed",
+        "signature_hash": "7eae2374f992652a",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "raw_rig_kNm2",
+          "name": "NaturalReedRigidity_kNm2",
+          "si_dim": [
+            6,
+            2,
+            -4,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^3\u00b7kg\u00b7s^-2",
+          "lower_int": 50,
+          "upper_int": 4000,
+          "witness_int": 700,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "graded_reed_wall",
+            "name": "RadialGradedReed",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "raw_rig_kNm2",
+            "expr_real": "max(120.0, 2150.0 - 1.45 * x)",
+            "lean_expr_int": "1850 - x",
+            "params": {
+              "fiber_angle_deg": 0.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Kael-002",
+            "origin_biome": "valley",
+            "physics_domain": "mechanics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "graded_reed_wall",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Kael-002",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "mechanics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Kael-002": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "bcf538665b273279a13847ac5ed56ac39a7ff10b0f35ed9ab8de81ab3053b39e",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 1,
+      "unlocked_children_count": 1
+    },
+    "seed_phototropic_stalk": {
+      "comp": {
+        "comp_id": "seed_phototropic_stalk",
+        "name": "Seed: Phototropic Fiber-Sliding Stalk",
+        "signature_hash": "2dbd7376a5cd7551",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "endo_cool_W",
+          "name": "EndothermicSink_W",
+          "si_dim": [
+            4,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^2\u00b7kg\u00b7s^-3",
+          "lower_int": 50,
+          "upper_int": 3000,
+          "witness_int": 1370,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "phototropic_reorient",
+            "name": "PhototropicFiberSlide",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "endo_cool_W",
+            "expr_real": "0.55 * x + 120.0",
+            "lean_expr_int": "x + 120",
+            "params": {
+              "fiber_angle_deg": 38.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Ada-003",
+            "origin_biome": "valley",
+            "physics_domain": "bio_mechanics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "phototropic_reorient",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Ada-003",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "bio_mechanics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Ada-003": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "53db908a3bb5995f737bfdb4d0ad239836d823b3fc48a3a9bc9df2a66692ce08",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_biolum_spore": {
+      "comp": {
+        "comp_id": "seed_biolum_spore",
+        "name": "Seed: Narrowband Bioluminescent Spore",
+        "signature_hash": "32fb095de3ccedb8",
+        "input_obj": {
+          "obj_id": "wavelength_nm",
+          "name": "OpticalBand_nm",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "1",
+          "lower_int": 400,
+          "upper_int": 700,
+          "witness_int": 490,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "raw_irrad_Wm2",
+          "name": "SporeIrradiance_Wm2",
+          "si_dim": [
+            0,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "kg\u00b7s^-3",
+          "lower_int": 10,
+          "upper_int": 600,
+          "witness_int": 140,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "biolum_spore_emit",
+            "name": "BioluminescentSpore",
+            "src": "wavelength_nm",
+            "src2": null,
+            "dst": "raw_irrad_Wm2",
+            "expr_real": "0.32 * x + 15.0",
+            "lean_expr_int": "x - 350",
+            "params": {},
+            "provenance_color": "gold",
+            "author_id": "Faraday-004",
+            "origin_biome": "valley",
+            "physics_domain": "optics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "biolum_spore_emit",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Faraday-004",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "optics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Faraday-004": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "aa780071b6012964766190e87326fbebae48e462555bf585f57df3750eb75916",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_endothermic_salt": {
+      "comp": {
+        "comp_id": "seed_endothermic_salt",
+        "name": "Seed: Endothermic Salt-Hydrate Vent",
+        "signature_hash": "933771f28b9f2b6d",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "endo_cool_W",
+          "name": "EndothermicSink_W",
+          "si_dim": [
+            4,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^2\u00b7kg\u00b7s^-3",
+          "lower_int": 50,
+          "upper_int": 3000,
+          "witness_int": 1370,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "endothermic_salt_phase",
+            "name": "EndothermicSaltTranspire",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "endo_cool_W",
+            "expr_real": "1.12 * x + 220.0",
+            "lean_expr_int": "x + 220",
+            "params": {
+              "endo_flux_gain": 1.42
+            },
+            "provenance_color": "gold",
+            "author_id": "Nova-010",
+            "origin_biome": "rift",
+            "physics_domain": "phase_chemistry"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "endothermic_salt_phase",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Nova-010",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "phase_chemistry"
+        ],
+        "distinct_biomes": [
+          "rift"
+        ],
+        "contributor_weights": {
+          "Nova-010": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "43bc2cf548154ccb9acb197b762c83ae789ad851c489db0c975f7b8ebb57b2a7",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 1,
+      "unlocked_children_count": 1
+    },
+    "comp_rift_t49_p9": {
+      "comp": {
+        "comp_id": "comp_rift_t49_p9",
+        "name": "Endo-Cooled Graded Laminate Viaduct",
+        "signature_hash": "620b8e7341bc6376",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "comp_rig_kNm2",
+          "name": "EngineeredSpanRigidity_kNm2",
+          "si_dim": [
+            6,
+            2,
+            -4,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^3\u00b7kg\u00b7s^-2",
+          "lower_int": 150,
+          "upper_int": 15000,
+          "witness_int": 3440,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "graded_reed_wall",
+            "name": "RadialGradedReed",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "raw_rig_kNm2",
+            "expr_real": "max(120.0, 2150.0 - 1.45 * x)",
+            "lean_expr_int": "1850 - x",
+            "params": {
+              "fiber_angle_deg": 0.0
+            },
+            "provenance_color": "green",
+            "author_id": "Kael-002",
+            "origin_biome": "valley",
+            "physics_domain": "mechanics"
+          },
+          {
+            "map_id": "endothermic_salt_phase",
+            "name": "EndothermicSaltTranspire",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "endo_cool_W",
+            "expr_real": "1.12 * x + 220.0",
+            "lean_expr_int": "x + 220",
+            "params": {
+              "endo_flux_gain": 1.42
+            },
+            "provenance_color": "pale_yellow",
+            "author_id": "Nova-010",
+            "origin_biome": "rift",
+            "physics_domain": "phase_chemistry"
+          },
+          {
+            "map_id": "endo_laminate_asm_5dd23000",
+            "name": "EndoGradedLaminateJoin",
+            "src": "raw_rig_kNm2",
+            "src2": "endo_cool_W",
+            "dst": "comp_rig_kNm2",
+            "expr_real": "max(150.0, 0.85 * x + 2.550 * y)",
+            "lean_expr_int": "p.1 + 2 * p.2",
+            "params": {
+              "fiber_angle_deg": 35.0,
+              "endo_flux_gain": 1.4
+            },
+            "provenance_color": "gold",
+            "author_id": "Nova-010",
+            "origin_biome": "rift",
+            "physics_domain": "thermo_mechanics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "graded_reed_wall",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          },
+          {
+            "kind": "unary",
+            "map_id": "endothermic_salt_phase",
+            "in_var": "in",
+            "out_var": "xdon_0_w0",
+            "in_var2": null
+          },
+          {
+            "kind": "assembly",
+            "map_id": "endo_laminate_asm_5dd23000",
+            "in_var": "w0",
+            "out_var": "xout_2",
+            "in_var2": "xdon_0_w0"
+          }
+        ],
+        "operator_history": [
+          "Crossover(seed_graded_reedxseed_endothermic_salt)"
+        ],
+        "parent_comp_ids": [
+          "seed_graded_reed",
+          "seed_endothermic_salt"
+        ],
+        "creator_id": "Nova-010",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "mechanics",
+          "phase_chemistry",
+          "thermo_mechanics"
+        ],
+        "distinct_biomes": [
+          "rift",
+          "valley"
+        ],
+        "contributor_weights": {
+          "Kael-002": 0.24242424242424246,
+          "Nova-010": 0.7575757575757576
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "09a030217e759584d63d410998eece043beb633a67a84b0432854bddd4f903e4",
+      "pde_outcome": {
+        "challenge_id": "zone2_magma_rift",
+        "passed": true,
+        "predicted_metric": 4255.525,
+        "simulated_pde_metric": 4197.4438,
+        "rel_model_error": 0.0138,
+        "target_threshold": 2400.0,
+        "ood_explosion": false,
+        "r2_uncoupled_prior": -0.929,
+        "is_novel_u_perp": true,
+        "field_diagnostics": {
+          "T_midspan_K": 588.8401,
+          "midspan_deflection_m": 0.1303,
+          "laminate_gain": 3.0427
+        }
+      },
+      "tick_discovered": 49,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_bragg_quartz": {
+      "comp": {
+        "comp_id": "seed_bragg_quartz",
+        "name": "Seed: Birefringent Bragg Quartz Stack",
+        "signature_hash": "8bdb21704463d8cd",
+        "input_obj": {
+          "obj_id": "wavelength_nm",
+          "name": "OpticalBand_nm",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "1",
+          "lower_int": 400,
+          "upper_int": 700,
+          "witness_int": 490,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "cavity_q",
+          "name": "BraggCavityFactor",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "1",
+          "lower_int": 1,
+          "upper_int": 20,
+          "witness_int": 10,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "bragg_quartz_stack",
+            "name": "BirefringentBraggStack",
+            "src": "wavelength_nm",
+            "src2": null,
+            "dst": "cavity_q",
+            "expr_real": "max(2.0, 12.0 - 0.01 * abs(x - 490.0))",
+            "lean_expr_int": "10",
+            "params": {
+              "bragg_pairs": 9.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Nova-026",
+            "origin_biome": "caverns",
+            "physics_domain": "wave_physics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "bragg_quartz_stack",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Nova-026",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "wave_physics"
+        ],
+        "distinct_biomes": [
+          "caverns"
+        ],
+        "contributor_weights": {
+          "Nova-026": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "0dd5d44fcff0781186b6b8ba8560b83deaff45e03563d45bbe08611dc0b2021e",
+      "pde_outcome": null,
+      "tick_discovered": 50,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_piezo_basalt": {
+      "comp": {
+        "comp_id": "seed_piezo_basalt",
+        "name": "Seed: Piezoelectric Basalt Pillar",
+        "signature_hash": "49138cc073823ddf",
+        "input_obj": {
+          "obj_id": "surge_current_A",
+          "name": "StormImpulse_A",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "si_pretty": "A",
+          "lower_int": 50,
+          "upper_int": 1000,
+          "witness_int": 420,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "raw_piezo_kW",
+          "name": "UnshuntedPiezo_kW",
+          "si_dim": [
+            4,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^2\u00b7kg\u00b7s^-3",
+          "lower_int": 20,
+          "upper_int": 2200,
+          "witness_int": 840,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "piezo_basalt_transduce",
+            "name": "PiezoBasaltColumn",
+            "src": "surge_current_A",
+            "src2": null,
+            "dst": "raw_piezo_kW",
+            "expr_real": "1.35 * x + 80.0",
+            "lean_expr_int": "2 * x",
+            "params": {},
+            "provenance_color": "gold",
+            "author_id": "Euler-029",
+            "origin_biome": "peaks",
+            "physics_domain": "piezoelectrics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "piezo_basalt_transduce",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Euler-029",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "piezoelectrics"
+        ],
+        "distinct_biomes": [
+          "peaks"
+        ],
+        "contributor_weights": {
+          "Euler-029": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "da1bd6b2af17d674ffe5763ff5cdac2d9b1b8e23e09dcfae9c010ca36f4a167e",
+      "pde_outcome": null,
+      "tick_discovered": 50,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    }
+  }
+}

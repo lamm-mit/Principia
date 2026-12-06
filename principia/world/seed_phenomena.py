@@ -290,6 +290,16 @@ def synthesize_compositional_candidate(
 
     recipient = registry.get(rec_id) or next(iter(registry.values()))
     donor = registry.get(don_id) or next(iter(registry.values()))
+    # Canonicalize commutative (recipient, donor) ordering when players swap parent slots
+    expected_donor_prefix = {
+        "zone2_magma_rift": "seed_endothermic",
+        "zone3_prism_caverns": "seed_bragg",
+        "zone4_piezo_peaks": "seed_inductive",
+        "zone5_horizon_collider": "seed_supercond",
+    }.get(target_zone, "")
+    if expected_donor_prefix and rec_id.startswith(expected_donor_prefix) and not don_id.startswith(expected_donor_prefix):
+        recipient, donor = donor, recipient
+        rec_id, don_id = don_id, rec_id
     import hashlib
     llm_lean_raw = spec.get("lean_expr_int")
     llm_real_raw = spec.get("expr_real")

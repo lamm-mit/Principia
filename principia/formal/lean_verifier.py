@@ -159,7 +159,7 @@ _VERIFICATION_CACHE: dict[str, LeanVerificationResult] = {}
 def verify_lean_certificate(
     certificate_code: str,
     expected_statement_sha256: str | None = None,
-    timeout_sec: float = 20.0,
+    timeout_sec: float = 40.0,
 ) -> LeanVerificationResult:
     """Compiles `certificate_code` against `Principia.olean` and enforces the strict axiom audit."""
     t0 = time.perf_counter()
@@ -232,7 +232,7 @@ def verify_lean_certificate(
         )
 
     lean_dir = get_lean_project_dir()
-    tmp_dir = lean_dir / "certificates_tmp"
+    tmp_dir = Path(tempfile.gettempdir()) / "principia_lean_certs"
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
     env = os.environ.copy()

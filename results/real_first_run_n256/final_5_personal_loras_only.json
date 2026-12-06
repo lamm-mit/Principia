@@ -1,0 +1,1292 @@
+{
+  "status": "completed",
+  "arm": "5_personal_loras_only",
+  "hf_model_id": "google/gemma-4-E4B-it",
+  "device": "cuda",
+  "n_players": 256,
+  "total_ticks": 160,
+  "total_tokens_generated": 88160,
+  "json_parse_rate": 0.9949,
+  "elapsed_sec": 1973.05,
+  "final_summary": {
+    "tick": 160,
+    "era": 1,
+    "horizon_collider_ignited": false,
+    "unlocked_zones": [
+      "valley"
+    ],
+    "global_instruments": [
+      "calorimeter",
+      "spectrometer"
+    ],
+    "registry_size": 4,
+    "novel_u_perp_discoveries": 0,
+    "discovery_reproduction_Rd": 0.275,
+    "total_lean_checks": 10,
+    "total_lean_passes": 6,
+    "total_ood_explosions": 0,
+    "canon_buffer_size": 0,
+    "archetype_distribution": {
+      "Frontier Delver": 225,
+      "Crossover Alchemist": 3,
+      "Continuum Artificer": 28
+    },
+    "avalanche_sizes": [
+      3,
+      3
+    ],
+    "eureka_events": [
+      {
+        "tick": 1,
+        "type": "instrument",
+        "name": "calorimeter",
+        "author": "Turing-009"
+      },
+      {
+        "tick": 1,
+        "type": "instrument",
+        "name": "spectrometer",
+        "author": "Hooke-015"
+      }
+    ]
+  },
+  "final_lora_phylogeny": {
+    "n_players": 256,
+    "n_eff_weights": 17.951,
+    "mean_player_frob": 0.03937,
+    "trunk_frob": 0.0,
+    "mean_pairwise_cos": 0.05044,
+    "phi2_index": 0.0,
+    "player_norms": [
+      0.4887,
+      0.4902,
+      0.4898,
+      0.4284,
+      0.4444,
+      0.4431,
+      0.4801,
+      0.4804,
+      0.4812,
+      0.4723,
+      0.4699,
+      0.4188,
+      0.4989,
+      0.2776,
+      0.4942,
+      0.0,
+      0.0,
+      0.0,
+      0.2552,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cos_matrix_sample": [
+      [
+        1.0,
+        -0.006000000052154064,
+        -0.04399999976158142,
+        -0.013000000268220901,
+        -0.04800000041723251,
+        -0.014000000432133675,
+        0.014999999664723873,
+        0.05400000140070915,
+        -0.023000000044703484,
+        -0.07999999821186066,
+        0.0820000022649765,
+        0.07199999690055847,
+        -0.019999999552965164,
+        -0.08500000089406967,
+        0.08100000023841858,
+        -0.010999999940395355
+      ],
+      [
+        -0.006000000052154064,
+        1.0,
+        0.03700000047683716,
+        -0.01899999938905239,
+        0.03700000047683716,
+        -0.07900000363588333,
+        0.03999999910593033,
+        0.057999998331069946,
+        0.08699999749660492,
+        0.10199999809265137,
+        0.013000000268220901,
+        -0.08799999952316284,
+        0.07000000029802322,
+        -0.05999999865889549,
+        0.004999999888241291,
+        0.7630000114440918
+      ],
+      [
+        -0.04399999976158142,
+        0.03700000047683716,
+        1.0,
+        0.035999998450279236,
+        -0.032999999821186066,
+        0.07000000029802322,
+        0.07000000029802322,
+        0.1080000028014183,
+        0.012000000104308128,
+        0.004000000189989805,
+        0.11500000208616257,
+        0.0949999988079071,
+        -0.12800000607967377,
+        0.05400000140070915,
+        -0.0020000000949949026,
+        0.06499999761581421
+      ],
+      [
+        -0.013000000268220901,
+        -0.01899999938905239,
+        0.035999998450279236,
+        1.0,
+        -0.032999999821186066,
+        -0.02500000037252903,
+        -0.14499999582767487,
+        -0.013000000268220901,
+        0.04800000041723251,
+        0.041999999433755875,
+        0.0020000000949949026,
+        -0.03999999910593033,
+        -0.00800000037997961,
+        0.10199999809265137,
+        0.039000000804662704,
+        -0.020999999716877937
+      ],
+      [
+        -0.04800000041723251,
+        0.03700000047683716,
+        -0.032999999821186066,
+        -0.032999999821186066,
+        1.0,
+        0.03200000151991844,
+        -0.04100000113248825,
+        -0.014999999664723873,
+        0.05700000002980232,
+        0.11800000071525574,
+        0.007000000216066837,
+        -0.08100000023841858,
+        0.13600000739097595,
+        -0.04500000178813934,
+        -0.05999999865889549,
+        0.03400000184774399
+      ],
+      [
+        -0.014000000432133675,
+        -0.07900000363588333,
+        0.07000000029802322,
+        -0.02500000037252903,
+        0.03200000151991844,
+        1.0,
+        0.017999999225139618,
+        0.03200000151991844,
+        -0.0949999988079071,
+        -0.013000000268220901,
+        -0.08299999684095383,
+        -0.02199999988079071,
+        -0.03700000047683716,
+        -0.08399999886751175,
+        0.0020000000949949026,
+        -0.0820000022649765
+      ],
+      [
+        0.014999999664723873,
+        0.03999999910593033,
+        0.07000000029802322,
+        -0.14499999582767487,
+        -0.04100000113248825,
+        0.017999999225139618,
+        1.0,
+        0.007000000216066837,
+        0.024000000208616257,
+        0.009999999776482582,
+        -0.004999999888241291,
+        0.09000000357627869,
+        0.028999999165534973,
+        -0.0860000029206276,
+        -0.039000000804662704,
+        0.06700000166893005
+      ],
+      [
+        0.05400000140070915,
+        0.057999998331069946,
+        0.1080000028014183,
+        -0.013000000268220901,
+        -0.014999999664723873,
+        0.03200000151991844,
+        0.007000000216066837,
+        1.0,
+        0.14499999582767487,
+        0.06400000303983688,
+        0.04899999871850014,
+        0.06499999761581421,
+        -0.06199999898672104,
+        -0.013000000268220901,
+        0.004999999888241291,
+        0.03799999877810478
+      ],
+      [
+        -0.023000000044703484,
+        0.08699999749660492,
+        0.012000000104308128,
+        0.04800000041723251,
+        0.05700000002980232,
+        -0.0949999988079071,
+        0.024000000208616257,
+        0.14499999582767487,
+        1.0,
+        0.09000000357627869,
+        0.0,
+        0.0729999989271164,
+        0.125,
+        0.0010000000474974513,
+        0.12300000339746475,
+        0.08299999684095383
+      ],
+      [
+        -0.07999999821186066,
+        0.10199999809265137,
+        0.004000000189989805,
+        0.041999999433755875,
+        0.11800000071525574,
+        -0.013000000268220901,
+        0.009999999776482582,
+        0.06400000303983688,
+        0.09000000357627869,
+        1.0,
+        -0.08500000089406967,
+        -0.0689999982714653,
+        0.0729999989271164,
+        0.020999999716877937,
+        -0.04399999976158142,
+        0.06800000369548798
+      ],
+      [
+        0.0820000022649765,
+        0.013000000268220901,
+        0.11500000208616257,
+        0.0020000000949949026,
+        0.007000000216066837,
+        -0.08299999684095383,
+        -0.004999999888241291,
+        0.04899999871850014,
+        0.0,
+        -0.08500000089406967,
+        1.0,
+        0.04399999976158142,
+        -0.017999999225139618,
+        -0.04500000178813934,
+        0.0010000000474974513,
+        -0.01899999938905239
+      ],
+      [
+        0.07199999690055847,
+        -0.08799999952316284,
+        0.0949999988079071,
+        -0.03999999910593033,
+        -0.08100000023841858,
+        -0.02199999988079071,
+        0.09000000357627869,
+        0.06499999761581421,
+        0.0729999989271164,
+        -0.0689999982714653,
+        0.04399999976158142,
+        1.0,
+        -0.12099999934434891,
+        -0.017000000923871994,
+        -0.026000000536441803,
+        -0.05000000074505806
+      ],
+      [
+        -0.019999999552965164,
+        0.07000000029802322,
+        -0.12800000607967377,
+        -0.00800000037997961,
+        0.13600000739097595,
+        -0.03700000047683716,
+        0.028999999165534973,
+        -0.06199999898672104,
+        0.125,
+        0.0729999989271164,
+        -0.017999999225139618,
+        -0.12099999934434891,
+        1.0,
+        -0.1469999998807907,
+        0.004999999888241291,
+        0.05299999937415123
+      ],
+      [
+        -0.08500000089406967,
+        -0.05999999865889549,
+        0.05400000140070915,
+        0.10199999809265137,
+        -0.04500000178813934,
+        -0.08399999886751175,
+        -0.0860000029206276,
+        -0.013000000268220901,
+        0.0010000000474974513,
+        0.020999999716877937,
+        -0.04500000178813934,
+        -0.017000000923871994,
+        -0.1469999998807907,
+        1.0,
+        -0.04600000008940697,
+        -0.02500000037252903
+      ],
+      [
+        0.08100000023841858,
+        0.004999999888241291,
+        -0.0020000000949949026,
+        0.039000000804662704,
+        -0.05999999865889549,
+        0.0020000000949949026,
+        -0.039000000804662704,
+        0.004999999888241291,
+        0.12300000339746475,
+        -0.04399999976158142,
+        0.0010000000474974513,
+        -0.026000000536441803,
+        0.004999999888241291,
+        -0.04600000008940697,
+        1.0,
+        0.004999999888241291
+      ],
+      [
+        -0.010999999940395355,
+        0.7630000114440918,
+        0.06499999761581421,
+        -0.020999999716877937,
+        0.03400000184774399,
+        -0.0820000022649765,
+        0.06700000166893005,
+        0.03799999877810478,
+        0.08299999684095383,
+        0.06800000369548798,
+        -0.01899999938905239,
+        -0.05000000074505806,
+        0.05299999937415123,
+        -0.02500000037252903,
+        0.004999999888241291,
+        1.0
+      ]
+    ]
+  },
+  "timeline": [
+    {
+      "tick": 16,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 4,
+      "total_lean_passes": 4,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -2.50119,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 4656,
+      "elapsed_sec": 155.9,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 5.876,
+        "mean_player_frob": 0.00269,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.03494,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 32,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 4,
+      "total_lean_passes": 4,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -0.10886,
+      "json_parse_rate": 0.9941,
+      "total_tokens_generated": 14896,
+      "elapsed_sec": 367.8,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 18.727,
+        "mean_player_frob": 0.01088,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.01588,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 6,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 48,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 4,
+      "total_lean_passes": 4,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -0.08869,
+      "json_parse_rate": 0.9935,
+      "total_tokens_generated": 23312,
+      "elapsed_sec": 559.4,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 18.718,
+        "mean_player_frob": 0.01465,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.01582,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 64,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 9,
+      "total_lean_passes": 5,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 228,
+        "Continuum Artificer": 28
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -0.26143,
+      "json_parse_rate": 0.9922,
+      "total_tokens_generated": 35312,
+      "elapsed_sec": 788.5,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 19.922,
+        "mean_player_frob": 0.02094,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.02381,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 6,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 80,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 9,
+      "total_lean_passes": 5,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 228,
+        "Continuum Artificer": 28
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -0.09708,
+      "json_parse_rate": 0.993,
+      "total_tokens_generated": 44432,
+      "elapsed_sec": 986.6,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 20.756,
+        "mean_player_frob": 0.02387,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.02135,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 96,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 10,
+      "total_lean_passes": 6,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 226,
+        "Crossover Alchemist": 2,
+        "Continuum Artificer": 28
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -2.50411,
+      "json_parse_rate": 0.9941,
+      "total_tokens_generated": 51744,
+      "elapsed_sec": 1167.0,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 19.506,
+        "mean_player_frob": 0.02759,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.03078,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 6,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 112,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 10,
+      "total_lean_passes": 6,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 226,
+        "Crossover Alchemist": 2,
+        "Continuum Artificer": 28
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -0.09707,
+      "json_parse_rate": 0.9944,
+      "total_tokens_generated": 61120,
+      "elapsed_sec": 1368.3,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 19.533,
+        "mean_player_frob": 0.02979,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.03074,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 128,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 10,
+      "total_lean_passes": 6,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 226,
+        "Crossover Alchemist": 2,
+        "Continuum Artificer": 28
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -0.12596,
+      "json_parse_rate": 0.9946,
+      "total_tokens_generated": 69888,
+      "elapsed_sec": 1569.6,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 18.922,
+        "mean_player_frob": 0.03385,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.03994,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 6,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 144,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 10,
+      "total_lean_passes": 6,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 225,
+        "Crossover Alchemist": 2,
+        "Continuum Artificer": 29
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -0.12596,
+      "json_parse_rate": 0.9948,
+      "total_tokens_generated": 78304,
+      "elapsed_sec": 1762.5,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 18.956,
+        "mean_player_frob": 0.03563,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.0399,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 160,
+      "era": 1,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "spectrometer"
+      ],
+      "registry_size": 4,
+      "novel_u_perp_discoveries": 0,
+      "discovery_reproduction_Rd": 0.275,
+      "total_lean_checks": 10,
+      "total_lean_passes": 6,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 0,
+      "archetype_distribution": {
+        "Frontier Delver": 225,
+        "Crossover Alchemist": 3,
+        "Continuum Artificer": 28
+      },
+      "avalanche_sizes": [
+        3,
+        3
+      ],
+      "eureka_events": [
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Turing-009"
+        },
+        {
+          "tick": 1,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Hooke-015"
+        }
+      ],
+      "grpo_loss": -0.12596,
+      "json_parse_rate": 0.9949,
+      "total_tokens_generated": 88160,
+      "elapsed_sec": 1972.5,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 17.951,
+        "mean_player_frob": 0.03937,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.05044,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 6,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    }
+  ],
+  "accepted_registry": {
+    "seed_graded_reed": {
+      "comp": {
+        "comp_id": "seed_graded_reed",
+        "name": "Seed: Radially Graded Valley Reed",
+        "signature_hash": "7eae2374f992652a",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "raw_rig_kNm2",
+          "name": "NaturalReedRigidity_kNm2",
+          "si_dim": [
+            6,
+            2,
+            -4,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^3\u00b7kg\u00b7s^-2",
+          "lower_int": 50,
+          "upper_int": 4000,
+          "witness_int": 700,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "graded_reed_wall",
+            "name": "RadialGradedReed",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "raw_rig_kNm2",
+            "expr_real": "max(120.0, 2150.0 - 1.45 * x)",
+            "lean_expr_int": "1850 - x",
+            "params": {
+              "fiber_angle_deg": 0.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Kael-002",
+            "origin_biome": "valley",
+            "physics_domain": "mechanics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "graded_reed_wall",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Kael-002",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "mechanics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Kael-002": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "bcf538665b273279a13847ac5ed56ac39a7ff10b0f35ed9ab8de81ab3053b39e",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_phototropic_stalk": {
+      "comp": {
+        "comp_id": "seed_phototropic_stalk",
+        "name": "Seed: Phototropic Fiber-Sliding Stalk",
+        "signature_hash": "2dbd7376a5cd7551",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "endo_cool_W",
+          "name": "EndothermicSink_W",
+          "si_dim": [
+            4,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^2\u00b7kg\u00b7s^-3",
+          "lower_int": 50,
+          "upper_int": 3000,
+          "witness_int": 1370,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "phototropic_reorient",
+            "name": "PhototropicFiberSlide",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "endo_cool_W",
+            "expr_real": "0.55 * x + 120.0",
+            "lean_expr_int": "x + 120",
+            "params": {
+              "fiber_angle_deg": 38.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Ada-003",
+            "origin_biome": "valley",
+            "physics_domain": "bio_mechanics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "phototropic_reorient",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Ada-003",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "bio_mechanics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Ada-003": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "53db908a3bb5995f737bfdb4d0ad239836d823b3fc48a3a9bc9df2a66692ce08",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_biolum_spore": {
+      "comp": {
+        "comp_id": "seed_biolum_spore",
+        "name": "Seed: Narrowband Bioluminescent Spore",
+        "signature_hash": "32fb095de3ccedb8",
+        "input_obj": {
+          "obj_id": "wavelength_nm",
+          "name": "OpticalBand_nm",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "1",
+          "lower_int": 400,
+          "upper_int": 700,
+          "witness_int": 490,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "raw_irrad_Wm2",
+          "name": "SporeIrradiance_Wm2",
+          "si_dim": [
+            0,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "kg\u00b7s^-3",
+          "lower_int": 10,
+          "upper_int": 600,
+          "witness_int": 140,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "biolum_spore_emit",
+            "name": "BioluminescentSpore",
+            "src": "wavelength_nm",
+            "src2": null,
+            "dst": "raw_irrad_Wm2",
+            "expr_real": "0.32 * x + 15.0",
+            "lean_expr_int": "x - 350",
+            "params": {},
+            "provenance_color": "gold",
+            "author_id": "Faraday-004",
+            "origin_biome": "valley",
+            "physics_domain": "optics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "biolum_spore_emit",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Faraday-004",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "optics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Faraday-004": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "aa780071b6012964766190e87326fbebae48e462555bf585f57df3750eb75916",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_endothermic_salt": {
+      "comp": {
+        "comp_id": "seed_endothermic_salt",
+        "name": "Seed: Endothermic Salt-Hydrate Vent",
+        "signature_hash": "933771f28b9f2b6d",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "endo_cool_W",
+          "name": "EndothermicSink_W",
+          "si_dim": [
+            4,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^2\u00b7kg\u00b7s^-3",
+          "lower_int": 50,
+          "upper_int": 3000,
+          "witness_int": 1370,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "endothermic_salt_phase",
+            "name": "EndothermicSaltTranspire",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "endo_cool_W",
+            "expr_real": "1.12 * x + 220.0",
+            "lean_expr_int": "x + 220",
+            "params": {
+              "endo_flux_gain": 1.42
+            },
+            "provenance_color": "gold",
+            "author_id": "Nova-010",
+            "origin_biome": "rift",
+            "physics_domain": "phase_chemistry"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "endothermic_salt_phase",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Nova-010",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "phase_chemistry"
+        ],
+        "distinct_biomes": [
+          "rift"
+        ],
+        "contributor_weights": {
+          "Nova-010": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "43bc2cf548154ccb9acb197b762c83ae789ad851c489db0c975f7b8ebb57b2a7",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    }
+  }
+}

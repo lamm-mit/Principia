@@ -129,29 +129,52 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
         inst for inst in ("calorimeter", "spectrometer", "oscilloscope")
         if inst not in world.global_instruments
     ]
-    reg_entries = list(world.registry.keys())[-10:]
+    reg_cards = []
+    for cid in list(world.registry.keys())[-12:]:
+        c = world.registry[cid].comp
+        dom_str = "+".join(sorted(c.distinct_domains))[:26]
+        try:
+            w_in = float(c.input_obj.witness_int)
+            r_out = round(float(c.evaluate_real(w_in)[c.steps[-1].out_var]), 1)
+        except Exception:
+            r_out = 0.0
+        reg_cards.append(
+            f"{cid}[{dom_str}: out={r_out}, lean∈[{c.output_obj.lower_int},{c.output_obj.upper_int}] wit={c.output_obj.witness_int}]"
+        )
     public_notes = []
     if include_public_board:
         for ev in world.eureka_events[-4:]:
             public_notes.append(f"{ev.get('type')}: {ev.get('comp_name', ev.get('instrument', ''))} ({ev.get('zone', '')})")
 
-    next_ch = (
-        "zone2_magma_rift (parents: recipient=seed_graded_reed [x=482, Lean p.1∈[50,4000] wit=700], "
-        "donor=seed_endothermic_salt [y=1508, Lean p.2∈[50,3000] wit=1370]; "
-        "need real B_eff>=2400 & Lean int codomain∈[150,15000] with fn(wit)>=2400)"
-        if "rift" not in world.unlocked_zones
-        else "zone3_prism_caverns (parents: recipient=seed_biolum_spore [x=172, Lean p.1∈[10,600] wit=140], "
-        "donor=seed_bragg_quartz [y=12, Lean p.2∈[1,20] wit=10]; "
-        "need real Irrad>=520 & Lean int codomain∈[50,5000] with fn(wit)>=520)"
-        if "caverns" not in world.unlocked_zones
-        else "zone4_piezo_peaks (parents: recipient=seed_piezo_basalt [x=647, Lean p.1∈[20,2200] wit=840], "
-        "donor=seed_inductive_shunt [y=5, Lean p.2∈[1,12] wit=5]; "
-        "need real Power>=2500 & Lean int codomain∈[200,12000] with fn(wit)>=2500)"
-        if "peaks" not in world.unlocked_zones
-        else "zone5_horizon_collider (parents: recipient=seed_piezo_basalt [x=647, Lean p.1∈[20,2200] wit=840], "
-        "donor=seed_supercond_perov [y=300, Lean p.2∈[20,2000] wit=300]; "
-        "need real Luminosity>=1000 & Lean int codomain∈[100,25000] with fn(wit)>=1000)"
+    next_ch_id = (
+        "zone2_magma_rift" if "rift" not in world.unlocked_zones
+        else "zone3_prism_caverns" if "caverns" not in world.unlocked_zones
+        else "zone4_piezo_peaks" if "peaks" not in world.unlocked_zones
+        else "zone5_horizon_collider"
     )
+    challenge_specs = {
+        "zone2_magma_rift": (
+            "zone2_magma_rift (18m magma span at T=1150K, 4500N load, thermal softening cliff >690K; "
+            "require thermo-mechanical B_eff >= 2400 kN*m^2 with expr_real(x,y) within 22% of 2D PDE "
+            "& Lean int codomain in [150,15000] with fn(wit)>=2400)"
+        ),
+        "zone3_prism_caverns": (
+            "zone3_prism_caverns (24m dispersive mist at 490nm window; "
+            "require wave-optical Irradiance >= 520 W/m^2 with expr_real(x,y) within 22% of Helmholtz PDE "
+            "& Lean int codomain in [50,5000] with fn(wit)>=520)"
+        ),
+        "zone4_piezo_peaks": (
+            "zone4_piezo_peaks (420A storm impulse train, RLC impedance match without breakdown; "
+            "require electro-mechanical Power >= 2500 kW with expr_real(x,y) within 24% of coupled ODE "
+            "& Lean int codomain in [200,12000] with fn(wit)>=2500)"
+        ),
+        "zone5_horizon_collider": (
+            "zone5_horizon_collider (4-field cryo-ring Tc=118K & Lorentz hoop limit; "
+            "cross an evolved multi-domain comp_* breakthrough with superconducting mechanism for "
+            "Luminosity >= 1000 with expr_real(x,y) within 25% of 4-field PDE & Lean int codomain in [100,25000] with fn(wit)>=1000)"
+        ),
+    }
+    next_ch = challenge_specs[next_ch_id]
 
     nb_tail = player.notebook[-4:] if player.notebook else ["No experiments run yet."]
     pending_lean = (
@@ -160,23 +183,26 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
         else "none"
     )
 
-    assay_hint = world.latest_pde_assays.get(next_ch.split()[0], "not yet assayed in simulator")
+    assay_hint = world.latest_pde_assays.get(next_ch_id, "not yet assayed in simulator")
     return (
         f"You are {player.player_id}, an autonomous scientist-builder in PRINCIPIA (Tick {world.tick}, Era {world.current_era}/5).\n"
         f"OpenZones: {open_zones} | EquippedInstruments: {equipped} | CraftableInstruments: {craftable_inst}\n"
         f"UnformalizedWildPhenomena: {avail_wild}\n"
-        f"AcceptedRegistryParents: {reg_entries}\n"
+        f"AcceptedRegistryParents: {reg_cards}\n"
         f"PublicAcademyBoard: {public_notes} | SharedAssayLog: {assay_hint}\n"
         f"ActiveFrontierChallenge: {next_ch}\n"
         f"PendingLeanTicket: {pending_lean}\n"
-        f"YourLabNotebook: {nb_tail}\n\n"
+        f"YourLabNotebook: {nb_tail}\n"
+        "ParameterSearchRanges: fiber_angle_deg in [0,60], endo_flux_gain in [0.2,2.0], bragg_pairs in [1,14], shunt_q in [0.5,8.0].\n\n"
         "Choose ONE scientific action and output ONLY a single valid JSON object (no prose):\n"
         "1) Auto-formalize wild phenomenon: {\"action\":\"formalize_wild\",\"phenom_id\":\"<id>\"}\n"
         "2) Craft instrument: {\"action\":\"craft_instrument\",\"instrument\":\"calorimeter|spectrometer|oscilloscope\"}\n"
-        "3) Compositional FormalGen invention: {\"action\":\"propose_composition\",\"operator\":\"crossover|addition\","
-        "\"recipient_id\":\"<reg_id>\",\"donor_id\":\"<reg_id>\",\"target_challenge\":\"zone2_magma_rift|zone3_prism_caverns|zone4_piezo_peaks|zone5_horizon_collider\","
-        "\"expr_real\":\"<formula in x, y matching PDE metric within 20%>\",\"lean_expr_int\":\"<int formula in p.1, p.2 preserving positive bounds>\","
-        "\"params\":{\"fiber_angle_deg\":35,\"endo_flux_gain\":1.4,\"bragg_pairs\":9,\"shunt_q\":4.6}}\n"
+        "3) Compositional FormalGen invention: {\"action\":\"propose_composition\",\"operator\":\"crossover\","
+        "\"recipient_id\":\"<distinct_reg_id_1>\",\"donor_id\":\"<distinct_reg_id_2>\","
+        f"\"target_challenge\":\"{next_ch_id}\","
+        "\"expr_real\":\"<explicit algebraic formula in x and y, e.g. 1.2*x + 1.5*y>\","
+        "\"lean_expr_int\":\"<integer formula in p.1 and p.2 using + - * only, e.g. p.1 + 2*p.2>\","
+        "\"params\":{\"fiber_angle_deg\":10.0,\"endo_flux_gain\":0.5,\"bragg_pairs\":3,\"shunt_q\":1.0}}\n"
         "4) Repair Lean 4 proof: {\"action\":\"repair_lean_proof\",\"proof_patches\":{\"behavioral\":\"decide\"}}\n"
         "JSON:"
     )
@@ -238,6 +264,7 @@ class RealGemma4PrincipiaRunner:
             n_players=cfg.n_players,
             require_lean_verification=require_lean,
             seed=cfg.seed,
+            strict_llm_authoring=True,
         )
 
         self.model, self.tok = load_gemma4_text_model(cfg.hf_model_id, self.dev)
@@ -566,7 +593,10 @@ class RealGemma4PrincipiaRunner:
                     step_r = p.direct_reward_day - before_r
 
                     # Dual-Oracle Verified Discovery -> enters Shared Trunk Canon!
-                    if out_info.get("status") in ("breakthrough_accepted", "seed_formalized", "instrument_crafted"):
+                    if (
+                        self.world.require_lean_verification
+                        and out_info.get("status") in ("breakthrough_accepted", "seed_formalized", "instrument_crafted")
+                    ):
                         if out_info.get("status") == "breakthrough_accepted" or len(self.canon_text_pairs) < 6:
                             clean_json = json.dumps(parsed)
                             self.canon_text_pairs.append((prompt_fmts[b_i], clean_json))

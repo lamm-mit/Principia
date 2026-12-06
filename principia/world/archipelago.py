@@ -132,9 +132,11 @@ class PrincipiaWorld:
         n_players: int = 64,
         require_lean_verification: bool = True,
         seed: int = 101,
+        strict_llm_authoring: bool = False,
     ) -> None:
         self.n_players = n_players
         self.require_lean_verification = require_lean_verification
+        self.strict_llm_authoring = strict_llm_authoring
         self.rng = np.random.default_rng(seed)
         self.tick = 0
 
@@ -411,6 +413,10 @@ class PrincipiaWorld:
         if rec_req not in self.registry or don_req not in self.registry:
             player.direct_reward_day -= 0.03
             return {"status": "missing_parent_in_registry"}
+        if self.strict_llm_authoring and rec_req == don_req:
+            player.direct_reward_day -= 0.04
+            player.notebook.append("Rejected: recipient_id and donor_id must be two distinct Registry mechanisms.")
+            return {"status": "distinct_parents_required"}
         if target_ch == "zone3_prism_caverns" and "rift" not in self.unlocked_zones:
             return {"status": "frontier_locked_prerequisite"}
         if target_ch == "zone4_piezo_peaks" and "caverns" not in self.unlocked_zones:
@@ -420,7 +426,21 @@ class PrincipiaWorld:
 
         reg_map = {k: v.comp for k, v in self.registry.items()}
         step_uid = f"t{self.tick}_p{player.player_idx}"
-        cand_comp = synthesize_compositional_candidate(decision, reg_map, player.player_id, step_uid)
+        try:
+            cand_comp = synthesize_compositional_candidate(
+                decision,
+                reg_map,
+                player.player_id,
+                step_uid,
+                strict_llm_authoring=self.strict_llm_authoring,
+            )
+        except ValueError as exc:
+            player.direct_reward_day -= 0.06
+            player.cumulative_reward -= 0.06
+            player.notebook.append(
+                f"Syntax rejected ({exc}): write explicit algebraic expr_real(x,y) and integer lean_expr_int(p.1,p.2) using + - * only."
+            )
+            return {"status": str(exc)}
 
         cert_code = ""
         stmt_hash = cand_comp.signature_hash()
@@ -468,8 +488,19 @@ class PrincipiaWorld:
     ) -> dict[str, Any]:
         solver = CHALLENGE_SOLVERS.get(target_challenge, CHALLENGE_SOLVERS["zone2_magma_rift"])
         outcome = solver(comp)
+        try:
+            wire_state = comp.evaluate_real(float(comp.input_obj.witness_int))
+            last_st = comp.steps[-1]
+            x_wire = round(float(wire_state.get(last_st.in_var, 0.0)), 1)
+            y_wire = round(float(wire_state.get(last_st.in_var2, 0.0)), 1) if last_st.in_var2 else 0.0
+        except Exception:
+            x_wire, y_wire = 0.0, 0.0
+        diag_compact = {k: round(v, 2) for k, v in outcome.field_diagnostics.items()}
+        asm_params = {k: round(float(v), 2) for k, v in comp.maps[-1].params.items()}
         self.latest_pde_assays[target_challenge] = (
-            f"measured_PDE={outcome.simulated_pde_metric:.1f} (target>={outcome.target_threshold:.0f})"
+            f"parents={comp.parent_comp_ids[:2]} (x={x_wire}, y={y_wire}) params={asm_params} -> "
+            f"measured_PDE={outcome.simulated_pde_metric:.1f} (target>={outcome.target_threshold:.0f}, "
+            f"ood_explosion={outcome.ood_explosion}), diag={diag_compact}"
         )
 
         if outcome.ood_explosion:
@@ -479,7 +510,8 @@ class PrincipiaWorld:
             player.direct_reward_day -= 0.35
             player.cumulative_reward -= 0.35
             player.notebook.append(
-                f"OOD EXPLOSION on {target_challenge}! Diagnostics={outcome.field_diagnostics}"
+                f"OOD EXPLOSION on {target_challenge} with {comp.parent_comp_ids[:2]} (x={x_wire},y={y_wire}) "
+                f"params={asm_params}: sim={outcome.simulated_pde_metric:.1f}, diag={diag_compact}"
             )
             # Knock player back to Royal Academy Infirmary!
             vx, vy = ZONE_COORDS["valley"]
@@ -562,8 +594,9 @@ class PrincipiaWorld:
         player.direct_reward_day += prox_bonus - 0.02
         player.cumulative_reward += prox_bonus - 0.02
         player.notebook.append(
-            f"PDE Assay {target_challenge}: sim={outcome.simulated_pde_metric:.1f} (need>={outcome.target_threshold:.0f}), "
-            f"your expr pred={outcome.predicted_metric:.1f} (rel_err={outcome.rel_model_error:.2f})"
+            f"PDE Assay {target_challenge} {comp.parent_comp_ids[:2]} (x={x_wire},y={y_wire}) params={asm_params}: "
+            f"sim={outcome.simulated_pde_metric:.1f} (need>={outcome.target_threshold:.0f}), "
+            f"pred={outcome.predicted_metric:.1f} (rel_err={outcome.rel_model_error:.2f}), diag={diag_compact}"
         )
         return {"status": "pde_subthreshold", "pde": outcome.to_dict()}
 

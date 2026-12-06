@@ -20,7 +20,10 @@ lean/certificates_tmp/
 # Checkpoints, large LoRA weights & runtime traces
 runs/
 results/*.pt
+results/**/*.pt
 results/*.safetensors
+results/**/*.safetensors
+results/**/live_status_*.json
 results/*.npz
 results/*.jsonl.gz
 checkpoints/

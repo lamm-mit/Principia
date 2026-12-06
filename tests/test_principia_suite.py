@@ -131,6 +131,238 @@ class TestPrincipiaSuite(unittest.TestCase):
         phylo = compute_lora_phylogeny_metrics([mod])
         self.assertGreater(phylo["n_eff_weights"], 10.0)
 
+    def test_04_strict_zero_fallback_scientific_integrity(self) -> None:
+        from principia.evolution.real_gemma4_runner import build_scientific_player_prompt
+
+        w = PrincipiaWorld(
+            n_players=16,
+            require_lean_verification=True,
+            seed=42,
+            strict_llm_authoring=True,
+        )
+        # Formalize initial seeds and craft calorimeter
+        w.execute_player_decision(w.players[0], {"action": "formalize_wild", "phenom_id": "wild_reed"})
+        w.execute_player_decision(w.players[1], {"action": "craft_instrument", "instrument": "calorimeter"})
+        w.execute_player_decision(w.players[2], {"action": "formalize_wild", "phenom_id": "wild_endo_salt"})
+        w.execute_player_decision(w.players[3], {"action": "formalize_wild", "phenom_id": "wild_spore"})
+
+        # 1. Verify prompt contains ZERO parent-pair or tuned-parameter spoilers
+        prompt_txt = build_scientific_player_prompt(w, w.players[4])
+        self.assertNotIn("recipient=seed_", prompt_txt)
+        self.assertNotIn('"fiber_angle_deg":35', prompt_txt)
+        self.assertNotIn('"shunt_q":4.6', prompt_txt)
+
+        # 2. Exact v0.3 Tick-5 inequality spoiler bug MUST be rejected immediately
+        r_ineq = w.execute_player_decision(
+            w.players[4],
+            {
+                "action": "propose_composition",
+                "recipient_id": "seed_graded_reed",
+                "donor_id": "seed_endothermic_salt",
+                "target_challenge": "zone2_magma_rift",
+                "expr_real": "B_eff >= 2400",
+                "lean_expr_int": "fn(wit) >= 2400",
+            },
+        )
+        self.assertEqual(r_ineq["status"], "invalid_formula_syntax")
+
+        # 3. Division / decimal in Lean integer expression MUST be rejected
+        r_div = w.execute_player_decision(
+            w.players[4],
+            {
+                "action": "propose_composition",
+                "recipient_id": "seed_graded_reed",
+                "donor_id": "seed_endothermic_salt",
+                "target_challenge": "zone2_magma_rift",
+                "expr_real": "0.85 * x + 2.0 * y",
+                "lean_expr_int": "p.1 * p.2 / 3000",
+            },
+        )
+        self.assertEqual(r_div["status"], "invalid_lean_syntax")
+
+        # 4. Constant expr_real (ignoring parent wires x, y) and self-cross MUST be rejected
+        r_const = w.execute_player_decision(
+            w.players[4],
+            {
+                "action": "propose_composition",
+                "recipient_id": "seed_graded_reed",
+                "donor_id": "seed_endothermic_salt",
+                "target_challenge": "zone2_magma_rift",
+                "expr_real": "3450.0",
+                "lean_expr_int": "p.1 + 2 * p.2",
+            },
+        )
+        self.assertEqual(r_const["status"], "invalid_formula_syntax")
+
+        r_self = w.execute_player_decision(
+            w.players[4],
+            {
+                "action": "propose_composition",
+                "recipient_id": "seed_graded_reed",
+                "donor_id": "seed_graded_reed",
+                "target_challenge": "zone2_magma_rift",
+                "expr_real": "2.0 * x + 2.0 * y",
+                "lean_expr_int": "p.1 + p.2",
+            },
+        )
+        self.assertEqual(r_self["status"], "distinct_parents_required")
+
+        # 5. Valid equations with omitted OR copy-pasted template params MUST fail PDE!
+        for untuned_params in ({}, {"fiber_angle_deg": 10.0, "endo_flux_gain": 0.5, "bragg_pairs": 3, "shunt_q": 1.0}):
+            r_untuned = w.execute_player_decision(
+                w.players[4],
+                {
+                    "action": "propose_composition",
+                    "recipient_id": "seed_graded_reed",
+                    "donor_id": "seed_endothermic_salt",
+                    "target_challenge": "zone2_magma_rift",
+                    "expr_real": "0.85 * x + 2.0 * y",
+                    "lean_expr_int": "p.1 + 2 * p.2",
+                    "params": untuned_params,
+                },
+            )
+            self.assertIn(r_untuned["status"], ("ood_contraption_explosion", "pde_subthreshold"))
+        self.assertNotIn("rift", w.unlocked_zones)
+
+        # 6. Genuine multi-generation progression across Zones 2 -> 3 -> 4 -> 5
+        r_z2 = w.execute_player_decision(
+            w.players[5],
+            {
+                "action": "propose_composition",
+                "recipient_id": "seed_graded_reed",
+                "donor_id": "seed_endothermic_salt",
+                "target_challenge": "zone2_magma_rift",
+                "expr_real": "0.85 * x + 2.05 * y",
+                "lean_expr_int": "p.1 + 2 * p.2",
+                "params": {"fiber_angle_deg": 36.0, "endo_flux_gain": 1.45},
+            },
+        )
+        self.assertEqual(r_z2["status"], "breakthrough_accepted")
+        comp_rift_id = r_z2["comp_id"]
+
+        w.execute_player_decision(w.players[6], {"action": "craft_instrument", "instrument": "spectrometer"})
+        w.execute_player_decision(w.players[6], {"action": "formalize_wild", "phenom_id": "wild_bragg_quartz"})
+        w.execute_player_decision(w.players[6], {"action": "formalize_wild", "phenom_id": "wild_piezo_basalt"})
+
+        # Untuned Zone 3 fails
+        r_z3_bad = w.execute_player_decision(
+            w.players[7],
+            {
+                "action": "propose_composition",
+                "recipient_id": "seed_biolum_spore",
+                "donor_id": "seed_bragg_quartz",
+                "target_challenge": "zone3_prism_caverns",
+                "expr_real": "1.35 * x + 50.0 * y",
+                "lean_expr_int": "p.1 + 60 * p.2",
+                "params": {"bragg_pairs": 3.0},
+            },
+        )
+        self.assertEqual(r_z3_bad["status"], "pde_subthreshold")
+
+        # Tuned Zone 3 unlocks Caverns
+        r_z3 = w.execute_player_decision(
+            w.players[7],
+            {
+                "action": "propose_composition",
+                "recipient_id": "seed_biolum_spore",
+                "donor_id": "seed_bragg_quartz",
+                "target_challenge": "zone3_prism_caverns",
+                "expr_real": "1.35 * x + 42.0 * y",
+                "lean_expr_int": "p.1 + 60 * p.2",
+                "params": {"bragg_pairs": 9.0},
+            },
+        )
+        self.assertEqual(r_z3["status"], "breakthrough_accepted")
+
+        w.execute_player_decision(w.players[8], {"action": "craft_instrument", "instrument": "oscilloscope"})
+        w.execute_player_decision(w.players[8], {"action": "formalize_wild", "phenom_id": "wild_inductive_lode"})
+
+        # Untuned Zone 4 fails resonant RLC impedance match
+        r_z4_bad = w.execute_player_decision(
+            w.players[9],
+            {
+                "action": "propose_composition",
+                "recipient_id": "seed_piezo_basalt",
+                "donor_id": "seed_inductive_shunt",
+                "target_challenge": "zone4_piezo_peaks",
+                "expr_real": "2.75 * x + 240.0 * y",
+                "lean_expr_int": "2 * p.1 + 300 * p.2",
+                "params": {"shunt_q": 1.0},
+            },
+        )
+        self.assertEqual(r_z4_bad["status"], "pde_subthreshold")
+
+        # Tuned Zone 4 unlocks Peaks
+        r_z4 = w.execute_player_decision(
+            w.players[9],
+            {
+                "action": "propose_composition",
+                "recipient_id": "seed_piezo_basalt",
+                "donor_id": "seed_inductive_shunt",
+                "target_challenge": "zone4_piezo_peaks",
+                "expr_real": "2.75 * x + 250.0 * y",
+                "lean_expr_int": "2 * p.1 + 300 * p.2",
+                "params": {"shunt_q": 4.8},
+            },
+        )
+        self.assertEqual(r_z4["status"], "breakthrough_accepted")
+        comp_peaks_id = r_z4["comp_id"]
+
+        w.execute_player_decision(w.players[10], {"action": "formalize_wild", "phenom_id": "wild_supercond"})
+
+        # Raw 1-map seeds CANNOT ignite Zone 5 even with valid Lean bounds + tuned params!
+        r_z5_raw = w.execute_player_decision(
+            w.players[11],
+            {
+                "action": "propose_composition",
+                "recipient_id": "seed_piezo_basalt",
+                "donor_id": "seed_supercond_perov",
+                "target_challenge": "zone5_horizon_collider",
+                "expr_real": "1.5 * x + 1.8 * y",
+                "lean_expr_int": "2 * p.1 + 3 * p.2",
+                "params": {"endo_flux_gain": 1.45, "bragg_pairs": 9.0, "shunt_q": 4.8, "fiber_angle_deg": 36.0},
+            },
+        )
+        self.assertIn(r_z5_raw["status"], ("ood_contraption_explosion", "pde_subthreshold"))
+        self.assertFalse(w.horizon_collider_ignited)
+
+        # Evolved multi-domain parent (`comp_peaks_*`) WITHOUT tuned cryo/angle params ALSO fails!
+        r_z5_untuned = w.execute_player_decision(
+            w.players[11],
+            {
+                "action": "propose_composition",
+                "recipient_id": comp_peaks_id,
+                "donor_id": "seed_supercond_perov",
+                "target_challenge": "zone5_horizon_collider",
+                "expr_real": "0.35 * x + 1.15 * y",
+                "lean_expr_int": "p.1 + 4 * p.2",
+                "params": {},
+            },
+        )
+        self.assertEqual(r_z5_untuned["status"], "ood_contraption_explosion")
+
+        # Genuine 2nd-generation composition (`comp_peaks_*` x `seed_supercond_perov`) WITH tuned 4-field params ignites Era 5!
+        for p in w.players:
+            p.reset_day_returns()
+        r_z5_ok = w.execute_player_decision(
+            w.players[12],
+            {
+                "action": "propose_composition",
+                "recipient_id": comp_peaks_id,
+                "donor_id": "seed_supercond_perov",
+                "target_challenge": "zone5_horizon_collider",
+                "expr_real": "0.35 * x + 1.15 * y",
+                "lean_expr_int": "p.1 + 4 * p.2",
+                "params": {"endo_flux_gain": 1.45, "bragg_pairs": 9.0, "shunt_q": 4.8, "fiber_angle_deg": 36.0},
+            },
+        )
+        self.assertEqual(r_z5_ok["status"], "breakthrough_accepted")
+        self.assertTrue(w.horizon_collider_ignited)
+        self.assertEqual(w.current_era, 5)
+        self.assertIn(comp_rift_id, w.registry[r_z5_ok["comp_id"]].comp.parent_comp_ids)
+        # Verify multi-era FormalGen royalties flow back to Peaks discoverer (player 9)!
+        self.assertGreater(w.players[9].royalty_reward_day, 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

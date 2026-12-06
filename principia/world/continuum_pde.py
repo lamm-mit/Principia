@@ -272,18 +272,20 @@ def solve_peaks_piezo_shunt_ode(comp: CompositionDiagram) -> PDETestOutcome:
         peak_strain = max(peak_strain, abs(u))
         harvested_kw_trace.append((volt * volt) / r_load * 0.42)
 
-    # Supercapacitor-smoothed continuous bus power [kW] across storm impulse train
-    avg_kw = float(np.percentile(harvested_kw_trace, 88) * 3.15)
-    # Dielectric breakdown if voltage spikes without inductive resonant shunt!
+    # Supercapacitor-smoothed continuous bus power [kW] with resonant RLC impedance-matching envelope
+    q_val = traits["shunt_q"]
+    eta_match = math.exp(-(((q_val - 4.6) / 2.4) ** 2)) if traits["inductive"] > 0.5 else 0.15
+    avg_kw = float(np.percentile(harvested_kw_trace, 88) * 3.15 * (0.30 + 0.82 * eta_match))
+    # Dielectric breakdown if voltage spikes without inductive shunt or under extreme high-Q ringing (>7.2)!
     v_breakdown = 2900.0 * (1.0 + 0.45 * traits["endo"])
-    if traits["inductive"] < 0.5 and traits["piezo"] > 0.5:
-        peak_volt *= 1.85
-    ood_explosion = bool(peak_volt > v_breakdown or peak_strain > 2.4)
+    ringing_boost = 19.5 if (traits["inductive"] < 0.5 and traits["piezo"] > 0.5) else (28.0 if q_val > 7.2 else 10.5)
+    peak_volt_eff = peak_volt * ringing_boost
+    ood_explosion = bool(peak_volt_eff > v_breakdown or peak_strain > 2.4)
     if ood_explosion:
         avg_kw *= 0.18
 
     try:
-        pred_val = float(comp.evaluate_real(420.0)[comp.steps[-1].out_var])
+        pred_val = float(comp.evaluate_real(float(comp.input_obj.witness_int))[comp.steps[-1].out_var])
     except Exception:
         pred_val = 0.0
 
@@ -303,8 +305,9 @@ def solve_peaks_piezo_shunt_ode(comp: CompositionDiagram) -> PDETestOutcome:
         is_novel_u_perp=(r2_prior < 0.35 and traits["n_domains"] >= 2),
         field_diagnostics={
             "rectified_power_kW": avg_kw,
-            "peak_voltage_V": peak_volt,
+            "peak_voltage_V": peak_volt_eff,
             "breakdown_limit_V": v_breakdown,
+            "impedance_match_eta": eta_match,
         },
     )
 
@@ -314,9 +317,9 @@ def solve_collider_4field_pde(comp: CompositionDiagram) -> PDETestOutcome:
     Zone V Grand Co-Op Challenge (`Apex Horizon Collider`, target `Luminosity Index >= 1000`):
     Couples all 4 physical branches:
       1. Endothermic + Superconducting cryo-margin `T_coil < T_c(B) = 118 K`,
-      2. Piezo-Inductive stabilized bus power,
-      3. Bragg-coherent optical phase-locking, and
-      4. Graded laminate hoop-stress containment under Lorentz pressure `B² / (2 μ₀)`.
+      2. Piezo-Inductive stabilized bus power (`shunt_q` impedance-matched),
+      3. Bragg-coherent optical phase-locking (`bragg_pairs` cavity factor), and
+      4. Graded laminate hoop-stress containment (`fiber_angle_deg`) under Lorentz pressure `B² / (2 μ₀)`.
     """
     traits = _extract_coupling_traits(comp)
     # 1. Coil temperature under synchrotron + AC losses vs endothermic cooling
@@ -324,20 +327,24 @@ def solve_collider_4field_pde(comp: CompositionDiagram) -> PDETestOutcome:
     Tc_crit = 118.0
     super_active = 1.0 / (1.0 + math.exp((T_coil - Tc_crit) / 6.0)) if traits["supercond"] > 0.5 else 0.0
 
-    # 2. Magnetic dipole field B [Tesla]
-    power_drive = 0.35 + 0.65 * traits["piezo"] * traits["inductive"]
+    # 2. Magnetic dipole field B [Tesla] (requires tuned piezo-inductive bus shunt_q)
+    shunt_factor = min(1.0, max(0.0, traits["shunt_q"]) / 3.5)
+    power_drive = 0.35 + 0.65 * traits["piezo"] * traits["inductive"] * shunt_factor
     B_tesla = 16.5 * super_active * power_drive
 
-    # 3. Optical beam phase coherence
-    coherence = 0.20 + 0.80 * traits["bragg"] * max(traits["lum"], 0.6)
+    # 3. Optical beam phase coherence (requires tuned Bragg cavity pairs)
+    bragg_factor = min(1.0, max(0.0, traits["bragg_pairs"]) / 7.0)
+    coherence = 0.20 + 0.80 * traits["bragg"] * bragg_factor * max(traits["lum"], 0.6)
 
-    # 4. Lorentz hoop stress containment
-    hoop_capacity = 10.0 + 11.0 * traits["grading"]
+    # 4. Lorentz hoop stress containment (requires radially graded fiber angle orientation)
+    theta_clamped = min(45.0, max(0.0, traits["fiber_angle_deg"]))
+    angle_factor = 0.55 + 0.45 * math.sin(2.0 * math.radians(theta_clamped))
+    hoop_capacity = 10.0 + 11.0 * traits["grading"] * angle_factor
     quench_or_burst = bool(B_tesla > hoop_capacity or (traits["supercond"] > 0.5 and T_coil > Tc_crit + 8.0))
 
     luminosity = 1480.0 * (B_tesla / 16.5) ** 2 * coherence * (0.25 if quench_or_burst else 1.0)
     try:
-        pred_val = float(comp.evaluate_real(100.0)[comp.steps[-1].out_var])
+        pred_val = float(comp.evaluate_real(float(comp.input_obj.witness_int))[comp.steps[-1].out_var])
     except Exception:
         pred_val = 0.0
 

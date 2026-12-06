@@ -241,7 +241,7 @@ class RealGemma4PrincipiaRunner:
         self._configure_arm_flags()
         self._capture_ref_subspace()
 
-        pers_params = [p for m in self.lora_modules for p in (m.A_pers, m.B_pers)]
+        pers_params = [m.B_pers for m in self.lora_modules]
         self.opt_personal = torch.optim.AdamW(pers_params, lr=cfg.lr_personal, weight_decay=1e-4)
 
         self.canon_text_pairs: list[tuple[str, str]] = []
@@ -298,9 +298,9 @@ class RealGemma4PrincipiaRunner:
         completion_texts: list[str],
         player_ids_t: torch.Tensor | None,
     ) -> torch.Tensor:
-        """Computes mean per-token log-probability strictly over completion tokens."""
+        """Computes mean per-token log-probability strictly over completion tokens using row-wise
+        fused cross-entropy (avoids materializing a 16 GB `[B, L, 262144]` float32 logits tensor!)."""
         full_texts = [p + c for p, c in zip(prompt_texts, completion_texts)]
-        # Right-pad for training forward pass so prompt lengths align simply
         old_side = self.tok.padding_side
         self.tok.padding_side = "right"
         try:
@@ -309,26 +309,35 @@ class RealGemma4PrincipiaRunner:
         finally:
             self.tok.padding_side = old_side
 
+        grad_mode = torch.is_grad_enabled()
+        if grad_mode and hasattr(self.model, "gradient_checkpointing_enable"):
+            self.model.gradient_checkpointing_enable()
+
         for m in self.lora_modules:
             m.active_player_ids = player_ids_t
-        out = self.model(**f_enc)
-        for m in self.lora_modules:
-            m.active_player_ids = None
+        try:
+            out = self.model(**f_enc, use_cache=False)
+        finally:
+            for m in self.lora_modules:
+                m.active_player_ids = None
+            if grad_mode and hasattr(self.model, "gradient_checkpointing_disable"):
+                self.model.gradient_checkpointing_disable()
 
-        logits = out.logits[:, :-1, :].float()  # [B, L-1, V]
         targets = f_enc["input_ids"][:, 1:]     # [B, L-1]
         attn = f_enc["attention_mask"][:, 1:].float()
 
-        log_probs = F.log_softmax(logits, dim=-1)
-        tok_lp = log_probs.gather(2, targets.unsqueeze(-1)).squeeze(-1)  # [B, L-1]
-
-        mask = torch.zeros_like(tok_lp)
+        # Row-by-row fused cross_entropy keeps peak vocab buffer < 0.6 GB!
+        per_sample_lp: list[torch.Tensor] = []
         for b_i, p_ids in enumerate(p_enc["input_ids"]):
             start_idx = max(0, len(p_ids) - 1)
-            mask[b_i, start_idx:] = 1.0
-        mask = mask * attn
-        denom = torch.clamp(mask.sum(dim=-1), min=1.0)
-        return (tok_lp * mask).sum(dim=-1) / denom
+            row_logits = out.logits[b_i, :-1, :].float()  # [L-1, V]
+            row_nll = F.cross_entropy(row_logits, targets[b_i], reduction="none")  # [L-1]
+            row_mask = torch.zeros_like(row_nll)
+            row_mask[start_idx:] = 1.0
+            row_mask = row_mask * attn[b_i]
+            denom = torch.clamp(row_mask.sum(), min=1.0)
+            per_sample_lp.append((-row_nll * row_mask).sum() / denom)
+        return torch.stack(per_sample_lp, dim=0)
 
     def step_real_token_grpo_(self, rollouts: list[dict[str, Any]]) -> float:
         """Channel 1: Real Token-Level Critic-Free GRPO across `258` Gemma-4 Dual-LoRA layers."""
@@ -359,8 +368,8 @@ class RealGemma4PrincipiaRunner:
         total_loss = 0.0
         n_mb = 0
 
-        for start in range(0, len(pos_items), 4):
-            chunk = pos_items[start : start + 4]
+        for start in range(0, len(pos_items), 2):
+            chunk = pos_items[start : start + 2]
             prompts = [c[0]["prompt_fmt"] for c in chunk]
             comps = [c[0]["completion"] for c in chunk]
             ids_t = torch.tensor([c[0]["player"].player_idx for c in chunk], dtype=torch.long, device=self.dev)
@@ -381,14 +390,14 @@ class RealGemma4PrincipiaRunner:
             # Non-negative Schulman KL estimator between personal policy and (Base + Trunk)
             diff = ref_lp - cur_lp
             kl = torch.exp(torch.clamp(diff, -2.0, 2.0)) - diff - 1.0
-            loss = (-surr.mean() + self.cfg.kl_beta * kl.mean()) / max(1, (len(pos_items) + 3) // 4)
+            loss = (-surr.mean() + self.cfg.kl_beta * kl.mean()) / max(1, (len(pos_items) + 1) // 2)
             loss.backward()
             total_loss += float(loss.item())
             n_mb += 1
 
         if n_mb > 0:
             torch.nn.utils.clip_grad_norm_(
-                [p for m in self.lora_modules for p in (m.A_pers, m.B_pers)], 1.0
+                [m.B_pers for m in self.lora_modules], 1.0
             )
             self.opt_personal.step()
             for m in self.lora_modules:
@@ -426,23 +435,26 @@ class RealGemma4PrincipiaRunner:
                 m.enable_personal = False
 
             opt_t = torch.optim.AdamW(inc_params, lr=self.cfg.lr_trunk)
-            batch_pairs = self.canon_text_pairs[-8:]
-            p_list = [bp[0] for bp in batch_pairs]
-            c_list = [bp[1] for bp in batch_pairs]
-
-            for _ in range(4):
+            batch_pairs = self.canon_text_pairs[-6:]
+            for _ in range(3):
                 opt_t.zero_grad()
-                # Maximize log-likelihood of Dual-Oracle verified completions in Shared Trunk!
-                lp = self._compute_completion_logprobs(p_list, c_list, None)
-                t_loss = -lp.mean()
-                t_loss.backward()
+                accum_loss = 0.0
+                n_chunks = max(1, (len(batch_pairs) + 1) // 2)
+                for c_start in range(0, len(batch_pairs), 2):
+                    sub = batch_pairs[c_start : c_start + 2]
+                    lp = self._compute_completion_logprobs([s[0] for s in sub], [s[1] for s in sub], None)
+                    t_loss = -lp.mean() / n_chunks
+                    t_loss.backward()
+                    accum_loss += float(t_loss.item())
                 torch.nn.utils.clip_grad_norm_(inc_params, 1.0)
                 opt_t.step()
-                trunk_loss_val = float(t_loss.item())
+                trunk_loss_val = accum_loss
 
             for m in self.lora_modules:
                 trunk_rank = m.bake_and_compress_trunk_svd_(keep_rank=self.cfg.trunk_keep_rank)
             self._configure_arm_flags()
+            if self.dev.type == "cuda":
+                torch.cuda.empty_cache()
 
         return {
             "apprentices_crossed": n_crossed,
@@ -514,7 +526,16 @@ class RealGemma4PrincipiaRunner:
 
                 # Compute old_lp under current player policies for GRPO ratio
                 if self.cfg.arm not in ("3_frozen_rag", "4_shared_lora_only"):
-                    old_lps = self._compute_completion_logprobs(prompt_fmts, completions, ids_t)
+                    lp_chunks = []
+                    for s_i in range(0, len(wave_players), 4):
+                        lp_chunks.append(
+                            self._compute_completion_logprobs(
+                                prompt_fmts[s_i : s_i + 4],
+                                completions[s_i : s_i + 4],
+                                ids_t[s_i : s_i + 4],
+                            )
+                        )
+                    old_lps = torch.cat(lp_chunks, dim=0)
                 else:
                     old_lps = torch.zeros(len(wave_players), device=self.dev)
 

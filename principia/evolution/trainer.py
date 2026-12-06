@@ -270,7 +270,7 @@ class PrincipiaEvolutionRunner:
         self._configure_arm_flags()
         self._capture_reference_subspace()
 
-        pers_params = [p for m in self.lora_modules for p in (m.A_pers, m.B_pers)]
+        pers_params = [p for m in self.lora_modules for p in (m.A_pers, m.B_pers) if p.requires_grad]
         self.opt_personal = torch.optim.AdamW(pers_params, lr=cfg.lr_personal, weight_decay=1e-4)
         self.verified_canon_pairs: list[tuple[torch.Tensor, int, tuple[float, float]]] = []
         self.history: list[dict[str, Any]] = []
@@ -430,7 +430,9 @@ class PrincipiaEvolutionRunner:
         surr2 = torch.clamp(ratio, 0.8, 1.2) * adv_t
         loss = -torch.min(surr1, surr2).mean()
         loss.backward()
-        torch.nn.utils.clip_grad_norm_([p for m in self.lora_modules for p in (m.A_pers, m.B_pers)], 1.0)
+        torch.nn.utils.clip_grad_norm_(
+            [p for m in self.lora_modules for p in (m.A_pers, m.B_pers) if p.requires_grad], 1.0
+        )
         self.opt_personal.step()
 
         for m in self.lora_modules:

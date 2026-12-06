@@ -90,12 +90,12 @@ class Gemma4DualLoRALinear(nn.Module):
         self.B_trunk_inc: nn.Parameter | None = None
 
         # Tier 2: N Player-Level Personal Orthogonal LoRAs
-        gen = torch.Generator(device="cpu")
-        gen.manual_seed(20261205 + self.in_features * 13 + self.out_features * 7 + seed_offset)
-        a_init = torch.randn((n_players, r_pers, self.in_features), generator=gen, dtype=torch.float32) * (
+        # `A_pers` initialized directly on target device in compact bfloat16 (<0.2s on CUDA for N=256!)
+        torch.manual_seed(20261205 + self.in_features * 13 + self.out_features * 7 + seed_offset)
+        a_init = torch.randn((n_players, r_pers, self.in_features), device=dev, dtype=torch.bfloat16) * (
             1.0 / math.sqrt(self.in_features)
         )
-        self.A_pers = nn.Parameter(a_init.to(dev), requires_grad=True)
+        self.A_pers = nn.Parameter(a_init, requires_grad=False)
         self.B_pers = nn.Parameter(
             torch.zeros((n_players, self.out_features, r_pers), device=dev, dtype=torch.float32),
             requires_grad=True,
@@ -108,7 +108,7 @@ class Gemma4DualLoRALinear(nn.Module):
             return
         dev = self.base_layer.weight.device
         ldev = _svd_dev(dev)
-        X = torch.cat(self._ref_chunks, dim=0).to(ldev).to(torch.float64)
+        X = torch.cat(self._ref_chunks, dim=0).to(ldev).to(torch.float32)
         self._ref_chunks.clear()
         X = torch.nan_to_num(X, nan=0.0, posinf=1e3, neginf=-1e3)
         norms = torch.linalg.norm(X, dim=-1, keepdim=True)
@@ -116,8 +116,7 @@ class Gemma4DualLoRALinear(nn.Module):
         try:
             _, _, Vh = torch.linalg.svd(X, full_matrices=False)
         except RuntimeError:
-            # Fallback to jittered covariance eigendecomposition if repeated singular values occur
-            cov = X.T @ X + 1e-6 * torch.eye(self.in_features, device=ldev, dtype=torch.float64)
+            cov = X.T @ X + 1e-5 * torch.eye(self.in_features, device=ldev, dtype=torch.float32)
             _, evecs = torch.linalg.eigh(cov)
             Vh = evecs.flip(-1).T
         k = min(k_ref, Vh.shape[0])
@@ -157,17 +156,18 @@ class Gemma4DualLoRALinear(nn.Module):
         if not a_parts:
             return 0
 
-        A_cat = torch.cat(a_parts, dim=0).to(ldev).to(torch.float64)  # [R, d_in]
-        B_cat = torch.cat(b_parts, dim=1).to(ldev).to(torch.float64)  # [d_out, R]
+        A_cat = torch.cat(a_parts, dim=0).to(ldev).to(torch.float32)  # [R, d_in]
+        B_cat = torch.cat(b_parts, dim=1).to(ldev).to(torch.float32)  # [d_out, R]
 
         if self.V_in_ref.shape[1] > 0:
-            V = self.V_in_ref.to(ldev).to(torch.float64)
+            V = self.V_in_ref.to(ldev).to(torch.float32)
             A_cat = A_cat - (A_cat @ V) @ V.T
 
         Qb, Rb = torch.linalg.qr(B_cat, mode="reduced")
         Qa, Ra = torch.linalg.qr(A_cat.T, mode="reduced")
-        core = Rb @ Ra.T
-        U, S, Vh = torch.linalg.svd(core, full_matrices=False)
+        core = (Rb @ Ra.T).to(torch.float64)
+        U64, S64, Vh64 = torch.linalg.svd(core, full_matrices=False)
+        U, S, Vh = U64.float(), S64.float(), Vh64.float()
 
         k = min(keep_rank, int((S > 1e-7).sum().item()))
         if k == 0:
@@ -191,12 +191,12 @@ class Gemma4DualLoRALinear(nn.Module):
     def project_personal_biorthogonal_(self) -> None:
         """Enforces `ΔW_i^pers ⊥ V_in_ref` (input) and `ΔW_i^pers ⊥ Q_trunk_out` (output) across all N players."""
         if self.V_in_ref.shape[1] > 0:
-            # A_pers: [N, r, d_in], V_in_ref: [d_in, k_ref]
-            proj_in = torch.matmul(self.A_pers.data, self.V_in_ref)  # [N, r, k_ref]
-            self.A_pers.data.sub_(torch.matmul(proj_in, self.V_in_ref.T))
+            a_f = self.A_pers.data.float()
+            proj_in = torch.matmul(a_f, self.V_in_ref)
+            a_f.sub_(torch.matmul(proj_in, self.V_in_ref.T))
+            self.A_pers.data.copy_(a_f.to(self.A_pers.dtype))
         if self.Q_trunk_out.shape[1] > 0:
-            # B_pers: [N, d_out, r], Q_trunk_out: [d_out, k_trunk]
-            proj_out = torch.matmul(self.Q_trunk_out.T.unsqueeze(0), self.B_pers.data)  # [N, k_trunk, r]
+            proj_out = torch.matmul(self.Q_trunk_out.T.unsqueeze(0), self.B_pers.data)
             self.B_pers.data.sub_(torch.matmul(self.Q_trunk_out.unsqueeze(0), proj_out))
 
     @torch.no_grad()
@@ -215,16 +215,15 @@ class Gemma4DualLoRALinear(nn.Module):
         ldev = _svd_dev(dev)
         r = self.r_pers
 
-        Ba = self.B_pers.data[apprentice_idx].to(ldev).to(torch.float64)  # [d_out, r]
-        Aa = self.A_pers.data[apprentice_idx].to(ldev).to(torch.float64)  # [r, d_in]
-        Bm = self.B_pers.data[master_idx].to(ldev).to(torch.float64)
-        Am = self.A_pers.data[master_idx].to(ldev).to(torch.float64)
+        Ba = self.B_pers.data[apprentice_idx].to(ldev).to(torch.float32)  # [d_out, r]
+        Aa = self.A_pers.data[apprentice_idx].to(ldev).to(torch.float32)  # [r, d_in]
+        Bm = self.B_pers.data[master_idx].to(ldev).to(torch.float32)
+        Am = self.A_pers.data[master_idx].to(ldev).to(torch.float32)
 
-        # Low-rank cat `[ (1-λ)Ba, λ Bm, σ Bn ]` x `[ Aa; Am; An ]` -> fast O(r²) thin-QR SVD!
-        Bn = torch.randn((self.out_features, r), device=ldev, dtype=torch.float64) * (
+        Bn = torch.randn((self.out_features, r), device=ldev, dtype=torch.float32) * (
             noise_sigma / math.sqrt(self.out_features)
         )
-        An = torch.randn((r, self.in_features), device=ldev, dtype=torch.float64) * (
+        An = torch.randn((r, self.in_features), device=ldev, dtype=torch.float32) * (
             1.0 / math.sqrt(self.in_features)
         )
 
@@ -233,7 +232,8 @@ class Gemma4DualLoRALinear(nn.Module):
 
         Qb, Rb = torch.linalg.qr(B_cat, mode="reduced")
         Qa, Ra = torch.linalg.qr(A_cat.T, mode="reduced")
-        U, S, Vh = torch.linalg.svd(Rb @ Ra.T, full_matrices=False)
+        U64, S64, Vh64 = torch.linalg.svd((Rb @ Ra.T).to(torch.float64), full_matrices=False)
+        U, S, Vh = U64.float(), S64.float(), Vh64.float()
 
         k = min(r, S.shape[0])
         sqrtS = torch.sqrt(torch.clamp(S[:k], min=0.0))
@@ -243,7 +243,7 @@ class Gemma4DualLoRALinear(nn.Module):
         self.B_pers.data[apprentice_idx].zero_()
         self.A_pers.data[apprentice_idx].zero_()
         self.B_pers.data[apprentice_idx, :, :k] = B_out.to(dev, dtype=torch.float32)
-        self.A_pers.data[apprentice_idx, :k, :] = A_out.to(dev, dtype=torch.float32)
+        self.A_pers.data[apprentice_idx, :k, :] = A_out.to(dev, dtype=self.A_pers.dtype)
         self.project_personal_biorthogonal_()
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -281,8 +281,8 @@ class Gemma4DualLoRALinear(nn.Module):
                 x_3d = x_f  # [B, S, d_in]
                 squeeze_seq = False
 
-            A_sel = self.A_pers[ids]  # [B, r, d_in]
-            B_sel = self.B_pers[ids]  # [B, d_out, r]
+            A_sel = self.A_pers[ids].float()  # [B, r, d_in]
+            B_sel = self.B_pers[ids]          # [B, d_out, r]
             h = torch.bmm(x_3d, A_sel.transpose(1, 2))  # [B, S, r]
             delta_p = torch.bmm(h, B_sel.transpose(1, 2)) * (self.pers_alpha / self.r_pers)  # [B, S, d_out]
             if squeeze_seq:
@@ -376,20 +376,23 @@ def compute_lora_phylogeny_metrics(lora_modules: list[Gemma4DualLoRALinear]) -> 
     mean_frob = float(norms.mean().item())
     trunk_frob = math.sqrt(max(0.0, trunk_sq))
 
-    if float((norms > 1e-7).sum().item()) < 2:
-        n_eff = 0.0
+    active_mask = norms > 1e-7
+    k_active = int(active_mask.sum().item())
+    if k_active < 2:
+        n_eff = float(k_active)
         mean_cos = 0.0
-        cos_mat = np.eye(n_players, dtype=np.float32)
+        cos_mat = np.eye(min(16, n_players), dtype=np.float32)
     else:
-        M_unit = M / (norms.unsqueeze(1) + 1e-8)
+        M_act = M[active_mask]
+        M_unit = M_act / (norms[active_mask].unsqueeze(1) + 1e-8)
         gram = (M_unit @ M_unit.T).clamp(-1.0, 1.0)
-        eigvals = torch.linalg.eigvalsh(gram).clamp(min=0.0)
-        s1 = float(eigvals.sum().item())
-        s2 = float((eigvals * eigvals).sum().item())
+        # Exact Participation Ratio: (Tr(G))^2 / ||G||_F^2 (LAPACK-free, never fails on repeated eigenvalues!)
+        s1 = float(k_active)
+        s2 = float((gram * gram).sum().item())
         n_eff = (s1 * s1) / max(1e-9, s2)
         off_diag = gram - torch.diag(torch.diag(gram))
-        mean_cos = float(off_diag.sum().item() / max(1, n_players * (n_players - 1)))
-        cos_mat = gram.numpy().astype(np.float32)
+        mean_cos = float(off_diag.sum().item() / max(1, k_active * (k_active - 1)))
+        cos_mat = gram[:16, :16].numpy().astype(np.float32)
 
     phi2 = math.log1p(trunk_frob) * math.tanh(mean_frob / 2.5) * (max(1.0, n_eff) / n_players)
     return {

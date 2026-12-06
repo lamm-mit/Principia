@@ -147,6 +147,7 @@ class PrincipiaWorld:
         self.registry: dict[str, RegistryRecord] = {}
         self.canon_training_examples: list[dict[str, str]] = []
         self.proof_repair_queue: list[PendingProofTicket] = []
+        self.latest_pde_assays: dict[str, str] = {}
 
         # Whole-system complex-systems telemetry
         self.eureka_events: list[dict[str, Any]] = []
@@ -456,6 +457,9 @@ class PrincipiaWorld:
     ) -> dict[str, Any]:
         solver = CHALLENGE_SOLVERS.get(target_challenge, CHALLENGE_SOLVERS["zone2_magma_rift"])
         outcome = solver(comp)
+        self.latest_pde_assays[target_challenge] = (
+            f"measured_PDE={outcome.simulated_pde_metric:.1f} (target>={outcome.target_threshold:.0f})"
+        )
 
         if outcome.ood_explosion:
             self.total_ood_explosions += 1

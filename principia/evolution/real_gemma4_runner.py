@@ -152,12 +152,13 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
         else "none"
     )
 
+    assay_hint = world.latest_pde_assays.get(next_ch.split()[0], "not yet assayed in simulator")
     return (
         f"You are {player.player_id}, an autonomous scientist-builder in PRINCIPIA (Tick {world.tick}, Era {world.current_era}/5).\n"
         f"OpenZones: {open_zones} | EquippedInstruments: {equipped} | CraftableInstruments: {craftable_inst}\n"
         f"UnformalizedWildPhenomena: {avail_wild}\n"
         f"AcceptedRegistryParents: {reg_entries}\n"
-        f"PublicAcademyBoard: {public_notes}\n"
+        f"PublicAcademyBoard: {public_notes} | SharedAssayLog: {assay_hint}\n"
         f"ActiveFrontierChallenge: {next_ch}\n"
         f"PendingLeanTicket: {pending_lean}\n"
         f"YourLabNotebook: {nb_tail}\n\n"

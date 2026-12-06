@@ -241,17 +241,26 @@ def build_wild_phenomena_catalog() -> dict[str, WildPhenomenon]:
 
 
 def _sanitize_lean_int_expr(raw: str | None, default_expr: str, is_binary: bool) -> str:
-    """Allows genuine LLM-authored Lean integer arithmetic over `x` or `p.1, p.2` while preventing syntax injection."""
+    """Normalizes LLM-authored Lean integer arithmetic (`2x + 3y` -> `2*p.1 + 3*p.2`) safely."""
     if not raw or not isinstance(raw, str):
         return default_expr
-    s = raw.strip()
-    if len(s) > 80:
-        return default_expr
     import re
+    s = raw.strip()
+    if len(s) > 90:
+        return default_expr
+    s = s.replace("p_1", "p.1").replace("p_2", "p.2").replace("P.1", "p.1").replace("P.2", "p.2")
+    # Insert explicit `*` for implicit coefficients like `2x`, `44y`, `2p.1`
+    s = re.sub(r"(\d)\s*(p\.1|p\.2|[xXyY])\b", r"\1 * \2", s)
+    if is_binary:
+        # Map `x` -> `p.1` and `y` -> `p.2` when LLM writes binary Lean map in (x, y)
+        s = re.sub(r"\b[xX]\b", "p.1", s)
+        s = re.sub(r"\b[yY]\b", "p.2", s)
+    # Reject non-integer decimals or division `/` that break exact Int omega obligations
+    if "/" in s or re.search(r"\d+\.\d+", s):
+        return default_expr
     allowed = re.compile(r"^[0-9xXpP\.\s\+\-\*\(\)]+$")
     if not allowed.match(s):
         return default_expr
-    s = s.replace("X", "x").replace("P.", "p.")
     if is_binary and ("p.1" not in s and "p.2" not in s):
         return default_expr
     if (not is_binary) and ("p.1" in s or "p.2" in s):
@@ -260,15 +269,19 @@ def _sanitize_lean_int_expr(raw: str | None, default_expr: str, is_binary: bool)
 
 
 def _sanitize_real_expr(raw: str | None, default_expr: str) -> str:
-    """Validates LLM-authored algebraic map expression (`x`, `y`, safe math functions) via AST check."""
-    if not raw or not isinstance(raw, str) or len(raw.strip()) > 120:
+    """Normalizes LLM-authored real algebraic formulas (`2x`, `^`, `p.1/p.2`) and AST-validates."""
+    if not raw or not isinstance(raw, str) or len(raw.strip()) > 140:
         return default_expr
+    import re
     from principia.formal.diagrams import _safe_eval_expr
+    s = raw.strip().replace("^", "**").replace("p.1", "x").replace("p.2", "y").replace("p_1", "x").replace("p_2", "y")
+    s = re.sub(r"(\d(?:\.\d+)?)\s*([xXyY])\b", r"\1 * \2", s)
+    s = s.replace("X", "x").replace("Y", "y")
     try:
-        val = _safe_eval_expr(raw.strip(), {"x": 500.0, "y": 500.0})
+        val = _safe_eval_expr(s, {"x": 500.0, "y": 500.0})
         if not (-1e9 < val < 1e9):
             return default_expr
-        return raw.strip()
+        return s
     except Exception:
         return default_expr
 
@@ -284,7 +297,13 @@ def synthesize_compositional_candidate(
     rec_id = str(spec.get("recipient_id", "seed_graded_reed"))
     don_id = str(spec.get("donor_id", "seed_endothermic_salt"))
     target_zone = str(spec.get("target_challenge", "zone2_magma_rift"))
-    gain_coeff = float(spec.get("coupling_gain", 2.55))
+    zone_default_gain = {
+        "zone2_magma_rift": 2.55,
+        "zone3_prism_caverns": 1.90,
+        "zone4_piezo_peaks": 1.48,
+        "zone5_horizon_collider": 2.04,
+    }.get(target_zone, 2.0)
+    gain_coeff = float(spec.get("coupling_gain", zone_default_gain))
     deliberate_bad_guard = bool(spec.get("omit_domain_guard", False))
     raw_params = spec.get("params") if isinstance(spec.get("params"), dict) else {}
 

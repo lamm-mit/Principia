@@ -18,8 +18,8 @@ N_PLAYERS="${4:-256}"
 export PATH="${HOME}/.elan/bin:${PATH}"
 export TOKENIZERS_PARALLELISM=false
 
-# Stop any prior real-gemma campaign cleanly
-pkill -f "principia.cli real-gemma" || true
+# Stop any prior real-gemma campaign cleanly without matching the shell wrapper
+pkill -f "[p]rincipia.cli real-gemma" || true
 sleep 2
 
 PY_BIN="${HOME}/miniconda3/envs/PyTorch/bin/python3"

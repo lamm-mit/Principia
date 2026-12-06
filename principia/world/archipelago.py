@@ -277,9 +277,12 @@ class PrincipiaWorld:
         # 1. Auto-formalize a wild natural phenomenon into a Lean-checked Seed Composition
         if act == "formalize_wild":
             player.action_counts[0] += 1.0
-            cand_id = str(decision.get("phenom_id", ""))
+            cand_id = str(decision.get("phenom_id", "")).split("(")[0].split("[")[0].strip()
             wild = self.wild_catalog.get(cand_id)
-            if wild is None or wild.biome not in self.unlocked_zones:
+            if wild is None or wild.biome not in self.unlocked_zones or (
+                wild.required_instrument is not None
+                and wild.required_instrument not in (player.instruments | self.global_instruments)
+            ):
                 # Pick any visible unformalized phenomenon in open zones if unspecified
                 options = [
                     w for w in self.wild_catalog.values()
@@ -290,7 +293,11 @@ class PrincipiaWorld:
                 wild = options[0] if options else None
 
             if wild is None:
-                player.direct_reward_day -= 0.02
+                player.direct_reward_day -= 0.03
+                player.cumulative_reward -= 0.03
+                player.notebook.append(
+                    "All visible wild phenomena in open zones are already formalized; use propose_composition."
+                )
                 return {"status": "noop_no_wild"}
 
             # Move player toward phenomenon biome
@@ -345,25 +352,38 @@ class PrincipiaWorld:
         if act == "craft_instrument":
             player.action_counts[0] += 0.5
             player.action_counts[3] += 0.5
-            inst = str(decision.get("instrument", "calorimeter")).lower().strip()
+            inst = str(decision.get("instrument", "calorimeter")).lower().split("|")[0].strip()
             can_craft = (
                 (inst == "calorimeter" and "seed_graded_reed" in self.registry)
                 or (inst == "spectrometer" and ("rift" in self.unlocked_zones or "seed_biolum_spore" in self.registry))
                 or (inst == "oscilloscope" and ("caverns" in self.unlocked_zones or "rift" in self.unlocked_zones))
             )
-            if can_craft and inst not in self.global_instruments:
+            if inst in self.global_instruments:
+                player.instruments.add(inst)
+                player.direct_reward_day -= 0.03
+                player.cumulative_reward -= 0.03
+                player.notebook.append(
+                    f"Instrument `{inst}` is already crafted globally; formalize wild phenomena or propose a composition."
+                )
+                return {"status": "instrument_already_crafted", "instrument": inst}
+            if can_craft:
                 self.global_instruments.add(inst)
                 player.instruments.add(inst)
                 player.direct_reward_day += 0.65
                 player.cumulative_reward += 0.65
+                player.notebook.append(f"Crafted global instrument `{inst}`!")
                 self.eureka_events.append(
                     {"tick": self.tick, "type": "instrument", "name": inst, "author": player.player_id}
                 )
                 # Instrument triggers an observation cascade!
                 self.avalanche_sizes.append(2 + len(self.unlocked_zones))
                 return {"status": "instrument_crafted", "instrument": inst}
-            player.instruments.add(inst)
-            return {"status": "instrument_equipped", "instrument": inst}
+            player.direct_reward_day -= 0.04
+            player.cumulative_reward -= 0.04
+            player.notebook.append(
+                f"Cannot craft `{inst}` yet: formalize prerequisite wild phenomena first."
+            )
+            return {"status": "instrument_prereq_missing", "instrument": inst}
 
         # 3. Philosopher Proof-Repair on a failed Lean 4 certificate (statements locked!)
         if act == "repair_lean_proof":
@@ -405,9 +425,11 @@ class PrincipiaWorld:
         if len(self.registry) < 2:
             return {"status": "insufficient_registry_parents"}
 
-        rec_req = str(decision.get("recipient_id", ""))
-        don_req = str(decision.get("donor_id", ""))
-        target_ch = str(decision.get("target_challenge", "zone2_magma_rift"))
+        rec_req = str(decision.get("recipient_id", "")).split("[")[0].strip()
+        don_req = str(decision.get("donor_id", "")).split("[")[0].strip()
+        decision = {**decision, "recipient_id": rec_req, "donor_id": don_req}
+        target_ch = str(decision.get("target_challenge", "zone2_magma_rift")).split()[0].strip()
+        decision["target_challenge"] = target_ch
 
         # Enforce genuine causal prerequisites in Registry & Unlocked Frontiers!
         if rec_req not in self.registry or don_req not in self.registry:

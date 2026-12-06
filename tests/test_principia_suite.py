@@ -140,6 +140,12 @@ class TestPrincipiaSuite(unittest.TestCase):
             seed=42,
             strict_llm_authoring=True,
         )
+        # Verify CraftableInstruments is [] at Reg=0 and premature crafting is penalized
+        p0 = build_scientific_player_prompt(w, w.players[0])
+        self.assertIn("CraftableInstruments: []", p0)
+        r_early_inst = w.execute_player_decision(w.players[0], {"action": "craft_instrument", "instrument": "calorimeter"})
+        self.assertEqual(r_early_inst["status"], "instrument_prereq_missing")
+
         # Formalize initial seeds and craft calorimeter
         w.execute_player_decision(w.players[0], {"action": "formalize_wild", "phenom_id": "wild_reed"})
         w.execute_player_decision(w.players[1], {"action": "craft_instrument", "instrument": "calorimeter"})

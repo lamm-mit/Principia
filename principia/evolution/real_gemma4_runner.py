@@ -119,16 +119,23 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
     open_zones = sorted(world.unlocked_zones)
     equipped = sorted(player.instruments | world.global_instruments)
     avail_wild = [
-        f"{w.phenom_id} ({w.biome})"
+        w.phenom_id
         for w in world.wild_catalog.values()
         if w.biome in world.unlocked_zones
         and (w.required_instrument is None or w.required_instrument in (player.instruments | world.global_instruments))
         and w.phenom_id not in world.discovered_wild_ids
     ]
-    craftable_inst = [
-        inst for inst in ("calorimeter", "spectrometer", "oscilloscope")
-        if inst not in world.global_instruments
-    ]
+    craftable_inst = []
+    if "calorimeter" not in world.global_instruments and "seed_graded_reed" in world.registry:
+        craftable_inst.append("calorimeter")
+    if "spectrometer" not in world.global_instruments and (
+        "rift" in world.unlocked_zones or "seed_biolum_spore" in world.registry
+    ):
+        craftable_inst.append("spectrometer")
+    if "oscilloscope" not in world.global_instruments and (
+        "caverns" in world.unlocked_zones or "rift" in world.unlocked_zones
+    ):
+        craftable_inst.append("oscilloscope")
     reg_cards = []
     for cid in list(world.registry.keys())[-12:]:
         c = world.registry[cid].comp
@@ -184,6 +191,12 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
     )
 
     assay_hint = world.latest_pde_assays.get(next_ch_id, "not yet assayed in simulator")
+    if len(world.registry) < 2:
+        queue_guide = "Fewer than 2 Registry parents exist; formalize visible UnformalizedWildPhenomena first."
+    elif avail_wild or craftable_inst:
+        queue_guide = "You may formalize UnformalizedWildPhenomena, craft an unlocked instrument, or synthesize a new composition from AcceptedRegistryParents."
+    else:
+        queue_guide = "All currently visible wild phenomena & instruments in open zones are complete; use propose_composition (or repair_lean_proof if PendingLeanTicket != none) to unlock the next frontier."
     return (
         f"You are {player.player_id}, an autonomous scientist-builder in PRINCIPIA (Tick {world.tick}, Era {world.current_era}/5).\n"
         f"OpenZones: {open_zones} | EquippedInstruments: {equipped} | CraftableInstruments: {craftable_inst}\n"
@@ -193,6 +206,7 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
         f"ActiveFrontierChallenge: {next_ch}\n"
         f"PendingLeanTicket: {pending_lean}\n"
         f"YourLabNotebook: {nb_tail}\n"
+        f"QueueState: {queue_guide}\n"
         "ParameterSearchRanges: fiber_angle_deg in [0,60], endo_flux_gain in [0.2,2.0], bragg_pairs in [1,14], shunt_q in [0.5,8.0].\n\n"
         "Choose ONE scientific action and output ONLY a single valid JSON object (no prose):\n"
         "1) Auto-formalize wild phenomenon: {\"action\":\"formalize_wild\",\"phenom_id\":\"<id>\"}\n"

@@ -381,8 +381,15 @@ class RealGemma4PrincipiaRunner:
             self.tok.padding_side = old_side
 
         grad_mode = torch.is_grad_enabled()
-        if grad_mode and hasattr(self.model, "gradient_checkpointing_enable"):
-            self.model.gradient_checkpointing_enable()
+        if grad_mode:
+            self.model.train()
+            if hasattr(self.model, "gradient_checkpointing_enable"):
+                try:
+                    self.model.gradient_checkpointing_enable(
+                        gradient_checkpointing_kwargs={"use_reentrant": False}
+                    )
+                except TypeError:
+                    self.model.gradient_checkpointing_enable()
 
         L_tot = int(f_enc["input_ids"].shape[1])
         min_start_idx = min(max(0, len(p_ids) - 1) for p_ids in p_enc["input_ids"])
@@ -400,8 +407,10 @@ class RealGemma4PrincipiaRunner:
         finally:
             for m in self.lora_modules:
                 m.active_player_ids = None
-            if grad_mode and hasattr(self.model, "gradient_checkpointing_disable"):
-                self.model.gradient_checkpointing_disable()
+            if grad_mode:
+                if hasattr(self.model, "gradient_checkpointing_disable"):
+                    self.model.gradient_checkpointing_disable()
+                self.model.eval()
 
         targets = f_enc["input_ids"][:, kept_offset + 1 :]     # [B, n_keep-1]
         attn = f_enc["attention_mask"][:, kept_offset + 1 :].float()

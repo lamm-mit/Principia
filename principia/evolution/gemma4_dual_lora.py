@@ -254,16 +254,17 @@ class Gemma4DualLoRALinear(nn.Module):
             self._ref_chunks.append(flat[::step].float().cpu())
 
         orig_dtype = out.dtype
-        x_f = x.float()
 
-        # Tier 1: Shared Trunk contribution
+        # Tier 1: Shared Trunk contribution (keep d_in in orig_dtype; project skinny rank-r in float32)
         if self.enable_trunk:
             if self.A_trunk_frozen.shape[0] > 0:
                 r_f = max(1, self.A_trunk_frozen.shape[0])
-                delta_t = (x_f @ self.A_trunk_frozen.T) @ self.B_trunk_frozen.T * (self.trunk_alpha / r_f)
+                h_t = (x @ self.A_trunk_frozen.to(orig_dtype).T).float()
+                delta_t = (h_t @ self.B_trunk_frozen.T) * (self.trunk_alpha / r_f)
                 out = out + delta_t.to(orig_dtype)
             if self.A_trunk_inc is not None and self.B_trunk_inc is not None:
                 r_inc = max(1, self.A_trunk_inc.shape[0])
+                x_f = x.float()
                 if self.V_in_ref.shape[1] > 0:
                     x_perp = x_f - (x_f @ self.V_in_ref) @ self.V_in_ref.T
                 else:
@@ -274,20 +275,20 @@ class Gemma4DualLoRALinear(nn.Module):
         # Tier 2: Batched Player-Level Personal Orthogonal LoRAs via `torch.bmm`
         if self.enable_personal and self.active_player_ids is not None:
             ids = self.active_player_ids
-            if x_f.dim() == 2:
-                x_3d = x_f.unsqueeze(1)  # [B, 1, d_in]
+            if x.dim() == 2:
+                x_3d = x.unsqueeze(1)  # [B, 1, d_in]
                 squeeze_seq = True
             else:
-                x_3d = x_f  # [B, S, d_in]
+                x_3d = x  # [B, S, d_in]
                 squeeze_seq = False
 
-            A_sel = self.A_pers[ids].float()  # [B, r, d_in]
-            B_sel = self.B_pers[ids]          # [B, d_out, r]
-            h = torch.bmm(x_3d, A_sel.transpose(1, 2))  # [B, S, r]
-            delta_p = torch.bmm(h, B_sel.transpose(1, 2)) * (self.pers_alpha / self.r_pers)  # [B, S, d_out]
+            A_sel = self.A_pers[ids].to(orig_dtype)  # [B, r, d_in]
+            B_sel = self.B_pers[ids]                 # [B, d_out, r] (float32 trainable)
+            h = torch.bmm(x_3d, A_sel.transpose(1, 2)).float()  # [B, S, r=8] skinny bottleneck!
+            delta_p = torch.bmm(h, B_sel.transpose(1, 2)).to(orig_dtype) * (self.pers_alpha / self.r_pers)
             if squeeze_seq:
                 delta_p = delta_p.squeeze(1)
-            out = out + delta_p.to(orig_dtype)
+            out = out + delta_p
 
         return out
 

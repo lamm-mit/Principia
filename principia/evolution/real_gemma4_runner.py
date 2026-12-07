@@ -52,7 +52,7 @@ class RealGemmaRunConfig:
     day_ticks: int = 16
     convocation_ticks: int = 32
     players_per_wave: int = 16
-    max_new_tokens: int = 224
+    max_new_tokens: int = 512
     temperature: float = 0.80
     lr_personal: float = 2e-4
     lr_trunk: float = 1.5e-4
@@ -152,11 +152,11 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
     ):
         craftable_inst.append("oscilloscope")
 
-    reg_ids = list(world.registry.keys())[-12:]
+    reg_ids = list(world.registry.keys())[-32:]
     reg_specs = []
     for cid in reg_ids:
         c = world.registry[cid].comp
-        dom_str = "+".join(sorted(c.distinct_domains))[:26]
+        dom_str = "+".join(sorted(c.distinct_domains))[:36]
         try:
             w_in = float(c.input_obj.witness_int)
             r_out = round(float(c.evaluate_real(w_in)[c.steps[-1].out_var]), 1)
@@ -168,7 +168,7 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
         )
     public_notes = []
     if include_public_board:
-        for ev in world.eureka_events[-4:]:
+        for ev in world.eureka_events[-10:]:
             public_notes.append(f"{ev.get('type')}: {ev.get('comp_name', ev.get('instrument', ''))} ({ev.get('zone', '')})")
 
     next_ch_id = (
@@ -201,14 +201,14 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
     }
     next_ch = challenge_specs[next_ch_id]
 
-    nb_tail = [s[:160] for s in player.notebook[-3:]] if player.notebook else ["No experiments run yet."]
+    nb_tail = [s[:320] for s in player.notebook[-10:]] if player.notebook else ["No experiments run yet."]
     pending_lean = (
-        f"{world.proof_repair_queue[0].ticket_id}: {world.proof_repair_queue[0].error_diagnostic[:90]}"
+        f"{world.proof_repair_queue[0].ticket_id}: {world.proof_repair_queue[0].error_diagnostic[:550]}"
         if world.proof_repair_queue
         else "none"
     )
 
-    assay_hint = world.latest_pde_assays.get(next_ch_id, "not yet assayed in simulator")[:340]
+    assay_hint = world.latest_pde_assays.get(next_ch_id, "not yet assayed in simulator")[:700]
     if len(world.registry) < 2:
         queue_guide = "Fewer than 2 Registry parents exist; formalize visible UnformalizedWildPhenomena first."
     elif avail_wild or craftable_inst:
@@ -375,8 +375,8 @@ class RealGemma4PrincipiaRunner:
         old_side = self.tok.padding_side
         self.tok.padding_side = "right"
         try:
-            p_enc = self.tok(prompt_texts, padding=False, truncation=True, max_length=2048)
-            f_enc = self.tok(full_texts, return_tensors="pt", padding=True, truncation=True, max_length=2368).to(self.dev)
+            p_enc = self.tok(prompt_texts, padding=False, truncation=True, max_length=8192)
+            f_enc = self.tok(full_texts, return_tensors="pt", padding=True, truncation=True, max_length=9216).to(self.dev)
         finally:
             self.tok.padding_side = old_side
 
@@ -579,7 +579,7 @@ class RealGemma4PrincipiaRunner:
             ]
 
             enc = self.tok(
-                prompt_fmts, return_tensors="pt", padding=True, truncation=True, max_length=2048
+                prompt_fmts, return_tensors="pt", padding=True, truncation=True, max_length=8192
             ).to(self.dev)
             in_len = enc["input_ids"].shape[1]
 
@@ -659,7 +659,7 @@ class RealGemma4PrincipiaRunner:
                                     "tick": tick,
                                     "arm": self.cfg.arm,
                                     "player": p.player_id,
-                                    "raw_completion": comp_txt[:260],
+                                    "raw_completion": comp_txt[:640],
                                     "valid_json": valid_json,
                                     "outcome": out_info.get("status"),
                                 }

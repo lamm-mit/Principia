@@ -490,7 +490,7 @@ class PrincipiaWorld:
                         )
                     )
                 player.direct_reward_day -= 0.05
-                short_err = res.failure_reason.splitlines()[-1][:110] if res.failure_reason else "Lean failed"
+                short_err = " | ".join(ln.strip() for ln in res.failure_reason.splitlines()[-3:])[:240] if res.failure_reason else "Lean failed"
                 player.notebook.append(f"Lean4 REJECTED `{cand_comp.maps[-1].lean_expr_int}`: {short_err}")
                 return {
                     "status": "lean_rejected_safe_block",

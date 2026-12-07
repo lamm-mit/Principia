@@ -42,7 +42,7 @@ nohup "${PY_BIN}" -u -m principia.cli real-gemma \
   --day-ticks 16 \
   --convocation-ticks 32 \
   --players-per-wave 16 \
-  --max-new-tokens 224 \
+  --max-new-tokens 512 \
   --work-dir "${OUT_DIR}" \
   > "${LOG_FILE}" 2>&1 < /dev/null &
 

@@ -10,7 +10,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${REPO_ROOT}"
 
-OUT_DIR="${1:-results/real_v04_512_n256}"
+OUT_DIR="${1:-results/real_v042_512_n256}"
 ARMS="${2:-1_dual_lora_lean,5_personal_loras_only,3_frozen_rag}"
 TICKS="${3:-512}"
 N_PLAYERS="${4:-256}"
@@ -42,7 +42,7 @@ nohup "${PY_BIN}" -u -m principia.cli real-gemma \
   --day-ticks 16 \
   --convocation-ticks 32 \
   --players-per-wave 16 \
-  --max-new-tokens 192 \
+  --max-new-tokens 224 \
   --work-dir "${OUT_DIR}" \
   > "${LOG_FILE}" 2>&1 < /dev/null &
 

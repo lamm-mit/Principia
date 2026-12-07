@@ -52,7 +52,7 @@ class RealGemmaRunConfig:
     day_ticks: int = 16
     convocation_ticks: int = 32
     players_per_wave: int = 16
-    max_new_tokens: int = 192
+    max_new_tokens: int = 224
     temperature: float = 0.80
     lr_personal: float = 2e-4
     lr_trunk: float = 1.5e-4
@@ -70,47 +70,62 @@ def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
 
 
 def extract_first_json_object(text: str) -> dict[str, Any] | None:
-    """Extracts the first balanced `{...}` JSON object from raw LLM completion text."""
-    start = text.find("{")
-    if start < 0:
-        return None
-    depth = 0
-    in_str = False
-    esc = False
-    for idx in range(start, len(text)):
-        ch = text[idx]
-        if in_str:
-            if esc:
-                esc = False
-            elif ch == "\\":
-                esc = True
-            elif ch == '"':
-                in_str = False
-            continue
-        if ch == '"':
-            in_str = True
-        elif ch == "{":
-            depth += 1
-        elif ch == "}":
-            depth -= 1
-            if depth == 0:
-                candidate = text[start : idx + 1]
-                try:
-                    obj = json.loads(candidate)
-                    if isinstance(obj, dict):
-                        return obj
-                except Exception:
+    """Extracts the player's action `{...}` JSON object from raw LLM completion text,
+    ignoring any `<placeholder>` fragments if multiple `{...}` blocks appear."""
+    valid_dicts: list[dict[str, Any]] = []
+    idx = 0
+    n = len(text)
+    while idx < n:
+        start = text.find("{", idx)
+        if start < 0:
+            break
+        depth = 0
+        in_str = False
+        esc = False
+        end_pos = -1
+        for cur in range(start, n):
+            ch = text[cur]
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+                continue
+            if ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    end_pos = cur
                     break
-    # Fallback regex cleanup if trailing commas / markdown fences exist
-    m = re.search(r"\{.*\}", text, flags=re.DOTALL)
-    if m:
-        cleaned = re.sub(r",\s*\}", "}", m.group(0))
-        try:
-            obj = json.loads(cleaned)
-            if isinstance(obj, dict):
-                return obj
-        except Exception:
-            return None
+        if end_pos < 0:
+            break
+        candidate = text[start : end_pos + 1]
+        cleaned = re.sub(r",\s*\}", "}", candidate)
+        for cand_str in (candidate, cleaned):
+            try:
+                obj = json.loads(cand_str)
+                if isinstance(obj, dict):
+                    valid_dicts.append(obj)
+                    break
+            except Exception:
+                continue
+        idx = end_pos + 1
+
+    action_dicts = [
+        d
+        for d in valid_dicts
+        if "action" in d
+        and not any(isinstance(v, str) and v.strip().startswith("<") for v in d.values())
+    ]
+    if action_dicts:
+        return action_dicts[-1]
+    if valid_dicts:
+        return valid_dicts[-1]
     return None
 
 
@@ -136,8 +151,10 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
         "caverns" in world.unlocked_zones or "rift" in world.unlocked_zones
     ):
         craftable_inst.append("oscilloscope")
-    reg_cards = []
-    for cid in list(world.registry.keys())[-12:]:
+
+    reg_ids = list(world.registry.keys())[-12:]
+    reg_specs = []
+    for cid in reg_ids:
         c = world.registry[cid].comp
         dom_str = "+".join(sorted(c.distinct_domains))[:26]
         try:
@@ -145,8 +162,9 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
             r_out = round(float(c.evaluate_real(w_in)[c.steps[-1].out_var]), 1)
         except Exception:
             r_out = 0.0
-        reg_cards.append(
-            f"{cid}[{dom_str}: out={r_out}, lean∈[{c.output_obj.lower_int},{c.output_obj.upper_int}] wit={c.output_obj.witness_int}]"
+        reg_specs.append(
+            f"{cid}: domain={dom_str}, out_type={c.output_obj.name}, real_out={r_out}, "
+            f"lean_out∈[{c.output_obj.lower_int},{c.output_obj.upper_int}](wit={c.output_obj.witness_int})"
         )
     public_notes = []
     if include_public_board:
@@ -162,60 +180,62 @@ def build_scientific_player_prompt(world: PrincipiaWorld, player: PlayerState, i
     challenge_specs = {
         "zone2_magma_rift": (
             "zone2_magma_rift (18m magma span at T=1150K, 4500N load, thermal softening cliff >690K; "
-            "require thermo-mechanical B_eff >= 2400 kN*m^2 with expr_real(x,y) within 22% of 2D PDE "
+            "require thermo-mechanical EngineeredSpanRigidity_kNm2 B_eff >= 2400 with expr_real(x,y) within 22% of 2D PDE "
             "& Lean int codomain in [150,15000] with fn(wit)>=2400)"
         ),
         "zone3_prism_caverns": (
             "zone3_prism_caverns (24m dispersive mist at 490nm window; "
-            "require wave-optical Irradiance >= 520 W/m^2 with expr_real(x,y) within 22% of Helmholtz PDE "
+            "require wave-optical CollimatedBeam_Wm2 Irradiance >= 520 with expr_real(x,y) within 22% of Helmholtz PDE "
             "& Lean int codomain in [50,5000] with fn(wit)>=520)"
         ),
         "zone4_piezo_peaks": (
             "zone4_piezo_peaks (420A storm impulse train, RLC impedance match without breakdown; "
-            "require electro-mechanical Power >= 2500 kW with expr_real(x,y) within 24% of coupled ODE "
+            "require electro-mechanical RectifiedGridPower_kW Power >= 2500 with expr_real(x,y) within 24% of coupled ODE "
             "& Lean int codomain in [200,12000] with fn(wit)>=2500)"
         ),
         "zone5_horizon_collider": (
             "zone5_horizon_collider (4-field cryo-ring Tc=118K & Lorentz hoop limit; "
             "cross an evolved multi-domain comp_* breakthrough with superconducting mechanism for "
-            "Luminosity >= 1000 with expr_real(x,y) within 25% of 4-field PDE & Lean int codomain in [100,25000] with fn(wit)>=1000)"
+            "ColliderLuminosity >= 1000 with expr_real(x,y) within 25% of 4-field PDE & Lean int codomain in [100,25000] with fn(wit)>=1000)"
         ),
     }
     next_ch = challenge_specs[next_ch_id]
 
-    nb_tail = player.notebook[-4:] if player.notebook else ["No experiments run yet."]
+    nb_tail = [s[:160] for s in player.notebook[-3:]] if player.notebook else ["No experiments run yet."]
     pending_lean = (
-        f"{world.proof_repair_queue[0].ticket_id}: {world.proof_repair_queue[0].error_diagnostic[:100]}"
+        f"{world.proof_repair_queue[0].ticket_id}: {world.proof_repair_queue[0].error_diagnostic[:90]}"
         if world.proof_repair_queue
         else "none"
     )
 
-    assay_hint = world.latest_pde_assays.get(next_ch_id, "not yet assayed in simulator")
+    assay_hint = world.latest_pde_assays.get(next_ch_id, "not yet assayed in simulator")[:340]
     if len(world.registry) < 2:
         queue_guide = "Fewer than 2 Registry parents exist; formalize visible UnformalizedWildPhenomena first."
     elif avail_wild or craftable_inst:
-        queue_guide = "You may formalize UnformalizedWildPhenomena, craft an unlocked instrument, or synthesize a new composition from AcceptedRegistryParents."
+        queue_guide = "You may formalize UnformalizedWildPhenomena, craft an unlocked instrument, or synthesize a new composition using bare IDs from AcceptedRegistryIDs."
     else:
-        queue_guide = "All currently visible wild phenomena & instruments in open zones are complete; use propose_composition (or repair_lean_proof if PendingLeanTicket != none) to unlock the next frontier."
+        queue_guide = "All currently visible wild phenomena & instruments in open zones are complete; use propose_composition with two distinct bare IDs from AcceptedRegistryIDs."
+    specs_block = "\n  ".join(reg_specs) if reg_specs else "none"
     return (
         f"You are {player.player_id}, an autonomous scientist-builder in PRINCIPIA (Tick {world.tick}, Era {world.current_era}/5).\n"
         f"OpenZones: {open_zones} | EquippedInstruments: {equipped} | CraftableInstruments: {craftable_inst}\n"
         f"UnformalizedWildPhenomena: {avail_wild}\n"
-        f"AcceptedRegistryParents: {reg_cards}\n"
+        f"AcceptedRegistryIDs (pass ONLY bare ID in recipient_id/donor_id): {reg_ids}\n"
+        f"RegistryDatasheets:\n  {specs_block}\n"
         f"PublicAcademyBoard: {public_notes} | SharedAssayLog: {assay_hint}\n"
         f"ActiveFrontierChallenge: {next_ch}\n"
         f"PendingLeanTicket: {pending_lean}\n"
         f"YourLabNotebook: {nb_tail}\n"
         f"QueueState: {queue_guide}\n"
         "ParameterSearchRanges: fiber_angle_deg in [0,60], endo_flux_gain in [0.2,2.0], bragg_pairs in [1,14], shunt_q in [0.5,8.0].\n\n"
-        "Choose ONE scientific action and output ONLY a single valid JSON object (no prose):\n"
+        "Choose ONE scientific action and output ONLY a single valid compact JSON object (no markdown fences, no prose):\n"
         "1) Auto-formalize wild phenomenon: {\"action\":\"formalize_wild\",\"phenom_id\":\"<id>\"}\n"
         "2) Craft instrument: {\"action\":\"craft_instrument\",\"instrument\":\"calorimeter|spectrometer|oscilloscope\"}\n"
         "3) Compositional FormalGen invention: {\"action\":\"propose_composition\",\"operator\":\"crossover\","
-        "\"recipient_id\":\"<distinct_reg_id_1>\",\"donor_id\":\"<distinct_reg_id_2>\","
+        "\"recipient_id\":\"<bare_id_1>\",\"donor_id\":\"<bare_id_2>\","
         f"\"target_challenge\":\"{next_ch_id}\","
-        "\"expr_real\":\"<explicit algebraic formula in x and y, e.g. 1.2*x + 1.5*y>\","
-        "\"lean_expr_int\":\"<integer formula in p.1 and p.2 using + - * only, e.g. p.1 + 2*p.2>\","
+        "\"expr_real\":\"<explicit algebraic formula in x and y, e.g. 0.4*x + 0.6*y>\","
+        "\"lean_expr_int\":\"<integer formula in p.1 and p.2 using + - * only, e.g. 2*p.1 + 5*p.2>\","
         "\"params\":{\"fiber_angle_deg\":10.0,\"endo_flux_gain\":0.5,\"bragg_pairs\":3,\"shunt_q\":1.0}}\n"
         "4) Repair Lean 4 proof: {\"action\":\"repair_lean_proof\",\"proof_patches\":{\"behavioral\":\"decide\"}}\n"
         "JSON:"
@@ -295,6 +315,7 @@ class RealGemma4PrincipiaRunner:
         self.opt_personal = torch.optim.AdamW(pers_params, lr=cfg.lr_personal, weight_decay=1e-4)
 
         self.canon_text_pairs: list[tuple[str, str]] = []
+        self._last_distilled_canon_len = 0
         self.timeline: list[dict[str, Any]] = []
         self.total_tokens_generated = 0
         self.valid_json_count = 0
@@ -354,8 +375,8 @@ class RealGemma4PrincipiaRunner:
         old_side = self.tok.padding_side
         self.tok.padding_side = "right"
         try:
-            p_enc = self.tok(prompt_texts, padding=False, truncation=True, max_length=1024)
-            f_enc = self.tok(full_texts, return_tensors="pt", padding=True, truncation=True, max_length=1280).to(self.dev)
+            p_enc = self.tok(prompt_texts, padding=False, truncation=True, max_length=2048)
+            f_enc = self.tok(full_texts, return_tensors="pt", padding=True, truncation=True, max_length=2368).to(self.dev)
         finally:
             self.tok.padding_side = old_side
 
@@ -476,9 +497,14 @@ class RealGemma4PrincipiaRunner:
                     app.stamina = 100.0
                     n_crossed += 1
 
-        trunk_rank = 0
+        trunk_rank = int(self.lora_modules[0].A_trunk_frozen.shape[0]) if self.lora_modules else 0
         trunk_loss_val = 0.0
-        if self.cfg.arm in ("1_dual_lora_lean", "2_dual_lora_no_lean", "4_shared_lora_only") and self.canon_text_pairs:
+        has_new_canon = len(self.canon_text_pairs) > self._last_distilled_canon_len
+        if (
+            self.cfg.arm in ("1_dual_lora_lean", "2_dual_lora_no_lean", "4_shared_lora_only")
+            and self.canon_text_pairs
+            and has_new_canon
+        ):
             inc_params: list[nn.Parameter] = []
             for m in self.lora_modules:
                 inc_params.extend(m.start_trunk_increment_(delta_r=4))
@@ -502,6 +528,7 @@ class RealGemma4PrincipiaRunner:
 
             for m in self.lora_modules:
                 trunk_rank = m.bake_and_compress_trunk_svd_(keep_rank=self.cfg.trunk_keep_rank)
+            self._last_distilled_canon_len = len(self.canon_text_pairs)
             self._configure_arm_flags()
             if self.dev.type == "cuda":
                 torch.cuda.empty_cache()
@@ -552,7 +579,7 @@ class RealGemma4PrincipiaRunner:
             ]
 
             enc = self.tok(
-                prompt_fmts, return_tensors="pt", padding=True, truncation=True, max_length=1024
+                prompt_fmts, return_tensors="pt", padding=True, truncation=True, max_length=2048
             ).to(self.dev)
             in_len = enc["input_ids"].shape[1]
 
@@ -606,14 +633,13 @@ class RealGemma4PrincipiaRunner:
                         out_info = {"status": "invalid_json"}
                     step_r = p.direct_reward_day - before_r
 
-                    # Dual-Oracle Verified Discovery -> enters Shared Trunk Canon!
+                    # Dual-Oracle Verified Compositional Discovery -> enters Shared Trunk Canon!
                     if (
                         self.world.require_lean_verification
-                        and out_info.get("status") in ("breakthrough_accepted", "seed_formalized", "instrument_crafted")
+                        and out_info.get("status") == "breakthrough_accepted"
                     ):
-                        if out_info.get("status") == "breakthrough_accepted" or len(self.canon_text_pairs) < 6:
-                            clean_json = json.dumps(parsed)
-                            self.canon_text_pairs.append((prompt_fmts[b_i], clean_json))
+                        clean_json = json.dumps(parsed)
+                        self.canon_text_pairs.append((prompt_fmts[b_i], clean_json))
 
                     day_rollouts.append(
                         {

@@ -150,6 +150,7 @@ class PrincipiaWorld:
         self.canon_training_examples: list[dict[str, str]] = []
         self.proof_repair_queue: list[PendingProofTicket] = []
         self.latest_pde_assays: dict[str, str] = {}
+        self.best_pde_assays: dict[str, tuple[float, str]] = {}
 
         # Whole-system complex-systems telemetry
         self.eureka_events: list[dict[str, Any]] = []
@@ -214,6 +215,8 @@ class PrincipiaWorld:
         self.registry.clear()
         self.discovered_wild_ids.clear()
         self.proof_repair_queue.clear()
+        self.latest_pde_assays.clear()
+        self.best_pde_assays.clear()
         for p in self.players:
             p.notebook.clear()
         self.library_burned_at_tick = self.tick
@@ -495,8 +498,9 @@ class PrincipiaWorld:
                     "certificate": cert_code,
                 }
             self.total_lean_passes += 1
-            player.direct_reward_day += 0.60
-            player.cumulative_reward += 0.60
+            lean_step_bonus = 0.18 if self.strict_llm_authoring else 0.60
+            player.direct_reward_day += lean_step_bonus
+            player.cumulative_reward += lean_step_bonus
 
         return self._run_pde_and_register(player, cand_comp, stmt_hash, cert_code, target_ch)
 
@@ -517,12 +521,20 @@ class PrincipiaWorld:
             y_wire = round(float(wire_state.get(last_st.in_var2, 0.0)), 1) if last_st.in_var2 else 0.0
         except Exception:
             x_wire, y_wire = 0.0, 0.0
-        diag_compact = {k: round(v, 2) for k, v in outcome.field_diagnostics.items()}
+        diag_compact = {k: round(v, 1) for k, v in outcome.field_diagnostics.items()}
         asm_params = {k: round(float(v), 2) for k, v in comp.maps[-1].params.items()}
+        cur_assay_str = (
+            f"parents={comp.parent_comp_ids[:2]} (x={x_wire},y={y_wire}) params={asm_params} -> "
+            f"PDE={outcome.simulated_pde_metric:.1f}/{outcome.target_threshold:.0f} "
+            f"(boom={outcome.ood_explosion}), diag={diag_compact}"
+        )
+        prev_best = self.best_pde_assays.get(target_challenge)
+        eff_score = outcome.simulated_pde_metric * (0.25 if outcome.ood_explosion else 1.0)
+        if prev_best is None or eff_score >= prev_best[0]:
+            self.best_pde_assays[target_challenge] = (eff_score, cur_assay_str)
+        best_str = self.best_pde_assays[target_challenge][1]
         self.latest_pde_assays[target_challenge] = (
-            f"parents={comp.parent_comp_ids[:2]} (x={x_wire}, y={y_wire}) params={asm_params} -> "
-            f"measured_PDE={outcome.simulated_pde_metric:.1f} (target>={outcome.target_threshold:.0f}, "
-            f"ood_explosion={outcome.ood_explosion}), diag={diag_compact}"
+            best_str if best_str == cur_assay_str else f"best_so_far[{best_str}] | latest[{cur_assay_str}]"
         )
 
         if outcome.ood_explosion:
@@ -611,14 +623,15 @@ class PrincipiaWorld:
                     )
             return {"status": "breakthrough_accepted", "comp_id": comp.comp_id, "pde": outcome.to_dict()}
 
-        # Dense empirical proximity signal from lab assay (enables gradient hill-climbing toward U_perp!)
-        prox_bonus = max(0.0, 0.45 * (0.65 - outcome.rel_model_error))
-        player.direct_reward_day += prox_bonus - 0.02
-        player.cumulative_reward += prox_bonus - 0.02
+        # Dense empirical proximity signal weighted by actual physical PDE progress toward target_threshold!
+        phys_ratio = min(1.15, max(0.0, outcome.simulated_pde_metric / max(1.0, outcome.target_threshold)))
+        prox_bonus = 0.32 * (phys_ratio ** 2) + 0.25 * min(1.0, phys_ratio) * max(0.0, 0.65 - outcome.rel_model_error)
+        player.direct_reward_day += prox_bonus - 0.04
+        player.cumulative_reward += prox_bonus - 0.04
         player.notebook.append(
-            f"PDE Assay {target_challenge} {comp.parent_comp_ids[:2]} (x={x_wire},y={y_wire}) params={asm_params}: "
-            f"sim={outcome.simulated_pde_metric:.1f} (need>={outcome.target_threshold:.0f}), "
-            f"pred={outcome.predicted_metric:.1f} (rel_err={outcome.rel_model_error:.2f}), diag={diag_compact}"
+            f"Assay {target_challenge} {comp.parent_comp_ids[:2]} (x={x_wire},y={y_wire}) params={asm_params}: "
+            f"PDE={outcome.simulated_pde_metric:.1f}/{outcome.target_threshold:.0f}, "
+            f"pred={outcome.predicted_metric:.1f} (err={outcome.rel_model_error:.2f})"
         )
         return {"status": "pde_subthreshold", "pde": outcome.to_dict()}
 

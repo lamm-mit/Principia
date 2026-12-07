@@ -29,7 +29,8 @@ from principia.formal.mutations import apply_crossover
 # Input & Seed Physical State Spaces (6D SI dimensions + exact integer domain bounds for Lean 4)
 OBJ_TEMP = TypedObject("temp_K", "ThermalEnv_K", DIM_TEMP, 250, 1300, 1150, 1.0)
 OBJ_RAW_RIGIDITY = TypedObject("raw_rig_kNm2", "NaturalReedRigidity_kNm2", DIM_FLEXURAL_RIG, 50, 4000, 700, 1.0)
-OBJ_COOL_FLUX = TypedObject("endo_cool_W", "EndothermicSink_W", DIM_POWER, 50, 3000, 1370, 1.0)
+OBJ_TILT_WORK = TypedObject("tilt_work_W", "PhototropicSwellingWork_W", DIM_POWER, 50, 3000, 1270, 1.0)
+OBJ_COOL_FLUX = TypedObject("endo_cool_W", "EndothermicLatentSink_W", DIM_POWER, 50, 3000, 1370, 1.0)
 OBJ_COMP_RIGIDITY = TypedObject("comp_rig_kNm2", "EngineeredSpanRigidity_kNm2", DIM_FLEXURAL_RIG, 150, 15000, 3440, 1.0)
 
 OBJ_WAVE_NM = TypedObject("wavelength_nm", "OpticalBand_nm", DIM_1, 400, 700, 490, 1.0)
@@ -87,7 +88,7 @@ def build_wild_phenomena_catalog() -> dict[str, WildPhenomenon]:
         map_id="phototropic_reorient",
         name="PhototropicFiberSlide",
         src=OBJ_TEMP,
-        dst=OBJ_COOL_FLUX,
+        dst=OBJ_TILT_WORK,
         expr_real="0.55 * x + 120.0",
         lean_expr_int="x + 120",
         params={"fiber_angle_deg": 38.0},
@@ -101,7 +102,7 @@ def build_wild_phenomena_catalog() -> dict[str, WildPhenomenon]:
         maps=[m_photo],
         steps=[WiringStep("unary", "phototropic_reorient", "in", "w0")],
         input_obj=OBJ_TEMP,
-        output_obj=OBJ_COOL_FLUX,
+        output_obj=OBJ_TILT_WORK,
     )
 
     m_endo = TypedMap(

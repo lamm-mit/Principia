@@ -35,12 +35,12 @@ OBJ_COMP_RIGIDITY = TypedObject("comp_rig_kNm2", "EngineeredSpanRigidity_kNm2", 
 
 OBJ_WAVE_NM = TypedObject("wavelength_nm", "OpticalBand_nm", DIM_1, 400, 700, 490, 1.0)
 OBJ_RAW_IRRAD = TypedObject("raw_irrad_Wm2", "SporeIrradiance_Wm2", DIM_IRRADIANCE, 10, 600, 140, 1.0)
-OBJ_GAIN = TypedObject("cavity_q", "BraggCavityFactor", DIM_1, 1, 20, 10, 1.0)
+OBJ_GAIN = TypedObject("cavity_q", "BraggCavityGainIdx", DIM_1, 20, 400, 180, 0.05)
 OBJ_LASER_IRRAD = TypedObject("laser_irrad_Wm2", "CollimatedBeam_Wm2", DIM_IRRADIANCE, 50, 5000, 740, 1.0)
 
 OBJ_SURGE_A = TypedObject("surge_current_A", "StormImpulse_A", DIM_CURRENT, 50, 1000, 420, 1.0)
 OBJ_RAW_PIEZO_KW = TypedObject("raw_piezo_kW", "UnshuntedPiezo_kW", DIM_POWER, 20, 2200, 840, 1.0)
-OBJ_DAMP_Q = TypedObject("shunt_resonance", "InductiveShuntQ", DIM_1, 1, 12, 5, 1.0)
+OBJ_DAMP_Q = TypedObject("shunt_resonance", "InductiveShuntGainIdx", DIM_1, 60, 1200, 500, 0.01)
 OBJ_GRID_KW = TypedObject("grid_power_kW", "RectifiedGridPower_kW", DIM_POWER, 200, 12000, 3180, 1.0)
 
 OBJ_DRIVE = TypedObject("collider_drive", "ColliderBusInput", DIM_POWER, 10, 500, 100, 1.0)
@@ -152,7 +152,7 @@ def build_wild_phenomena_catalog() -> dict[str, WildPhenomenon]:
         src=OBJ_WAVE_NM,
         dst=OBJ_GAIN,
         expr_real="max(2.0, 12.0 - 0.01 * abs(x - 490.0))",
-        lean_expr_int="10",
+        lean_expr_int="180",
         params={"bragg_pairs": 9.0},
         provenance_color="gold",
         origin_biome="caverns",
@@ -193,7 +193,7 @@ def build_wild_phenomena_catalog() -> dict[str, WildPhenomenon]:
         src=OBJ_SURGE_A,
         dst=OBJ_DAMP_Q,
         expr_real="5.0",
-        lean_expr_int="5",
+        lean_expr_int="500",
         params={"shunt_q": 4.8},
         provenance_color="gold",
         origin_biome="peaks",
@@ -422,7 +422,7 @@ def synthesize_compositional_candidate(
 
     if target_zone == "zone3_prism_caverns":
         default_real = f"max(50.0, 1.35 * x + {gain_coeff * 26.5:.2f} * y)"
-        default_lean = "p.1 - 900" if deliberate_bad_guard else "p.1 + 60 * p.2"
+        default_lean = "p.1 - 900" if deliberate_bad_guard else "2 * p.1 + 2 * p.2"
         asm = TypedMap(
             map_id=f"bragg_collimator_asm_{content_tag}",
             name=str(spec.get("map_name", "CoherentBraggCollimator"))[:36],
@@ -462,7 +462,7 @@ def synthesize_compositional_candidate(
 
     if target_zone == "zone4_piezo_peaks":
         default_real = f"max(200.0, 2.75 * x + {gain_coeff * 165.0:.2f} * y)"
-        default_lean = "p.1 - 5000" if deliberate_bad_guard else "2 * p.1 + 300 * p.2"
+        default_lean = "p.1 - 5000" if deliberate_bad_guard else "2 * p.1 + 3 * p.2"
         asm = TypedMap(
             map_id=f"piezo_rl_spire_{content_tag}",
             name=str(spec.get("map_name", "ResonantPiezoRLHarvester"))[:36],

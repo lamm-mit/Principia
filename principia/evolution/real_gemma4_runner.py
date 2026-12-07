@@ -384,30 +384,40 @@ class RealGemma4PrincipiaRunner:
         if grad_mode and hasattr(self.model, "gradient_checkpointing_enable"):
             self.model.gradient_checkpointing_enable()
 
+        L_tot = int(f_enc["input_ids"].shape[1])
+        min_start_idx = min(max(0, len(p_ids) - 1) for p_ids in p_enc["input_ids"])
+        n_keep = max(2, L_tot - min_start_idx)
+
         for m in self.lora_modules:
             m.active_player_ids = player_ids_t
         try:
-            out = self.model(**f_enc, use_cache=False)
+            try:
+                out = self.model(**f_enc, use_cache=False, logits_to_keep=n_keep)
+                kept_offset = L_tot - int(out.logits.shape[1])
+            except TypeError:
+                out = self.model(**f_enc, use_cache=False)
+                kept_offset = 0
         finally:
             for m in self.lora_modules:
                 m.active_player_ids = None
             if grad_mode and hasattr(self.model, "gradient_checkpointing_disable"):
                 self.model.gradient_checkpointing_disable()
 
-        targets = f_enc["input_ids"][:, 1:]     # [B, L-1]
-        attn = f_enc["attention_mask"][:, 1:].float()
+        targets = f_enc["input_ids"][:, kept_offset + 1 :]     # [B, n_keep-1]
+        attn = f_enc["attention_mask"][:, kept_offset + 1 :].float()
 
-        # Row-by-row fused cross_entropy keeps peak vocab buffer < 0.6 GB!
+        # Completion-sliced row-by-row cross_entropy keeps peak vocab buffer < 120 MB even at 8K+ prompts!
         per_sample_lp: list[torch.Tensor] = []
         for b_i, p_ids in enumerate(p_enc["input_ids"]):
-            start_idx = max(0, len(p_ids) - 1)
-            row_logits = out.logits[b_i, :-1, :].float()  # [L-1, V]
-            row_nll = F.cross_entropy(row_logits, targets[b_i], reduction="none")  # [L-1]
+            rel_start = max(0, max(0, len(p_ids) - 1) - kept_offset)
+            row_logits = out.logits[b_i, :-1, :].float()  # [n_keep-1, V]
+            row_nll = F.cross_entropy(row_logits, targets[b_i], reduction="none")  # [n_keep-1]
             row_mask = torch.zeros_like(row_nll)
-            row_mask[start_idx:] = 1.0
+            row_mask[rel_start:] = 1.0
             row_mask = row_mask * attn[b_i]
             denom = torch.clamp(row_mask.sum(), min=1.0)
             per_sample_lp.append((-row_nll * row_mask).sum() / denom)
+        del out
         return torch.stack(per_sample_lp, dim=0)
 
     def step_real_token_grpo_(self, rollouts: list[dict[str, Any]]) -> float:
@@ -601,20 +611,21 @@ class RealGemma4PrincipiaRunner:
                 self.total_tokens_generated += int(new_tokens.numel())
                 completions = self.tok.batch_decode(new_tokens, skip_special_tokens=True)
 
-                # Compute old_lp under current player policies for GRPO ratio
+                # Compute old_lp under current player policies for GRPO ratio (micro-batch=2 for low unified RAM)
                 if self.cfg.arm not in ("3_frozen_rag", "4_shared_lora_only"):
                     lp_chunks = []
-                    for s_i in range(0, len(wave_players), 4):
+                    for s_i in range(0, len(wave_players), 2):
                         lp_chunks.append(
                             self._compute_completion_logprobs(
-                                prompt_fmts[s_i : s_i + 4],
-                                completions[s_i : s_i + 4],
-                                ids_t[s_i : s_i + 4],
+                                prompt_fmts[s_i : s_i + 2],
+                                completions[s_i : s_i + 2],
+                                ids_t[s_i : s_i + 2],
                             )
                         )
                     old_lps = torch.cat(lp_chunks, dim=0)
                 else:
                     old_lps = torch.zeros(len(wave_players), device=self.dev)
+                del gen_out, enc
 
             with open(gen_log_path, "a", encoding="utf-8") as gfh:
                 for b_i, p in enumerate(wave_players):
@@ -672,6 +683,10 @@ class RealGemma4PrincipiaRunner:
                 for p in self.world.players:
                     p.reset_day_returns()
                 day_rollouts.clear()
+                if self.dev.type == "cuda":
+                    import gc
+                    gc.collect()
+                    torch.cuda.empty_cache()
 
                 conv_info = {}
                 if tick % self.cfg.convocation_ticks == 0:

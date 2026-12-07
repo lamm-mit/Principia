@@ -250,7 +250,21 @@ class TestPrincipiaSuite(unittest.TestCase):
         w.execute_player_decision(w.players[6], {"action": "formalize_wild", "phenom_id": "wild_bragg_quartz"})
         w.execute_player_decision(w.players[6], {"action": "formalize_wild", "phenom_id": "wild_piezo_basalt"})
 
-        # Untuned Zone 3 fails
+        # Untuned Zone 3 fails (and Era-2 formula 1*p.1 + 2*p.2 fails Lean 4 witness 500 < 520!)
+        r_z3_lean_block = w.execute_player_decision(
+            w.players[7],
+            {
+                "action": "propose_composition",
+                "recipient_id": "seed_biolum_spore",
+                "donor_id": "seed_bragg_quartz",
+                "target_challenge": "zone3_prism_caverns",
+                "expr_real": "1.35 * x + 42.0 * y",
+                "lean_expr_int": "p.1 + 2 * p.2",
+                "params": {"bragg_pairs": 9.0},
+            },
+        )
+        self.assertEqual(r_z3_lean_block["status"], "lean_rejected_safe_block")
+
         r_z3_bad = w.execute_player_decision(
             w.players[7],
             {
@@ -259,7 +273,7 @@ class TestPrincipiaSuite(unittest.TestCase):
                 "donor_id": "seed_bragg_quartz",
                 "target_challenge": "zone3_prism_caverns",
                 "expr_real": "1.35 * x + 50.0 * y",
-                "lean_expr_int": "p.1 + 60 * p.2",
+                "lean_expr_int": "2 * p.1 + 2 * p.2",
                 "params": {"bragg_pairs": 3.0},
             },
         )
@@ -274,7 +288,7 @@ class TestPrincipiaSuite(unittest.TestCase):
                 "donor_id": "seed_bragg_quartz",
                 "target_challenge": "zone3_prism_caverns",
                 "expr_real": "1.35 * x + 42.0 * y",
-                "lean_expr_int": "p.1 + 60 * p.2",
+                "lean_expr_int": "2 * p.1 + 2 * p.2",
                 "params": {"bragg_pairs": 9.0},
             },
         )
@@ -283,7 +297,21 @@ class TestPrincipiaSuite(unittest.TestCase):
         w.execute_player_decision(w.players[8], {"action": "craft_instrument", "instrument": "oscilloscope"})
         w.execute_player_decision(w.players[8], {"action": "formalize_wild", "phenom_id": "wild_inductive_lode"})
 
-        # Untuned Zone 4 fails resonant RLC impedance match
+        # Untuned Zone 4 fails resonant RLC impedance match (and Era-3 formula 2*p.1 + 2*p.2 fails Lean 4 min 160 < 200!)
+        r_z4_lean_block = w.execute_player_decision(
+            w.players[9],
+            {
+                "action": "propose_composition",
+                "recipient_id": "seed_piezo_basalt",
+                "donor_id": "seed_inductive_shunt",
+                "target_challenge": "zone4_piezo_peaks",
+                "expr_real": "2.75 * x + 250.0 * y",
+                "lean_expr_int": "2 * p.1 + 2 * p.2",
+                "params": {"shunt_q": 4.8},
+            },
+        )
+        self.assertEqual(r_z4_lean_block["status"], "lean_rejected_safe_block")
+
         r_z4_bad = w.execute_player_decision(
             w.players[9],
             {
@@ -292,7 +320,7 @@ class TestPrincipiaSuite(unittest.TestCase):
                 "donor_id": "seed_inductive_shunt",
                 "target_challenge": "zone4_piezo_peaks",
                 "expr_real": "2.75 * x + 240.0 * y",
-                "lean_expr_int": "2 * p.1 + 300 * p.2",
+                "lean_expr_int": "2 * p.1 + 3 * p.2",
                 "params": {"shunt_q": 1.0},
             },
         )
@@ -307,7 +335,7 @@ class TestPrincipiaSuite(unittest.TestCase):
                 "donor_id": "seed_inductive_shunt",
                 "target_challenge": "zone4_piezo_peaks",
                 "expr_real": "2.75 * x + 250.0 * y",
-                "lean_expr_int": "2 * p.1 + 300 * p.2",
+                "lean_expr_int": "2 * p.1 + 3 * p.2",
                 "params": {"shunt_q": 4.8},
             },
         )

@@ -405,12 +405,9 @@ class RealGemma4PrincipiaRunner:
                 out = self.model(**f_enc, use_cache=False)
                 kept_offset = 0
         finally:
-            for m in self.lora_modules:
-                m.active_player_ids = None
-            if grad_mode:
-                if hasattr(self.model, "gradient_checkpointing_disable"):
-                    self.model.gradient_checkpointing_disable()
-                self.model.eval()
+            if not grad_mode:
+                for m in self.lora_modules:
+                    m.active_player_ids = None
 
         targets = f_enc["input_ids"][:, kept_offset + 1 :]     # [B, n_keep-1]
         attn = f_enc["attention_mask"][:, kept_offset + 1 :].float()
@@ -472,18 +469,25 @@ class RealGemma4PrincipiaRunner:
                 for m in self.lora_modules:
                     m.enable_personal = True
 
-            cur_lp = self._compute_completion_logprobs(prompts, comps, ids_t)
-            old_lp = torch.tensor([c[0]["old_lp"] for c in chunk], dtype=torch.float32, device=self.dev)
+            try:
+                cur_lp = self._compute_completion_logprobs(prompts, comps, ids_t)
+                old_lp = torch.tensor([c[0]["old_lp"] for c in chunk], dtype=torch.float32, device=self.dev)
 
-            ratio = torch.exp(torch.clamp(cur_lp - old_lp, -1.5, 1.5))
-            surr = torch.min(ratio * adv_t, torch.clamp(ratio, 0.8, 1.2) * adv_t)
-            # Non-negative Schulman KL estimator between personal policy and (Base + Trunk)
-            diff = ref_lp - cur_lp
-            kl = torch.exp(torch.clamp(diff, -2.0, 2.0)) - diff - 1.0
-            loss = (-surr.mean() + self.cfg.kl_beta * kl.mean()) / max(1, (len(pos_items) + 1) // 2)
-            loss.backward()
-            total_loss += float(loss.item())
-            n_mb += 1
+                ratio = torch.exp(torch.clamp(cur_lp - old_lp, -1.5, 1.5))
+                surr = torch.min(ratio * adv_t, torch.clamp(ratio, 0.8, 1.2) * adv_t)
+                # Non-negative Schulman KL estimator between personal policy and (Base + Trunk)
+                diff = ref_lp - cur_lp
+                kl = torch.exp(torch.clamp(diff, -2.0, 2.0)) - diff - 1.0
+                loss = (-surr.mean() + self.cfg.kl_beta * kl.mean()) / max(1, (len(pos_items) + 1) // 2)
+                loss.backward()
+                total_loss += float(loss.item())
+                n_mb += 1
+            finally:
+                for m in self.lora_modules:
+                    m.active_player_ids = None
+                if hasattr(self.model, "gradient_checkpointing_disable"):
+                    self.model.gradient_checkpointing_disable()
+                self.model.eval()
 
         if n_mb > 0:
             torch.nn.utils.clip_grad_norm_(
@@ -537,10 +541,17 @@ class RealGemma4PrincipiaRunner:
                 n_chunks = max(1, (len(batch_pairs) + 1) // 2)
                 for c_start in range(0, len(batch_pairs), 2):
                     sub = batch_pairs[c_start : c_start + 2]
-                    lp = self._compute_completion_logprobs([s[0] for s in sub], [s[1] for s in sub], None)
-                    t_loss = -lp.mean() / n_chunks
-                    t_loss.backward()
-                    accum_loss += float(t_loss.item())
+                    try:
+                        lp = self._compute_completion_logprobs([s[0] for s in sub], [s[1] for s in sub], None)
+                        t_loss = -lp.mean() / n_chunks
+                        t_loss.backward()
+                        accum_loss += float(t_loss.item())
+                    finally:
+                        for m in self.lora_modules:
+                            m.active_player_ids = None
+                        if hasattr(self.model, "gradient_checkpointing_disable"):
+                            self.model.gradient_checkpointing_disable()
+                        self.model.eval()
                 torch.nn.utils.clip_grad_norm_(inc_params, 1.0)
                 opt_t.step()
                 trunk_loss_val = accum_loss

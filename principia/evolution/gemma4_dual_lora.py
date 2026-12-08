@@ -66,6 +66,8 @@ class Gemma4DualLoRALinear(nn.Module):
         self.enable_trunk = True
         self.enable_personal = True
         self.active_player_ids: torch.Tensor | None = None
+        self.active_slot_ids: torch.Tensor | None = None
+        self.B_active_slice: nn.Parameter | None = None
         self.capturing_ref_cov = False
         self._ref_chunks: list[torch.Tensor] = []
 
@@ -96,10 +98,15 @@ class Gemma4DualLoRALinear(nn.Module):
             1.0 / math.sqrt(self.in_features)
         )
         self.A_pers = nn.Parameter(a_init, requires_grad=False)
+        b_dtype = torch.bfloat16 if dev.type == "cuda" else torch.float32
         self.B_pers = nn.Parameter(
-            torch.zeros((n_players, self.out_features, r_pers), device=dev, dtype=torch.float32),
-            requires_grad=True,
+            torch.zeros((n_players, self.out_features, r_pers), device=dev, dtype=b_dtype),
+            requires_grad=False,
         )
+        # Lazy per-player AdamW moment states (allocated on demand only for updated players)
+        self._adam_m1: dict[int, torch.Tensor] = {}
+        self._adam_m2: dict[int, torch.Tensor] = {}
+        self._adam_step: dict[int, int] = {}
 
     @torch.no_grad()
     def finalize_ref_subspace_(self, k_ref: int = 16) -> None:
@@ -196,8 +203,10 @@ class Gemma4DualLoRALinear(nn.Module):
             a_f.sub_(torch.matmul(proj_in, self.V_in_ref.T))
             self.A_pers.data.copy_(a_f.to(self.A_pers.dtype))
         if self.Q_trunk_out.shape[1] > 0:
-            proj_out = torch.matmul(self.Q_trunk_out.T.unsqueeze(0), self.B_pers.data)
-            self.B_pers.data.sub_(torch.matmul(self.Q_trunk_out.unsqueeze(0), proj_out))
+            b_f = self.B_pers.data.float()
+            proj_out = torch.matmul(self.Q_trunk_out.T.unsqueeze(0), b_f)
+            b_f.sub_(torch.matmul(self.Q_trunk_out.unsqueeze(0), proj_out))
+            self.B_pers.data.copy_(b_f.to(self.B_pers.dtype))
 
     @torch.no_grad()
     def apprentice_svd_crossover_(
@@ -242,9 +251,53 @@ class Gemma4DualLoRALinear(nn.Module):
 
         self.B_pers.data[apprentice_idx].zero_()
         self.A_pers.data[apprentice_idx].zero_()
-        self.B_pers.data[apprentice_idx, :, :k] = B_out.to(dev, dtype=torch.float32)
+        self.B_pers.data[apprentice_idx, :, :k] = B_out.to(dev, dtype=self.B_pers.dtype)
         self.A_pers.data[apprentice_idx, :k, :] = A_out.to(dev, dtype=self.A_pers.dtype)
+        self._adam_m1.pop(apprentice_idx, None)
+        self._adam_m2.pop(apprentice_idx, None)
+        self._adam_step.pop(apprentice_idx, None)
         self.project_personal_biorthogonal_()
+
+    @torch.no_grad()
+    def apply_active_slice_adamw_(
+        self,
+        unique_pids: list[int],
+        lr: float,
+        weight_decay: float = 1e-4,
+        beta1: float = 0.9,
+        beta2: float = 0.999,
+        eps: float = 1e-8,
+    ) -> None:
+        """Applies exact float32 AdamW update strictly to the `K <= 12` active players,
+        storing persistent moments in compact `self.B_pers.dtype` (`bfloat16` on CUDA)."""
+        if self.B_active_slice is None or self.B_active_slice.grad is None:
+            self.B_active_slice = None
+            return
+        grads = self.B_active_slice.grad.detach().float()
+        weights = self.B_active_slice.detach().float()
+        st_dtype = self.B_pers.dtype
+        for slot_i, pid in enumerate(unique_pids):
+            g = grads[slot_i]
+            w = weights[slot_i]
+            t = self._adam_step.get(pid, 0) + 1
+            self._adam_step[pid] = t
+            m1 = self._adam_m1.get(pid)
+            m2 = self._adam_m2.get(pid)
+            m1_f = m1.float() if m1 is not None else torch.zeros_like(g)
+            m2_f = m2.float() if m2 is not None else torch.zeros_like(g)
+            m1_f.mul_(beta1).add_(g, alpha=1.0 - beta1)
+            m2_f.mul_(beta2).addcmul_(g, g, value=1.0 - beta2)
+            m1_hat = m1_f / (1.0 - (beta1 ** t))
+            m2_hat = m2_f / (1.0 - (beta2 ** t))
+            w = w * (1.0 - lr * weight_decay) - lr * (m1_hat / (torch.sqrt(m2_hat) + eps))
+            self._adam_m1[pid] = m1_f.to(st_dtype)
+            self._adam_m2[pid] = m2_f.to(st_dtype)
+            if self.Q_trunk_out.shape[1] > 0:
+                w = w - self.Q_trunk_out @ (self.Q_trunk_out.T @ w)
+            self.B_pers.data[pid].copy_(w.to(st_dtype))
+        self.B_active_slice.grad = None
+        self.B_active_slice = None
+        self.active_slot_ids = None
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         out = self.base_layer(x)
@@ -283,9 +336,14 @@ class Gemma4DualLoRALinear(nn.Module):
                 squeeze_seq = False
 
             A_sel = self.A_pers[ids].to(orig_dtype)  # [B, r, d_in]
-            B_sel = self.B_pers[ids]                 # [B, d_out, r] (float32 trainable)
-            h = torch.bmm(x_3d, A_sel.transpose(1, 2)).float()  # [B, S, r=8] skinny bottleneck!
-            delta_p = torch.bmm(h, B_sel.transpose(1, 2)).to(orig_dtype) * (self.pers_alpha / self.r_pers)
+            if self.B_active_slice is not None and self.active_slot_ids is not None:
+                B_sel = self.B_active_slice[self.active_slot_ids]  # [B, d_out, r] float32 trainable slice!
+                h = torch.bmm(x_3d, A_sel.transpose(1, 2)).float()
+                delta_p = torch.bmm(h, B_sel.transpose(1, 2)).to(orig_dtype) * (self.pers_alpha / self.r_pers)
+            else:
+                B_sel = self.B_pers[ids].to(orig_dtype)  # [B, d_out, r] compact bfloat16 inference!
+                h = torch.bmm(x_3d, A_sel.transpose(1, 2))
+                delta_p = torch.bmm(h, B_sel.transpose(1, 2)) * (self.pers_alpha / self.r_pers)
             if squeeze_seq:
                 delta_p = delta_p.squeeze(1)
             out = out + delta_p

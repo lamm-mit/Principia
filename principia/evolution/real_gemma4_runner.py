@@ -311,9 +311,6 @@ class RealGemma4PrincipiaRunner:
         self._configure_arm_flags()
         self._capture_ref_subspace()
 
-        pers_params = [m.B_pers for m in self.lora_modules]
-        self.opt_personal = torch.optim.AdamW(pers_params, lr=cfg.lr_personal, weight_decay=1e-4)
-
         self.canon_text_pairs: list[tuple[str, str]] = []
         self._last_distilled_canon_len = 0
         self.timeline: list[dict[str, Any]] = []
@@ -447,55 +444,75 @@ class RealGemma4PrincipiaRunner:
         if not pos_items:
             return 0.0
 
-        # Train on top-12 positive-advantage rollouts in micro-batches of 4
+        # Train on top-12 positive-advantage rollouts using an active [K<=12, d_out, r] float32 slice
         pos_items.sort(key=lambda x: x[1], reverse=True)
         pos_items = pos_items[:12]
+        unique_pids = sorted({c[0]["player"].player_idx for c in pos_items})
+        pid_to_slot = {pid: idx for idx, pid in enumerate(unique_pids)}
+        unique_pids_t = torch.tensor(unique_pids, dtype=torch.long, device=self.dev)
+        for m in self.lora_modules:
+            m.B_active_slice = nn.Parameter(
+                m.B_pers.data[unique_pids_t].float().clone(), requires_grad=True
+            )
 
-        self.opt_personal.zero_grad()
         total_loss = 0.0
         n_mb = 0
 
-        for start in range(0, len(pos_items), 2):
-            chunk = pos_items[start : start + 2]
-            prompts = [c[0]["prompt_fmt"] for c in chunk]
-            comps = [c[0]["completion"] for c in chunk]
-            ids_t = torch.tensor([c[0]["player"].player_idx for c in chunk], dtype=torch.long, device=self.dev)
-            adv_t = torch.tensor([min(2.5, c[1]) for c in chunk], dtype=torch.float32, device=self.dev)
+        try:
+            for start in range(0, len(pos_items), 2):
+                chunk = pos_items[start : start + 2]
+                prompts = [c[0]["prompt_fmt"] for c in chunk]
+                comps = [c[0]["completion"] for c in chunk]
+                ids_t = torch.tensor([c[0]["player"].player_idx for c in chunk], dtype=torch.long, device=self.dev)
+                slots_t = torch.tensor([pid_to_slot[c[0]["player"].player_idx] for c in chunk], dtype=torch.long, device=self.dev)
+                adv_t = torch.tensor([min(2.5, c[1]) for c in chunk], dtype=torch.float32, device=self.dev)
 
-            with torch.no_grad():
+                with torch.no_grad():
+                    for m in self.lora_modules:
+                        m.enable_personal = False
+                        m.active_slot_ids = None
+                    ref_lp = self._compute_completion_logprobs(prompts, comps, None)
+                    for m in self.lora_modules:
+                        m.enable_personal = True
+
+                try:
+                    for m in self.lora_modules:
+                        m.active_slot_ids = slots_t
+                    cur_lp = self._compute_completion_logprobs(prompts, comps, ids_t)
+                    old_lp = torch.tensor([c[0]["old_lp"] for c in chunk], dtype=torch.float32, device=self.dev)
+
+                    ratio = torch.exp(torch.clamp(cur_lp - old_lp, -1.5, 1.5))
+                    surr = torch.min(ratio * adv_t, torch.clamp(ratio, 0.8, 1.2) * adv_t)
+                    # Non-negative Schulman KL estimator between personal policy and (Base + Trunk)
+                    diff = ref_lp - cur_lp
+                    kl = torch.exp(torch.clamp(diff, -2.0, 2.0)) - diff - 1.0
+                    loss = (-surr.mean() + self.cfg.kl_beta * kl.mean()) / max(1, (len(pos_items) + 1) // 2)
+                    loss.backward()
+                    total_loss += float(loss.item())
+                    n_mb += 1
+                finally:
+                    for m in self.lora_modules:
+                        m.active_player_ids = None
+                        m.active_slot_ids = None
+                    if hasattr(self.model, "gradient_checkpointing_disable"):
+                        self.model.gradient_checkpointing_disable()
+                    self.model.eval()
+
+            if n_mb > 0:
+                active_params = [m.B_active_slice for m in self.lora_modules if m.B_active_slice is not None]
+                torch.nn.utils.clip_grad_norm_(active_params, 1.0)
                 for m in self.lora_modules:
-                    m.enable_personal = False
-                ref_lp = self._compute_completion_logprobs(prompts, comps, None)
-                for m in self.lora_modules:
-                    m.enable_personal = True
-
-            try:
-                cur_lp = self._compute_completion_logprobs(prompts, comps, ids_t)
-                old_lp = torch.tensor([c[0]["old_lp"] for c in chunk], dtype=torch.float32, device=self.dev)
-
-                ratio = torch.exp(torch.clamp(cur_lp - old_lp, -1.5, 1.5))
-                surr = torch.min(ratio * adv_t, torch.clamp(ratio, 0.8, 1.2) * adv_t)
-                # Non-negative Schulman KL estimator between personal policy and (Base + Trunk)
-                diff = ref_lp - cur_lp
-                kl = torch.exp(torch.clamp(diff, -2.0, 2.0)) - diff - 1.0
-                loss = (-surr.mean() + self.cfg.kl_beta * kl.mean()) / max(1, (len(pos_items) + 1) // 2)
-                loss.backward()
-                total_loss += float(loss.item())
-                n_mb += 1
-            finally:
-                for m in self.lora_modules:
-                    m.active_player_ids = None
-                if hasattr(self.model, "gradient_checkpointing_disable"):
-                    self.model.gradient_checkpointing_disable()
-                self.model.eval()
-
-        if n_mb > 0:
-            torch.nn.utils.clip_grad_norm_(
-                [m.B_pers for m in self.lora_modules], 1.0
-            )
-            self.opt_personal.step()
+                    m.apply_active_slice_adamw_(
+                        unique_pids=unique_pids,
+                        lr=self.cfg.lr_personal,
+                        weight_decay=1e-4,
+                    )
+        finally:
             for m in self.lora_modules:
-                m.project_personal_biorthogonal_()
+                if m.B_active_slice is not None:
+                    m.B_active_slice.grad = None
+                    m.B_active_slice = None
+                m.active_slot_ids = None
 
         return total_loss
 
@@ -555,6 +572,8 @@ class RealGemma4PrincipiaRunner:
                 torch.nn.utils.clip_grad_norm_(inc_params, 1.0)
                 opt_t.step()
                 trunk_loss_val = accum_loss
+            opt_t.zero_grad(set_to_none=True)
+            del opt_t, inc_params
 
             for m in self.lora_modules:
                 trunk_rank = m.bake_and_compress_trunk_svd_(keep_rank=self.cfg.trunk_keep_rank)
@@ -646,6 +665,8 @@ class RealGemma4PrincipiaRunner:
                 else:
                     old_lps = torch.zeros(len(wave_players), device=self.dev)
                 del gen_out, enc
+                if tick % 4 == 0 and self.dev.type == "cuda":
+                    torch.cuda.empty_cache()
 
             with open(gen_log_path, "a", encoding="utf-8") as gfh:
                 for b_i, p in enumerate(wave_players):

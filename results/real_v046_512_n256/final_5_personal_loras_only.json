@@ -1,0 +1,7246 @@
+{
+  "status": "completed",
+  "arm": "5_personal_loras_only",
+  "hf_model_id": "google/gemma-4-E4B-it",
+  "device": "cuda",
+  "n_players": 256,
+  "total_ticks": 512,
+  "total_tokens_generated": 1048336,
+  "json_parse_rate": 0.9899,
+  "elapsed_sec": 27797.31,
+  "final_summary": {
+    "tick": 512,
+    "era": 3,
+    "horizon_collider_ignited": false,
+    "unlocked_zones": [
+      "caverns",
+      "rift",
+      "valley"
+    ],
+    "global_instruments": [
+      "calorimeter",
+      "oscilloscope",
+      "spectrometer"
+    ],
+    "registry_size": 9,
+    "novel_u_perp_discoveries": 2,
+    "discovery_reproduction_Rd": 0.9537,
+    "total_lean_checks": 7935,
+    "total_lean_passes": 1312,
+    "total_ood_explosions": 1,
+    "canon_buffer_size": 2,
+    "archetype_distribution": {
+      "Crossover Alchemist": 256
+    },
+    "avalanche_sizes": [
+      3,
+      3,
+      14,
+      4,
+      17
+    ],
+    "eureka_events": [
+      {
+        "tick": 3,
+        "type": "instrument",
+        "name": "calorimeter",
+        "author": "Ada-035"
+      },
+      {
+        "tick": 5,
+        "type": "instrument",
+        "name": "spectrometer",
+        "author": "Ada-067"
+      },
+      {
+        "tick": 10,
+        "type": "frontier_unlocked",
+        "zone": "rift",
+        "comp_id": "comp_rift_t10_p150",
+        "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+        "author": "Orion-151",
+        "pde_metric": 3287.36,
+        "r2_prior": -0.887
+      },
+      {
+        "tick": 13,
+        "type": "instrument",
+        "name": "oscilloscope",
+        "author": "Lyra-193"
+      },
+      {
+        "tick": 296,
+        "type": "frontier_unlocked",
+        "zone": "caverns",
+        "comp_id": "comp_cavern_t296_p116",
+        "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+        "author": "Noether-117",
+        "pde_metric": 940.56,
+        "r2_prior": 0.11
+      }
+    ]
+  },
+  "final_lora_phylogeny": {
+    "n_players": 256,
+    "n_eff_weights": 97.025,
+    "mean_player_frob": 0.15088,
+    "trunk_frob": 0.0,
+    "mean_pairwise_cos": 0.00442,
+    "phi2_index": 0.0,
+    "player_norms": [
+      0.1946,
+      0.2235,
+      0.1173,
+      0.2453,
+      0.2401,
+      0.2138,
+      0.1829,
+      0.2707,
+      0.3987,
+      0.2885,
+      0.2381,
+      0.2129,
+      0.1687,
+      0.2889,
+      0.2751,
+      0.1926,
+      0.3022,
+      0.2261,
+      0.3442,
+      0.1866,
+      0.1808,
+      0.0,
+      0.1112,
+      0.1732,
+      0.1751,
+      0.1174,
+      0.2499,
+      0.2088,
+      0.2926,
+      0.1715,
+      0.49,
+      0.1202
+    ],
+    "cos_matrix_sample": [
+      [
+        1.0,
+        -0.017999999225139618,
+        0.08799999952316284,
+        0.02199999988079071,
+        -0.019999999552965164,
+        0.02199999988079071,
+        0.05900000035762787,
+        -0.004999999888241291,
+        -0.03200000151991844,
+        -0.014999999664723873,
+        0.054999999701976776,
+        -0.0010000000474974513,
+        -0.01899999938905239,
+        0.004999999888241291,
+        -0.00800000037997961,
+        -0.05900000035762787
+      ],
+      [
+        -0.017999999225139618,
+        1.0,
+        0.010999999940395355,
+        -0.04100000113248825,
+        0.007000000216066837,
+        -0.017999999225139618,
+        -0.03200000151991844,
+        0.014000000432133675,
+        0.01899999938905239,
+        -0.032999999821186066,
+        -0.010999999940395355,
+        -0.07699999958276749,
+        0.03400000184774399,
+        -0.09300000220537186,
+        0.00800000037997961,
+        -0.06700000166893005
+      ],
+      [
+        0.08799999952316284,
+        0.010999999940395355,
+        1.0,
+        -0.0020000000949949026,
+        -0.057999998331069946,
+        -0.11100000143051147,
+        0.004000000189989805,
+        -0.03999999910593033,
+        -0.16099999845027924,
+        0.1120000034570694,
+        -0.017999999225139618,
+        0.014999999664723873,
+        0.024000000208616257,
+        0.003000000026077032,
+        -0.06499999761581421,
+        0.004999999888241291
+      ],
+      [
+        0.02199999988079071,
+        -0.04100000113248825,
+        -0.0020000000949949026,
+        1.0,
+        0.014000000432133675,
+        0.020999999716877937,
+        -0.0010000000474974513,
+        -0.07900000363588333,
+        -0.03500000014901161,
+        -0.07400000095367432,
+        -0.014000000432133675,
+        -0.03799999877810478,
+        -0.0010000000474974513,
+        0.10999999940395355,
+        0.06700000166893005,
+        -0.02500000037252903
+      ],
+      [
+        -0.019999999552965164,
+        0.007000000216066837,
+        -0.057999998331069946,
+        0.014000000432133675,
+        1.0,
+        -0.05900000035762787,
+        -0.08799999952316284,
+        -0.03500000014901161,
+        0.050999999046325684,
+        -0.009999999776482582,
+        -0.04800000041723251,
+        0.03999999910593033,
+        -0.023000000044703484,
+        0.10300000011920929,
+        -0.02199999988079071,
+        -0.10899999737739563
+      ],
+      [
+        0.02199999988079071,
+        -0.017999999225139618,
+        -0.11100000143051147,
+        0.020999999716877937,
+        -0.05900000035762787,
+        1.0,
+        0.061000000685453415,
+        0.00800000037997961,
+        0.012000000104308128,
+        -0.12099999934434891,
+        -0.02800000086426735,
+        -0.052000001072883606,
+        -0.03799999877810478,
+        0.07599999755620956,
+        0.09099999815225601,
+        0.04100000113248825
+      ],
+      [
+        0.05900000035762787,
+        -0.03200000151991844,
+        0.004000000189989805,
+        -0.0010000000474974513,
+        -0.08799999952316284,
+        0.061000000685453415,
+        1.0,
+        -0.020999999716877937,
+        -0.03799999877810478,
+        -0.020999999716877937,
+        -0.03400000184774399,
+        0.026000000536441803,
+        0.041999999433755875,
+        -0.02199999988079071,
+        -0.09799999743700027,
+        0.1120000034570694
+      ],
+      [
+        -0.004999999888241291,
+        0.014000000432133675,
+        -0.03999999910593033,
+        -0.07900000363588333,
+        -0.03500000014901161,
+        0.00800000037997961,
+        -0.020999999716877937,
+        1.0,
+        -0.0020000000949949026,
+        0.017999999225139618,
+        0.04500000178813934,
+        0.054999999701976776,
+        -0.019999999552965164,
+        0.041999999433755875,
+        0.11800000071525574,
+        -0.03700000047683716
+      ],
+      [
+        -0.03200000151991844,
+        0.01899999938905239,
+        -0.16099999845027924,
+        -0.03500000014901161,
+        0.050999999046325684,
+        0.012000000104308128,
+        -0.03799999877810478,
+        -0.0020000000949949026,
+        1.0,
+        0.0010000000474974513,
+        -0.05400000140070915,
+        0.0010000000474974513,
+        -0.08100000023841858,
+        0.05900000035762787,
+        -0.10899999737739563,
+        0.007000000216066837
+      ],
+      [
+        -0.014999999664723873,
+        -0.032999999821186066,
+        0.1120000034570694,
+        -0.07400000095367432,
+        -0.009999999776482582,
+        -0.12099999934434891,
+        -0.020999999716877937,
+        0.017999999225139618,
+        0.0010000000474974513,
+        1.0,
+        -0.014999999664723873,
+        0.028999999165534973,
+        0.027000000700354576,
+        -0.026000000536441803,
+        0.003000000026077032,
+        0.02199999988079071
+      ],
+      [
+        0.054999999701976776,
+        -0.010999999940395355,
+        -0.017999999225139618,
+        -0.014000000432133675,
+        -0.04800000041723251,
+        -0.02800000086426735,
+        -0.03400000184774399,
+        0.04500000178813934,
+        -0.05400000140070915,
+        -0.014999999664723873,
+        1.0,
+        -0.16200000047683716,
+        0.05299999937415123,
+        -0.05700000002980232,
+        0.017000000923871994,
+        -0.12300000339746475
+      ],
+      [
+        -0.0010000000474974513,
+        -0.07699999958276749,
+        0.014999999664723873,
+        -0.03799999877810478,
+        0.03999999910593033,
+        -0.052000001072883606,
+        0.026000000536441803,
+        0.054999999701976776,
+        0.0010000000474974513,
+        0.028999999165534973,
+        -0.16200000047683716,
+        1.0,
+        -0.03700000047683716,
+        0.03200000151991844,
+        -0.013000000268220901,
+        0.05700000002980232
+      ],
+      [
+        -0.01899999938905239,
+        0.03400000184774399,
+        0.024000000208616257,
+        -0.0010000000474974513,
+        -0.023000000044703484,
+        -0.03799999877810478,
+        0.041999999433755875,
+        -0.019999999552965164,
+        -0.08100000023841858,
+        0.027000000700354576,
+        0.05299999937415123,
+        -0.03700000047683716,
+        1.0,
+        -0.02800000086426735,
+        0.017999999225139618,
+        -0.02199999988079071
+      ],
+      [
+        0.004999999888241291,
+        -0.09300000220537186,
+        0.003000000026077032,
+        0.10999999940395355,
+        0.10300000011920929,
+        0.07599999755620956,
+        -0.02199999988079071,
+        0.041999999433755875,
+        0.05900000035762787,
+        -0.026000000536441803,
+        -0.05700000002980232,
+        0.03200000151991844,
+        -0.02800000086426735,
+        1.0,
+        -0.07800000160932541,
+        0.06700000166893005
+      ],
+      [
+        -0.00800000037997961,
+        0.00800000037997961,
+        -0.06499999761581421,
+        0.06700000166893005,
+        -0.02199999988079071,
+        0.09099999815225601,
+        -0.09799999743700027,
+        0.11800000071525574,
+        -0.10899999737739563,
+        0.003000000026077032,
+        0.017000000923871994,
+        -0.013000000268220901,
+        0.017999999225139618,
+        -0.07800000160932541,
+        1.0,
+        -0.10700000077486038
+      ],
+      [
+        -0.05900000035762787,
+        -0.06700000166893005,
+        0.004999999888241291,
+        -0.02500000037252903,
+        -0.10899999737739563,
+        0.04100000113248825,
+        0.1120000034570694,
+        -0.03700000047683716,
+        0.007000000216066837,
+        0.02199999988079071,
+        -0.12300000339746475,
+        0.05700000002980232,
+        -0.02199999988079071,
+        0.06700000166893005,
+        -0.10700000077486038,
+        1.0
+      ]
+    ]
+  },
+  "timeline": [
+    {
+      "tick": 16,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 227,
+      "total_lean_passes": 103,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Frontier Delver": 113,
+        "Crossover Alchemist": 143
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.49988,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 22032,
+      "elapsed_sec": 408.3,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 11.618,
+        "mean_player_frob": 0.00534,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": -0.00172,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 32,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 472,
+      "total_lean_passes": 109,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Frontier Delver": 94,
+        "Continuum Artificer": 19,
+        "Lean Philosopher": 4,
+        "Crossover Alchemist": 139
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -1.50337,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 55600,
+      "elapsed_sec": 1021.2,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 36.975,
+        "mean_player_frob": 0.02131,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 5e-05,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 48,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 714,
+      "total_lean_passes": 120,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.30676,
+      "json_parse_rate": 1.0,
+      "total_tokens_generated": 90272,
+      "elapsed_sec": 1699.7,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 44.856,
+        "mean_player_frob": 0.02627,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 8e-05,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 64,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 961,
+      "total_lean_passes": 156,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.49954,
+      "json_parse_rate": 0.999,
+      "total_tokens_generated": 123648,
+      "elapsed_sec": 2429.4,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 56.387,
+        "mean_player_frob": 0.0353,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": -0.00065,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 80,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 1213,
+      "total_lean_passes": 192,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.50011,
+      "json_parse_rate": 0.9984,
+      "total_tokens_generated": 157152,
+      "elapsed_sec": 3161.3,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 61.912,
+        "mean_player_frob": 0.03973,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": -0.00077,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 96,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 1467,
+      "total_lean_passes": 221,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.04888,
+      "json_parse_rate": 0.9987,
+      "total_tokens_generated": 190688,
+      "elapsed_sec": 3947.4,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 66.924,
+        "mean_player_frob": 0.04421,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": -0.00107,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 112,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 1721,
+      "total_lean_passes": 253,
+      "total_ood_explosions": 0,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.10168,
+      "json_parse_rate": 0.9989,
+      "total_tokens_generated": 224176,
+      "elapsed_sec": 4741.7,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 68.858,
+        "mean_player_frob": 0.04742,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": -0.00086,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 128,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 1977,
+      "total_lean_passes": 294,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.26839,
+      "json_parse_rate": 0.999,
+      "total_tokens_generated": 257632,
+      "elapsed_sec": 5572.8,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 75.197,
+        "mean_player_frob": 0.05348,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": -0.00079,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 144,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 2227,
+      "total_lean_passes": 330,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.4999,
+      "json_parse_rate": 0.9987,
+      "total_tokens_generated": 291216,
+      "elapsed_sec": 6419.7,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 78.205,
+        "mean_player_frob": 0.05716,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": -0.00015,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 160,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 2479,
+      "total_lean_passes": 369,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.50014,
+      "json_parse_rate": 0.9988,
+      "total_tokens_generated": 324688,
+      "elapsed_sec": 7302.6,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 80.272,
+        "mean_player_frob": 0.06126,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00052,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 176,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 2730,
+      "total_lean_passes": 408,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.26728,
+      "json_parse_rate": 0.9989,
+      "total_tokens_generated": 358176,
+      "elapsed_sec": 8194.5,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 81.55,
+        "mean_player_frob": 0.06411,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00049,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 192,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 2977,
+      "total_lean_passes": 447,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.50052,
+      "json_parse_rate": 0.9987,
+      "total_tokens_generated": 391744,
+      "elapsed_sec": 9112.8,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 81.971,
+        "mean_player_frob": 0.06818,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00145,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 208,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 3227,
+      "total_lean_passes": 483,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.49988,
+      "json_parse_rate": 0.9988,
+      "total_tokens_generated": 425440,
+      "elapsed_sec": 10019.1,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 82.023,
+        "mean_player_frob": 0.07059,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00142,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 224,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 3480,
+      "total_lean_passes": 512,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.11254,
+      "json_parse_rate": 0.9989,
+      "total_tokens_generated": 458960,
+      "elapsed_sec": 10931.3,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 80.625,
+        "mean_player_frob": 0.07459,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00077,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 240,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 3725,
+      "total_lean_passes": 550,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.08019,
+      "json_parse_rate": 0.9979,
+      "total_tokens_generated": 492496,
+      "elapsed_sec": 11826.0,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 80.645,
+        "mean_player_frob": 0.07662,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00087,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 256,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 3974,
+      "total_lean_passes": 595,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.50011,
+      "json_parse_rate": 0.998,
+      "total_tokens_generated": 526144,
+      "elapsed_sec": 12739.1,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 80.931,
+        "mean_player_frob": 0.08025,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00182,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 272,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 4222,
+      "total_lean_passes": 635,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.50004,
+      "json_parse_rate": 0.9979,
+      "total_tokens_generated": 559712,
+      "elapsed_sec": 13636.6,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 80.953,
+        "mean_player_frob": 0.08211,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00186,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 288,
+      "era": 2,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 7,
+      "novel_u_perp_discoveries": 1,
+      "discovery_reproduction_Rd": 0.6629,
+      "total_lean_checks": 4473,
+      "total_lean_passes": 677,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 1,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        }
+      ],
+      "grpo_loss": -2.50054,
+      "json_parse_rate": 0.998,
+      "total_tokens_generated": 593296,
+      "elapsed_sec": 14543.1,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 80.445,
+        "mean_player_frob": 0.08716,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00179,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 304,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 4726,
+      "total_lean_passes": 705,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -1.88049,
+      "json_parse_rate": 0.9979,
+      "total_tokens_generated": 626608,
+      "elapsed_sec": 15449.2,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 80.961,
+        "mean_player_frob": 0.08953,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00184,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 320,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 4970,
+      "total_lean_passes": 742,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -2.49983,
+      "json_parse_rate": 0.9961,
+      "total_tokens_generated": 659520,
+      "elapsed_sec": 16417.6,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 83.298,
+        "mean_player_frob": 0.09531,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00232,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 336,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 5207,
+      "total_lean_passes": 779,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -2.49978,
+      "json_parse_rate": 0.9933,
+      "total_tokens_generated": 692288,
+      "elapsed_sec": 17376.4,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 87.326,
+        "mean_player_frob": 0.09943,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00183,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 352,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 5448,
+      "total_lean_passes": 831,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -2.07862,
+      "json_parse_rate": 0.9915,
+      "total_tokens_generated": 724816,
+      "elapsed_sec": 18345.5,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 87.473,
+        "mean_player_frob": 0.10412,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00268,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 368,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 5689,
+      "total_lean_passes": 871,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -2.49947,
+      "json_parse_rate": 0.99,
+      "total_tokens_generated": 757632,
+      "elapsed_sec": 19298.5,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 91.496,
+        "mean_player_frob": 0.10784,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00235,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 384,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 5933,
+      "total_lean_passes": 915,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -2.30913,
+      "json_parse_rate": 0.9889,
+      "total_tokens_generated": 790272,
+      "elapsed_sec": 20260.0,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 92.658,
+        "mean_player_frob": 0.11534,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00274,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 400,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 6176,
+      "total_lean_passes": 965,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -2.28946,
+      "json_parse_rate": 0.9881,
+      "total_tokens_generated": 822816,
+      "elapsed_sec": 21208.2,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 94.216,
+        "mean_player_frob": 0.11776,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00281,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 416,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 6425,
+      "total_lean_passes": 1008,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -2.40035,
+      "json_parse_rate": 0.988,
+      "total_tokens_generated": 855040,
+      "elapsed_sec": 22164.4,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 94.025,
+        "mean_player_frob": 0.12486,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00345,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 432,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 6677,
+      "total_lean_passes": 1054,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -2.29077,
+      "json_parse_rate": 0.9881,
+      "total_tokens_generated": 887072,
+      "elapsed_sec": 23103.0,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 96.073,
+        "mean_player_frob": 0.12786,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00307,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 448,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 6927,
+      "total_lean_passes": 1106,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -2.17275,
+      "json_parse_rate": 0.9886,
+      "total_tokens_generated": 919440,
+      "elapsed_sec": 24058.4,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 95.558,
+        "mean_player_frob": 0.13662,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00396,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 464,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 7181,
+      "total_lean_passes": 1168,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -1.91619,
+      "json_parse_rate": 0.9888,
+      "total_tokens_generated": 951376,
+      "elapsed_sec": 24992.4,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 96.546,
+        "mean_player_frob": 0.13919,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00391,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 480,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 7434,
+      "total_lean_passes": 1240,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -1.65753,
+      "json_parse_rate": 0.9892,
+      "total_tokens_generated": 983808,
+      "elapsed_sec": 25937.8,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 96.47,
+        "mean_player_frob": 0.14374,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00429,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    },
+    {
+      "tick": 496,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 7684,
+      "total_lean_passes": 1279,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -2.49989,
+      "json_parse_rate": 0.9895,
+      "total_tokens_generated": 1015952,
+      "elapsed_sec": 26858.5,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 97.041,
+        "mean_player_frob": 0.14582,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00423,
+        "phi2_index": 0.0
+      }
+    },
+    {
+      "tick": 512,
+      "era": 3,
+      "horizon_collider_ignited": false,
+      "unlocked_zones": [
+        "caverns",
+        "rift",
+        "valley"
+      ],
+      "global_instruments": [
+        "calorimeter",
+        "oscilloscope",
+        "spectrometer"
+      ],
+      "registry_size": 9,
+      "novel_u_perp_discoveries": 2,
+      "discovery_reproduction_Rd": 0.9537,
+      "total_lean_checks": 7935,
+      "total_lean_passes": 1312,
+      "total_ood_explosions": 1,
+      "canon_buffer_size": 2,
+      "archetype_distribution": {
+        "Crossover Alchemist": 256
+      },
+      "avalanche_sizes": [
+        3,
+        3,
+        14,
+        4,
+        17
+      ],
+      "eureka_events": [
+        {
+          "tick": 3,
+          "type": "instrument",
+          "name": "calorimeter",
+          "author": "Ada-035"
+        },
+        {
+          "tick": 5,
+          "type": "instrument",
+          "name": "spectrometer",
+          "author": "Ada-067"
+        },
+        {
+          "tick": 10,
+          "type": "frontier_unlocked",
+          "zone": "rift",
+          "comp_id": "comp_rift_t10_p150",
+          "comp_name": "Endo-Cooled Graded Laminate Viaduct",
+          "author": "Orion-151",
+          "pde_metric": 3287.36,
+          "r2_prior": -0.887
+        },
+        {
+          "tick": 13,
+          "type": "instrument",
+          "name": "oscilloscope",
+          "author": "Lyra-193"
+        },
+        {
+          "tick": 296,
+          "type": "frontier_unlocked",
+          "zone": "caverns",
+          "comp_id": "comp_cavern_t296_p116",
+          "comp_name": "Bragg-Locked Bioluminescent Laser Relay",
+          "author": "Noether-117",
+          "pde_metric": 940.56,
+          "r2_prior": 0.11
+        }
+      ],
+      "grpo_loss": -2.49954,
+      "json_parse_rate": 0.9899,
+      "total_tokens_generated": 1048336,
+      "elapsed_sec": 27796.4,
+      "lora_phylogeny": {
+        "n_players": 256,
+        "n_eff_weights": 97.025,
+        "mean_player_frob": 0.15088,
+        "trunk_frob": 0.0,
+        "mean_pairwise_cos": 0.00442,
+        "phi2_index": 0.0
+      },
+      "convocation": {
+        "apprentices_crossed": 16,
+        "trunk_rank": 0,
+        "trunk_nll": 0.0
+      }
+    }
+  ],
+  "accepted_registry": {
+    "seed_graded_reed": {
+      "comp": {
+        "comp_id": "seed_graded_reed",
+        "name": "Seed: Radially Graded Valley Reed",
+        "signature_hash": "7eae2374f992652a",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "raw_rig_kNm2",
+          "name": "NaturalReedRigidity_kNm2",
+          "si_dim": [
+            6,
+            2,
+            -4,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^3\u00b7kg\u00b7s^-2",
+          "lower_int": 50,
+          "upper_int": 4000,
+          "witness_int": 700,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "graded_reed_wall",
+            "name": "RadialGradedReed",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "raw_rig_kNm2",
+            "expr_real": "max(120.0, 2150.0 - 1.45 * x)",
+            "lean_expr_int": "1850 - x",
+            "params": {
+              "fiber_angle_deg": 0.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Lyra-001",
+            "origin_biome": "valley",
+            "physics_domain": "mechanics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "graded_reed_wall",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Lyra-001",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "mechanics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Lyra-001": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "bcf538665b273279a13847ac5ed56ac39a7ff10b0f35ed9ab8de81ab3053b39e",
+      "pde_outcome": null,
+      "tick_discovered": 1,
+      "downstream_citations": 1,
+      "unlocked_children_count": 1
+    },
+    "seed_phototropic_stalk": {
+      "comp": {
+        "comp_id": "seed_phototropic_stalk",
+        "name": "Seed: Phototropic Fiber-Sliding Stalk",
+        "signature_hash": "20292f5b61f25776",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "tilt_work_W",
+          "name": "PhototropicSwellingWork_W",
+          "si_dim": [
+            4,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^2\u00b7kg\u00b7s^-3",
+          "lower_int": 50,
+          "upper_int": 3000,
+          "witness_int": 1270,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "phototropic_reorient",
+            "name": "PhototropicFiberSlide",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "tilt_work_W",
+            "expr_real": "0.55 * x + 120.0",
+            "lean_expr_int": "x + 120",
+            "params": {
+              "fiber_angle_deg": 38.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Lyra-017",
+            "origin_biome": "valley",
+            "physics_domain": "bio_mechanics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "phototropic_reorient",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Lyra-017",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "bio_mechanics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Lyra-017": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "63b3a3ce4aa7d97f515114f21ad555705c849a6c30952ad793e063068e046c2e",
+      "pde_outcome": null,
+      "tick_discovered": 2,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_biolum_spore": {
+      "comp": {
+        "comp_id": "seed_biolum_spore",
+        "name": "Seed: Narrowband Bioluminescent Spore",
+        "signature_hash": "32fb095de3ccedb8",
+        "input_obj": {
+          "obj_id": "wavelength_nm",
+          "name": "OpticalBand_nm",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "1",
+          "lower_int": 400,
+          "upper_int": 700,
+          "witness_int": 490,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "raw_irrad_Wm2",
+          "name": "SporeIrradiance_Wm2",
+          "si_dim": [
+            0,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "kg\u00b7s^-3",
+          "lower_int": 10,
+          "upper_int": 600,
+          "witness_int": 140,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "biolum_spore_emit",
+            "name": "BioluminescentSpore",
+            "src": "wavelength_nm",
+            "src2": null,
+            "dst": "raw_irrad_Wm2",
+            "expr_real": "0.32 * x + 15.0",
+            "lean_expr_int": "x - 350",
+            "params": {},
+            "provenance_color": "gold",
+            "author_id": "Lyra-033",
+            "origin_biome": "valley",
+            "physics_domain": "optics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "biolum_spore_emit",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Lyra-033",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "optics"
+        ],
+        "distinct_biomes": [
+          "valley"
+        ],
+        "contributor_weights": {
+          "Lyra-033": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "aa780071b6012964766190e87326fbebae48e462555bf585f57df3750eb75916",
+      "pde_outcome": null,
+      "tick_discovered": 3,
+      "downstream_citations": 1,
+      "unlocked_children_count": 1
+    },
+    "seed_endothermic_salt": {
+      "comp": {
+        "comp_id": "seed_endothermic_salt",
+        "name": "Seed: Endothermic Salt-Hydrate Vent",
+        "signature_hash": "933771f28b9f2b6d",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "endo_cool_W",
+          "name": "EndothermicLatentSink_W",
+          "si_dim": [
+            4,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^2\u00b7kg\u00b7s^-3",
+          "lower_int": 50,
+          "upper_int": 3000,
+          "witness_int": 1370,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "endothermic_salt_phase",
+            "name": "EndothermicSaltTranspire",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "endo_cool_W",
+            "expr_real": "1.12 * x + 220.0",
+            "lean_expr_int": "x + 220",
+            "params": {
+              "endo_flux_gain": 1.42
+            },
+            "provenance_color": "gold",
+            "author_id": "Lyra-049",
+            "origin_biome": "rift",
+            "physics_domain": "phase_chemistry"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "endothermic_salt_phase",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Lyra-049",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "phase_chemistry"
+        ],
+        "distinct_biomes": [
+          "rift"
+        ],
+        "contributor_weights": {
+          "Lyra-049": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "39db33143537b9c7322bf57ac6ca249a271b113124361ad17fe2e62876347bc0",
+      "pde_outcome": null,
+      "tick_discovered": 4,
+      "downstream_citations": 2,
+      "unlocked_children_count": 2
+    },
+    "comp_rift_t10_p150": {
+      "comp": {
+        "comp_id": "comp_rift_t10_p150",
+        "name": "Endo-Cooled Graded Laminate Viaduct",
+        "signature_hash": "d8444f6e7c9d7bc9",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "comp_rig_kNm2",
+          "name": "EngineeredSpanRigidity_kNm2",
+          "si_dim": [
+            6,
+            2,
+            -4,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^3\u00b7kg\u00b7s^-2",
+          "lower_int": 150,
+          "upper_int": 15000,
+          "witness_int": 3440,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "graded_reed_wall",
+            "name": "RadialGradedReed",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "raw_rig_kNm2",
+            "expr_real": "max(120.0, 2150.0 - 1.45 * x)",
+            "lean_expr_int": "1850 - x",
+            "params": {
+              "fiber_angle_deg": 0.0
+            },
+            "provenance_color": "green",
+            "author_id": "Lyra-001",
+            "origin_biome": "valley",
+            "physics_domain": "mechanics"
+          },
+          {
+            "map_id": "endothermic_salt_phase",
+            "name": "EndothermicSaltTranspire",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "endo_cool_W",
+            "expr_real": "1.12 * x + 220.0",
+            "lean_expr_int": "x + 220",
+            "params": {
+              "endo_flux_gain": 1.42
+            },
+            "provenance_color": "pale_yellow",
+            "author_id": "Lyra-049",
+            "origin_biome": "rift",
+            "physics_domain": "phase_chemistry"
+          },
+          {
+            "map_id": "endo_laminate_asm_1ed19f9d",
+            "name": "EndoGradedLaminateJoin",
+            "src": "raw_rig_kNm2",
+            "src2": "endo_cool_W",
+            "dst": "comp_rig_kNm2",
+            "expr_real": "1.5*x + 2.0*y",
+            "lean_expr_int": "1*p.1 + 2*p.2",
+            "params": {
+              "fiber_angle_deg": 30.0,
+              "endo_flux_gain": 1.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Orion-151",
+            "origin_biome": "rift",
+            "physics_domain": "thermo_mechanics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "graded_reed_wall",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          },
+          {
+            "kind": "unary",
+            "map_id": "endothermic_salt_phase",
+            "in_var": "in",
+            "out_var": "xdon_0_w0",
+            "in_var2": null
+          },
+          {
+            "kind": "assembly",
+            "map_id": "endo_laminate_asm_1ed19f9d",
+            "in_var": "w0",
+            "out_var": "xout_2",
+            "in_var2": "xdon_0_w0"
+          }
+        ],
+        "operator_history": [
+          "Crossover(seed_graded_reedxseed_endothermic_salt)"
+        ],
+        "parent_comp_ids": [
+          "seed_graded_reed",
+          "seed_endothermic_salt"
+        ],
+        "creator_id": "Orion-151",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "mechanics",
+          "phase_chemistry",
+          "thermo_mechanics"
+        ],
+        "distinct_biomes": [
+          "rift",
+          "valley"
+        ],
+        "contributor_weights": {
+          "Lyra-001": 0.24242424242424246,
+          "Lyra-049": 0.33333333333333337,
+          "Orion-151": 0.42424242424242425
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "dcddb1eb34062457883a9f2405a7ed1ee67b8cda827ed840fc5e6cd7d9d9fc6c",
+      "pde_outcome": {
+        "challenge_id": "zone2_magma_rift",
+        "passed": true,
+        "predicted_metric": 3739.75,
+        "simulated_pde_metric": 3287.3625,
+        "rel_model_error": 0.1376,
+        "target_threshold": 2400.0,
+        "ood_explosion": false,
+        "r2_uncoupled_prior": -0.8868,
+        "is_novel_u_perp": true,
+        "field_diagnostics": {
+          "T_midspan_K": 706.3002,
+          "midspan_deflection_m": 0.1663,
+          "laminate_gain": 2.9727
+        }
+      },
+      "tick_discovered": 10,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_bragg_quartz": {
+      "comp": {
+        "comp_id": "seed_bragg_quartz",
+        "name": "Seed: Birefringent Bragg Quartz Stack",
+        "signature_hash": "0937665fb099c882",
+        "input_obj": {
+          "obj_id": "wavelength_nm",
+          "name": "OpticalBand_nm",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "1",
+          "lower_int": 400,
+          "upper_int": 700,
+          "witness_int": 490,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "cavity_q",
+          "name": "BraggCavityGainIdx",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "1",
+          "lower_int": 20,
+          "upper_int": 400,
+          "witness_int": 180,
+          "unit_scale": 0.05
+        },
+        "maps": [
+          {
+            "map_id": "bragg_quartz_stack",
+            "name": "BirefringentBraggStack",
+            "src": "wavelength_nm",
+            "src2": null,
+            "dst": "cavity_q",
+            "expr_real": "max(2.0, 12.0 - 0.01 * abs(x - 490.0))",
+            "lean_expr_int": "180",
+            "params": {
+              "bragg_pairs": 9.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Lyra-161",
+            "origin_biome": "caverns",
+            "physics_domain": "wave_physics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "bragg_quartz_stack",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Lyra-161",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "wave_physics"
+        ],
+        "distinct_biomes": [
+          "caverns"
+        ],
+        "contributor_weights": {
+          "Lyra-161": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "c4d53c156ce02db62dda7ffaf41dafebf861f81567c55da02752883be73fe35d",
+      "pde_outcome": null,
+      "tick_discovered": 11,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_piezo_basalt": {
+      "comp": {
+        "comp_id": "seed_piezo_basalt",
+        "name": "Seed: Piezoelectric Basalt Pillar",
+        "signature_hash": "49138cc073823ddf",
+        "input_obj": {
+          "obj_id": "surge_current_A",
+          "name": "StormImpulse_A",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "si_pretty": "A",
+          "lower_int": 50,
+          "upper_int": 1000,
+          "witness_int": 420,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "raw_piezo_kW",
+          "name": "UnshuntedPiezo_kW",
+          "si_dim": [
+            4,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "m^2\u00b7kg\u00b7s^-3",
+          "lower_int": 20,
+          "upper_int": 2200,
+          "witness_int": 840,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "piezo_basalt_transduce",
+            "name": "PiezoBasaltColumn",
+            "src": "surge_current_A",
+            "src2": null,
+            "dst": "raw_piezo_kW",
+            "expr_real": "1.35 * x + 80.0",
+            "lean_expr_int": "2 * x",
+            "params": {},
+            "provenance_color": "gold",
+            "author_id": "Lyra-177",
+            "origin_biome": "peaks",
+            "physics_domain": "piezoelectrics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "piezo_basalt_transduce",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Lyra-177",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "piezoelectrics"
+        ],
+        "distinct_biomes": [
+          "peaks"
+        ],
+        "contributor_weights": {
+          "Lyra-177": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "da1bd6b2af17d674ffe5763ff5cdac2d9b1b8e23e09dcfae9c010ca36f4a167e",
+      "pde_outcome": null,
+      "tick_discovered": 12,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "comp_cavern_t296_p116": {
+      "comp": {
+        "comp_id": "comp_cavern_t296_p116",
+        "name": "Bragg-Locked Bioluminescent Laser Relay",
+        "signature_hash": "dc244682a21806c9",
+        "input_obj": {
+          "obj_id": "temp_K",
+          "name": "ThermalEnv_K",
+          "si_dim": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "si_pretty": "K",
+          "lower_int": 250,
+          "upper_int": 1300,
+          "witness_int": 1150,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "laser_irrad_Wm2",
+          "name": "CollimatedBeam_Wm2",
+          "si_dim": [
+            0,
+            2,
+            -6,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "kg\u00b7s^-3",
+          "lower_int": 50,
+          "upper_int": 5000,
+          "witness_int": 740,
+          "unit_scale": 1.0
+        },
+        "maps": [
+          {
+            "map_id": "endothermic_salt_phase",
+            "name": "EndothermicSaltTranspire",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "endo_cool_W",
+            "expr_real": "1.12 * x + 220.0",
+            "lean_expr_int": "x + 220",
+            "params": {
+              "endo_flux_gain": 1.42
+            },
+            "provenance_color": "green",
+            "author_id": "Lyra-049",
+            "origin_biome": "rift",
+            "physics_domain": "phase_chemistry"
+          },
+          {
+            "map_id": "biolum_spore_emit",
+            "name": "BioluminescentSpore",
+            "src": "wavelength_nm",
+            "src2": null,
+            "dst": "raw_irrad_Wm2",
+            "expr_real": "0.32 * x + 15.0",
+            "lean_expr_int": "x - 350",
+            "params": {},
+            "provenance_color": "pale_yellow",
+            "author_id": "Lyra-033",
+            "origin_biome": "valley",
+            "physics_domain": "optics"
+          },
+          {
+            "map_id": "entry_opt_1685220d",
+            "name": "SpectralAdapter",
+            "src": "temp_K",
+            "src2": null,
+            "dst": "wavelength_nm",
+            "expr_real": "490.0",
+            "lean_expr_int": "490",
+            "params": {},
+            "provenance_color": "gold",
+            "author_id": "Noether-117",
+            "origin_biome": "caverns",
+            "physics_domain": "optics"
+          },
+          {
+            "map_id": "bragg_collimator_asm_1685220d",
+            "name": "CoherentBraggCollimator",
+            "src": "endo_cool_W",
+            "src2": "raw_irrad_Wm2",
+            "dst": "laser_irrad_Wm2",
+            "expr_real": "1.0*x + 1.0*y",
+            "lean_expr_int": "1*p.1 + 1*p.2",
+            "params": {
+              "bragg_pairs": 13.0
+            },
+            "provenance_color": "gold",
+            "author_id": "Noether-117",
+            "origin_biome": "caverns",
+            "physics_domain": "wave_optics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "endothermic_salt_phase",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          },
+          {
+            "kind": "unary",
+            "map_id": "entry_opt_1685220d",
+            "in_var": "in",
+            "out_var": "xentry_1",
+            "in_var2": null
+          },
+          {
+            "kind": "unary",
+            "map_id": "biolum_spore_emit",
+            "in_var": "xentry_1",
+            "out_var": "xdon_0_w0",
+            "in_var2": null
+          },
+          {
+            "kind": "assembly",
+            "map_id": "bragg_collimator_asm_1685220d",
+            "in_var": "w0",
+            "out_var": "xout_3",
+            "in_var2": "xdon_0_w0"
+          }
+        ],
+        "operator_history": [
+          "Crossover(seed_endothermic_saltxseed_biolum_spore)"
+        ],
+        "parent_comp_ids": [
+          "seed_endothermic_salt",
+          "seed_biolum_spore"
+        ],
+        "creator_id": "Noether-117",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "optics",
+          "phase_chemistry",
+          "wave_optics"
+        ],
+        "distinct_biomes": [
+          "caverns",
+          "rift",
+          "valley"
+        ],
+        "contributor_weights": {
+          "Lyra-049": 0.1702127659574468,
+          "Lyra-033": 0.23404255319148937,
+          "Noether-117": 0.5957446808510638
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "dec73fa33a19c1ad9d589e3e9b3b4dddf41cc5f81ca399c9c77d449a237c6c59",
+      "pde_outcome": {
+        "challenge_id": "zone3_prism_caverns",
+        "passed": true,
+        "predicted_metric": 940.6,
+        "simulated_pde_metric": 940.5621,
+        "rel_model_error": 0.0,
+        "target_threshold": 520.0,
+        "ood_explosion": false,
+        "r2_uncoupled_prior": 0.11,
+        "is_novel_u_perp": true,
+        "field_diagnostics": {
+          "delivered_irradiance_Wm2": 940.5621,
+          "peak_transmission_490nm": 0.5488
+        }
+      },
+      "tick_discovered": 296,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    },
+    "seed_inductive_shunt": {
+      "comp": {
+        "comp_id": "seed_inductive_shunt",
+        "name": "Seed: Inductive Lodestone RL-Shunt",
+        "signature_hash": "5f0812ddc45ebdec",
+        "input_obj": {
+          "obj_id": "surge_current_A",
+          "name": "StormImpulse_A",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "si_pretty": "A",
+          "lower_int": 50,
+          "upper_int": 1000,
+          "witness_int": 420,
+          "unit_scale": 1.0
+        },
+        "output_obj": {
+          "obj_id": "shunt_resonance",
+          "name": "InductiveShuntGainIdx",
+          "si_dim": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "si_pretty": "1",
+          "lower_int": 60,
+          "upper_int": 1200,
+          "witness_int": 500,
+          "unit_scale": 0.01
+        },
+        "maps": [
+          {
+            "map_id": "inductive_lode_shunt",
+            "name": "InductiveRLShunt",
+            "src": "surge_current_A",
+            "src2": null,
+            "dst": "shunt_resonance",
+            "expr_real": "5.0",
+            "lean_expr_int": "500",
+            "params": {
+              "shunt_q": 4.8
+            },
+            "provenance_color": "gold",
+            "author_id": "Lyra-129",
+            "origin_biome": "peaks",
+            "physics_domain": "electromagnetics"
+          }
+        ],
+        "steps": [
+          {
+            "kind": "unary",
+            "map_id": "inductive_lode_shunt",
+            "in_var": "in",
+            "out_var": "w0",
+            "in_var2": null
+          }
+        ],
+        "operator_history": [],
+        "parent_comp_ids": [],
+        "creator_id": "Lyra-129",
+        "lean_proof_author_id": null,
+        "distinct_domains": [
+          "electromagnetics"
+        ],
+        "distinct_biomes": [
+          "peaks"
+        ],
+        "contributor_weights": {
+          "Lyra-129": 1.0
+        }
+      },
+      "lean_verified": true,
+      "lean_hash": "7ca5fff3ea95072a655ac0ab7e157358db9b8d20ea644352b5411c268397edfe",
+      "pde_outcome": null,
+      "tick_discovered": 297,
+      "downstream_citations": 0,
+      "unlocked_children_count": 0
+    }
+  },
+  "player_phenotypes": [
+    {
+      "player_id": "Lyra-001",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 1.7124,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-002",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2837,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-003",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6235,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-004",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6878,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-005",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        20.3,
+        0.0,
+        8.7
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5621,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-006",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6896,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-007",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.3611,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-008",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.4923,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-009",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 4.6129,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-010",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2528,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-011",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.1075,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-012",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6896,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-013",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2668,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-014",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.5486,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-015",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2528,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-016",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2053,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-017",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 3.3064,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-018",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-019",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.9233,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-020",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1868,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-021",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1264,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-022",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.3576,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-023",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.7639,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-024",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.7036,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-025",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2068,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-026",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.3609,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-027",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.1404,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-028",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2098,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-029",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.3064,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-030",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.4576,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-031",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 6.1111,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-032",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.9811,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-033",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 1.2783,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-034",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.9424,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-035",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.5602,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-036",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2632,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-037",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 5.552,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-038",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.294,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-039",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 4.8117,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-040",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        20.3,
+        1.0,
+        8.7
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.0428,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-041",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.8102,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-042",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.4492,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-043",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        20.3,
+        0.0,
+        8.7
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.2069,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-044",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.3332,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-045",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1264,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-046",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.4546,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-047",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        20.3,
+        0.0,
+        8.7
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.0335,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-048",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6896,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-049",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 4.5147,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-050",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.9138,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-051",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.9424,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-052",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2528,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-053",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        1.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.6723,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-054",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5632,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-055",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 4.8467,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-056",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        1.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.0603,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-057",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.3576,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-058",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 4.4256,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-059",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.7391,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-060",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.9811,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-061",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        20.3,
+        0.0,
+        8.7
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.8575,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-062",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.9685,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-063",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.6436,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-064",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.9326,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-065",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        1.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.2807,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-066",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.0785,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-067",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.3327,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-068",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.6083,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-069",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.0,
+        0.0,
+        9.5
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.8743,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-070",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.6905,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-071",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        1.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.9564,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-072",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.6775,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-073",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.2722,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-074",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.5443,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-075",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.1194,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-076",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.0051,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-077",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        1.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.8187,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-078",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.091,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-079",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 4.1297,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-080",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.9291,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-081",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2653,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-082",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.83,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-083",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.9291,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-084",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 4.1168,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-085",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.7036,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-086",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6296,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-087",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.0064,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-088",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6278,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-089",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 4.5007,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-090",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.4675,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-091",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5818,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-092",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1264,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-093",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2528,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-094",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.2395,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-095",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5032,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-096",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.4305,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-097",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.4071,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-098",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5302,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-099",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        20.3,
+        0.0,
+        8.7
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.9975,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-100",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6896,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-101",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.4211,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-102",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.9481,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-103",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2653,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-104",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.8993,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-105",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.8021,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-106",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.8601,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-107",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2823,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-108",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1264,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-109",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-110",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5632,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-111",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.2007,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-112",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.6911,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-113",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.0916,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-114",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.4808,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-115",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0604,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-116",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-117",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 6.3149,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-118",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.1404,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-119",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1685,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-120",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.2776,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-121",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6296,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-122",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.5196,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-123",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.7616,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-124",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.9843,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-125",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.3471,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-126",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 4.5642,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-127",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.7043,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-128",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.4211,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-129",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 0.35,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-130",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.3576,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-131",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.3437,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-132",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 6.2032,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-133",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.8439,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-134",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2711,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-135",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.841,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-136",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0804,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-137",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.3576,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-138",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1246,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-139",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5632,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-140",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6719,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-141",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        20.3,
+        2.0,
+        8.7
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5032,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-142",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2479,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-143",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        19.6,
+        0.0,
+        8.4
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.0732,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-144",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.52,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-145",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.83,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-146",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5032,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-147",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.3461,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-148",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.9628,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-149",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2528,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-150",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.4789,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-151",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 7.0856,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-152",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.105,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-153",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 7.7561,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-154",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.5443,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-155",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.8243,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-156",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.9564,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-157",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.1075,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-158",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.9069,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-159",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.3437,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-160",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.4686,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-161",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 5.2713,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-162",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.0646,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-163",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1264,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-164",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.9516,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-165",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.0167,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-166",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.9147,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-167",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.005,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-168",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5632,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-169",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.816,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-170",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1264,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-171",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6296,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-172",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.7095,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-173",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2993,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-174",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.3659,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-175",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.3054,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-176",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.9932,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-177",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 1,
+      "cumulative_reward": 1.4764,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-178",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2671,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-179",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6896,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-180",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1255,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-181",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1264,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-182",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.6236,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-183",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.3437,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-184",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.516,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-185",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-186",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.8439,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-187",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.5475,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-188",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        20.3,
+        0.0,
+        8.7
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 4.3304,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-189",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2861,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-190",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.9069,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-191",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.1292,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-192",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        1.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.2173,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-193",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.0101,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-194",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.4875,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-195",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.3914,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-196",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.03,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-197",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        20.3,
+        0.0,
+        9.2
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.9013,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-198",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 4.5143,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-199",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.9214,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-200",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.347,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-201",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.749,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-202",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        20.3,
+        0.0,
+        9.2
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.5922,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-203",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        19.6,
+        0.0,
+        8.9
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.0719,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-204",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        19.6,
+        0.0,
+        8.9
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2635,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-205",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.3798,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-206",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.0,
+        0.0,
+        9.5
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.1097,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-207",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.7069,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-208",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.5,
+        21.7,
+        0.0,
+        9.8
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.8,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-209",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.0334,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-210",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.6577,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-211",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5632,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-212",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": -0.06,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-213",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.8624,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-214",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2528,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-215",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.5443,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-216",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2198,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-217",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5632,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-218",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1264,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-219",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.7616,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-220",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2934,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-221",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2528,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-222",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6296,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-223",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        19.6,
+        0.0,
+        8.4
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.8092,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-224",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.9103,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-225",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.5483,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-226",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.9843,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-227",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2198,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-228",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.3437,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-229",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        20.3,
+        0.0,
+        8.7
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.53,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-230",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5632,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-231",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.2206,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-232",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.2759,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-233",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.1075,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-234",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        1.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.0421,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-235",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.816,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-236",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.0625,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-237",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.1737,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-238",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-239",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.7691,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-240",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.0,
+        0.0,
+        9.0
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.3578,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Lyra-241",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.9759,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kael-242",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5632,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Ada-243",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.3932,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Faraday-244",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.9703,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Noether-245",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.9424,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Kepler-246",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.3932,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Orion-247",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.8903,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Sora-248",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.1461,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Turing-249",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 2.5005,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Nova-250",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.6896,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Maxwell-251",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        21.7,
+        0.0,
+        9.3
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.4014,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Curie-252",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 3.3792,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Euler-253",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.0,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hypatia-254",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.5443,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Hooke-255",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        22.4,
+        0.0,
+        9.6
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 1.83,
+      "royalty_reward": 0.0
+    },
+    {
+      "player_id": "Galileo-256",
+      "archetype": "Crossover Alchemist",
+      "action_counts": [
+        0.0,
+        19.6,
+        0.0,
+        8.4
+      ],
+      "discoveries_made": 0,
+      "cumulative_reward": 0.5425,
+      "royalty_reward": 0.0
+    }
+  ]
+}

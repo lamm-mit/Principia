@@ -1,0 +1,52 @@
+{
+  "1_dual_lora_lean": {
+    "era": 3,
+    "collider": false,
+    "unlocked_zones": [
+      "caverns",
+      "rift",
+      "valley"
+    ],
+    "novel_u_perp": 2,
+    "R_d": 0.9537,
+    "ood_booms": 7,
+    "lean_passes": 1947,
+    "n_eff_weights": 77.292,
+    "trunk_frob": 0.23229,
+    "tokens_generated": 1210464,
+    "elapsed_sec": 35115.79
+  },
+  "5_personal_loras_only": {
+    "era": 3,
+    "collider": false,
+    "unlocked_zones": [
+      "caverns",
+      "rift",
+      "valley"
+    ],
+    "novel_u_perp": 2,
+    "R_d": 0.9537,
+    "ood_booms": 1,
+    "lean_passes": 1312,
+    "n_eff_weights": 97.025,
+    "trunk_frob": 0.0,
+    "tokens_generated": 1048336,
+    "elapsed_sec": 27797.31
+  },
+  "3_frozen_rag": {
+    "era": 2,
+    "collider": false,
+    "unlocked_zones": [
+      "rift",
+      "valley"
+    ],
+    "novel_u_perp": 1,
+    "R_d": 0.6629,
+    "ood_booms": 0,
+    "lean_passes": 422,
+    "n_eff_weights": 0.0,
+    "trunk_frob": 0.0,
+    "tokens_generated": 1068048,
+    "elapsed_sec": 15443.01
+  }
+}

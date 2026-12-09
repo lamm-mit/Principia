@@ -1047,14 +1047,14 @@ def draw_cavern_relay_formalgen_panel(ax) -> None:
     )
 
     code_lines = [
-        (" 1", "-- Both populations authored identical integer join f_Z, but distinct real predictions f_R:", "#566573"),
-        (" 2", "def map_bragg_collimator : TypedMap (ProdObj OBJ_ENDO_W OBJ_RAW_IRRAD) OBJ_LASER where", "#085846"),
-        (" 3", "  fn := fun p => 1 * p.1 + 1 * p.2   -- Noether-117 (f_R=x+y) & Lyra-065 (f_R=x+0y)", "#1C2833"),
-        (" 4", "  maps_into := by intro p hp; rcases hp with ⟨⟨h1L, h1U⟩, ⟨h2L, h2U⟩⟩", "#1F618D"),
-        (" 5", "                  -- [470, 1520] + [50, 350] = [520, 1870] ⊆ [50, 5000] & fn(wit)>=520", "#1F618D"),
-        (" 6", "                  simp [OBJ_ENDO_W, OBJ_RAW_IRRAD, OBJ_LASER] at *; omega", "#1F618D"),
-        (" 7", "theorem cert_cavern_t501_p64 : ValidDiagram diag_cavern_t501_p64 := by decide_diagram", "#085846"),
-        (" 8", "#print axioms cert_cavern_t501_p64  -- [propext, Quot.sound] (0 sorryAx)", "#117A65"),
+        (" 1", "import Principia   open Principia   -- verbatim kernel-verified statements:", "#085846"),
+        (" 2", "def Map_bragg_collimator_asm_643b6d0d :", "#085846"),
+        (" 3", "    PhysMap (PhysMap.prodObj Obj_endo_cool_W Obj_raw_irrad_Wm2) Obj_laser_irrad_Wm2 where", "#085846"),
+        (" 4", "  fn := fun p => 1 * p.1 + 1 * p.2   -- Noether-117 (f_R=x+y) & Lyra-065 (f_R=x+0y)", "#1C2833"),
+        (" 5", "  preserves := by intro p hp; simp [PhysMap.prodObj, ...] at *; try omega", "#1F618D"),
+        (" 6", "def composedMechanism : PhysMap Obj_temp_K Obj_laser_irrad_Wm2 :=", "#085846"),
+        (" 7", "  PhysMap.addition wire_0_w0 wire_2_xdon_0_w0 Map_bragg_collimator_asm_643b6d0d", "#1C2833"),
+        (" 8", "theorem behavioral_response_claim : composedMechanism.fn 1150 >= 520 := by decide", "#117A65"),
     ]
     y_ln = 0.380
     for ln_no, c_str, c_col in code_lines:
@@ -1488,7 +1488,7 @@ def render_fig3_multiplex_and_dynamics(
     )
     ax_c.set_title("c  5-Arm Weight Speciation & Lean-Gate Separation", loc="left", fontsize=9.9, fontweight="bold", pad=6)
 
-    # --- Panel d: 100% Recorded Artifact-Category -> Behavioral-Stratum Certified Citation Matrix ---
+    # --- Panel d: Weighted Parent References in Logged Proposals (Campaign II JSONL) ---
     ax_d = fig.add_subplot(gs_bot[0, 1])
     G_MAT_ORDER = ["DELV", "ARTF", "ALCH", "PHIL"]
     M_dual = soc_dual["M_art_flux"]
@@ -1503,8 +1503,8 @@ def render_fig3_multiplex_and_dynamics(
     ax_d.set_yticks(range(4))
     ax_d.set_xticklabels(G_MAT_ORDER, fontsize=8.0, fontweight="bold")
     ax_d.set_yticklabels(ARTIFACT_CATS, fontsize=7.4, fontweight="bold")
-    ax_d.set_xlabel("Citing Behavioral Stratum [Top: Dual | Bot: (Frozen)]", fontsize=7.85)
-    ax_d.set_ylabel("Cited Registry Artifact Class (JSONL)", fontsize=8.3)
+    ax_d.set_xlabel("Proposing Behavioral Stratum [Top: Dual | Bot: (Frozen)]", fontsize=7.75)
+    ax_d.set_ylabel("Referenced Registry Parent Class", fontsize=8.3)
 
     for gi in range(4):
         for gj in range(4):
@@ -1513,7 +1513,7 @@ def render_fig3_multiplex_and_dynamics(
             ax_d.text(gj, gi - 0.13, f"{M_dual[gi, gj]:.0f}", ha="center", va="center", fontsize=7.7, fontweight="bold", color=txt_col)
             ax_d.text(gj, gi + 0.18, f"({M_froz[gi, gj]:.0f})", ha="center", va="center", fontsize=6.9, color=txt_col, alpha=0.92)
 
-    ax_d.set_title("d  Recorded Certified Citation Flux (Campaign II)", loc="left", fontsize=9.8, fontweight="bold", pad=6)
+    ax_d.set_title("d  Weighted Parent References in Logged Proposals", loc="left", fontsize=9.5, fontweight="bold", pad=6)
 
     # --- Panel e: Exact Calculated 64-Node Fields From `continuum_pde.py` (80-Sweep Benchmark vs. Converged) ---
     ax_e = fig.add_subplot(gs_bot[0, 2])
@@ -1768,7 +1768,7 @@ def draw_principia_circular_phylogram(ax, soc: dict) -> None:
         connectionstyle="arc3,rad=-0.18", arrowstyle="-|>,head_length=4.5,head_width=2.6",
         color="#4A5568", lw=1.1, zorder=8,
     ))
-    ax.text(1.075, -0.135, "Inner: Pass-count quartile", ha="left", va="center", fontsize=8.1, fontweight="bold", color="#2C3E50")
+    ax.text(1.075, -0.135, "Inner: Non-blocked quartile", ha="left", va="center", fontsize=8.0, fontweight="bold", color="#2C3E50")
 
     ax.annotate(
         "Mentorship Consolidation (t=336–496: $99.6 \\to 80.2$)\n+ Post-Discovery Trunk Update (t=512: $\\to 77.3$)",
@@ -1914,16 +1914,16 @@ def draw_rift_formalgen_and_lean_panel(ax) -> None:
     )
 
     code_lines = [
-        (" 1", "import Principia.Dim   import Principia.Category", "#085846"),
+        (" 1", "import Principia   open Principia", "#085846"),
         (" 2", "-- 1) 5,715 out-of-codomain LLM compositions blocked BEFORE simulation:", "#88281F"),
         (" 3", "--    e.g. NaturalReedRigidity [50, 4000] overflow 5270 > 4000 -> SAFE-BLOCKED", "#88281F"),
-        (" 4", "-- 2) Orion-151 integer surrogate into EngineeredSpanRigidity [150, 15000]:", "#566573"),
-        (" 5", "def map_endo_join : TypedMap (ProdObj OBJ_RAW_RIG OBJ_ENDO_W) OBJ_COMP_RIG where", "#085846"),
+        (" 4", "def Map_endo_laminate_asm_1ed19f9d :", "#085846"),
+        (" 5", "    PhysMap (PhysMap.prodObj Obj_raw_rig_kNm2 Obj_endo_cool_W) Obj_comp_rig_kNm2 where", "#085846"),
         (" 6", "  fn := fun p => 1 * p.1 + 2 * p.2", "#1C2833"),
-        (" 7", "  maps_into := by intro p hp; rcases hp with ⟨⟨h1L, h1U⟩, ⟨h2L, h2U⟩⟩", "#1F618D"),
-        (" 8", "                  simp [OBJ_COMP_RIG]; omega", "#1F618D"),
-        (" 9", "theorem cert_comp_rift_t10_p150 : ValidDiagram diag_rift_t10_p150 := by decide_diagram", "#085846"),
-        ("10", "#print axioms cert_comp_rift_t10_p150  -- [propext, Quot.sound] (0 sorryAx)", "#117A65"),
+        (" 7", "  preserves := by intro p hp; simp [PhysMap.prodObj, ...] at *; try omega", "#1F618D"),
+        (" 8", "def composedMechanism : PhysMap Obj_temp_K Obj_comp_rig_kNm2 :=", "#085846"),
+        (" 9", "  PhysMap.addition wire_0_w0 wire_1_xdon_0_w0 Map_endo_laminate_asm_1ed19f9d", "#1C2833"),
+        ("10", "theorem behavioral_response_claim : composedMechanism.fn 1150 >= 2400 := by decide", "#117A65"),
     ]
     y_line = 0.415
     for ln_no, code_str, c_col in code_lines:

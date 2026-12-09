@@ -1,0 +1,368 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.75in,top=0.80in,bottom=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsfonts}
+\IfFileExists{newtxtext.sty}{%
+  \usepackage{newtxtext,newtxmath}%
+}{%
+  \usepackage{mathptmx}%
+  \usepackage{amssymb}%
+}
+\usepackage[scaled=0.91]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,citecolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\usepackage{url}
+\Urlmuskip=0mu plus 1mu\relax
+\newcommand{\natexlab}[1]{}
+
+% Scholarly single-column layout (matched to By Their Own Making / Discovery_Regime_arXiv)
+\linespread{1.02}
+\setlength{\parskip}{2.0pt plus 0.5pt}
+\setlength{\parindent}{1.15em}
+\setcounter{secnumdepth}{3}
+\titlespacing*{\section}{0pt}{9.5pt plus 2pt minus 1pt}{3.2pt}
+\titlespacing*{\subsection}{0pt}{6.8pt plus 2pt minus 1pt}{2.2pt}
+\titlespacing*{\subsubsection}{0pt}{5.4pt plus 1.5pt minus 0.8pt}{1.8pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\small\bfseries}{\thesubsubsection}{0.55em}{}
+\definecolor{boxframe}{HTML}{B6CEC5}
+\definecolor{boxbg}{HTML}{F6FAF8}
+\definecolor{boxhead}{HTML}{DCE9E4}
+\setlength{\textfloatsep}{8.5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6.5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6.5pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\bibsep}{1.6pt}
+\renewcommand{\bibfont}{\small}
+\setlist{nosep,leftmargin=1.5em}
+\setlength{\headheight}{13.6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Principia: Formal-Empirical Compositional Co-Evolution}}
+\fancyhead[R]{\small\textsc{M.\ J.\ Buehler}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\Zspace}{\mathcal{Z}}
+\newcommand{\Vref}{\mathcal{V}_{\mathrm{in,ref}}}
+\newcommand{\Qtrunk}{\mathcal{Q}_{\mathrm{trunk}}}
+\newcommand{\NeffW}{N_{\mathrm{eff}}^W}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Principia: Compositional Scientific Discovery via Formal String-Diagram Synthesis,\\[2pt]
+Machine-Checked \texttt{Lean~4} Gates, Continuum PDEs, and Dual-LoRA Co-Evolution\par}
+\vspace{8pt}
+{\large Markus J. Buehler\par}
+\vspace{4pt}
+{\small Laboratory for Atomistic and Molecular Mechanics (LAMM), Department of Civil and Environmental Engineering,\\
+Department of Mechanical Engineering, Institute for Medical Engineering and Science, and\\
+Center for Computational Science and Engineering, Schwarzman College of Computing,\\
+Massachusetts Institute of Technology, Cambridge, MA 02139, USA\\
+Corresponding author: \texttt{mbuehler@mit.edu}\par}
+\end{center}
+\vspace{2pt}
+
+\begin{center}\begin{minipage}{0.94\textwidth}
+\small
+\centerline{\textbf{\textsc{Abstract}}}
+\vspace{3pt}
+\noindent Autonomous agent societies exchanging text and code on shared blackboards exhibit rich stigmergic coordination, yet frozen pretrained weights stall against epistemic walls when unfamiliar multiphysics laws and strict formal invariants must be synthesized without pre-scripted templates. Here we introduce \textsc{Principia} (\emph{Odyssey of Laws}), an open-ended scientific discovery world uniting three mechanisms across $N = 256$ embodied open-weight language-model scientists (\texttt{google/gemma-4-E4B-it}, Apache~2.0): (i) \textsc{FormalGen} categorical string-diagram operators (\texttt{Addition}, \texttt{Substitution}, \texttt{Crossover}) with map-level provenance royalties; (ii) immutable, SHA-256 statement-locked \texttt{Lean~4.36.0} kernel verification enforcing 6D SI dimensional homogeneity, codomain bounds, and zero-\texttt{sorryAx} axiom hygiene prior to physical testing; and (iii) boundary-value continuum multiphysics PDE/ODE solvers coupled to online bi-orthogonal Dual-LoRA neural weight evolution (\texttt{Gemma4DualLoRALinear}: a Dual-Oracle QR-SVD shared trunk plus $256$ batched rank-$8$ personal adapters trained via active-slice critic-free GRPO and rank-$8$ SVD master--apprentice crossover). Across two experimental campaigns totaling $29{,}696$ generative decisions and $3.88$~million tokens on unified-memory hardware, a controlled 5-arm ablation ($160$ ticks) first isolates why removing \texttt{Lean~4} causes unverified trunk drift ($0$ proofs, monoculture collapse) while removing personal adapters collapses weight diversity ($\NeffW = 0$). Scaling to a zero-spoiler $512$-tick ($32$-round, $3.33$M-token) campaign with $8{,}192$-token context and zero fallback formulas, frozen \texttt{Gemma-4} + stigmergic RAG stalls permanently at Era~$2/5$ for $502$ consecutive ticks ($422 / 7{,}969$ \texttt{Lean~4} proofs; flat $10.3 \pm 3.4$ proofs/round despite $99.9\%$ valid JSON). By contrast, Dual-LoRA + \texttt{Lean~4.36.0} recovers $16\times$ from an initial $2.4\%$ unhinted codomain cliff to $40.3\%$ ($+96$ proofs/round), certifying $1{,}947 / 7{,}666$ theorems ($4.61\times$ frozen RAG; $+48.4\%$ over siloed personal LoRAs at $1{,}312$) while undergoing an explore-to-consolidate neural weight phase transition ($\NeffW: 11.6 \to 99.6 \to 77.3 / 256$). Dual-LoRA societies autonomously invent two cross-domain $U_\perp$ breakthroughs: an endothermic-salt $\times$ graded-reed thermo-elastic viaduct ($3{,}287.4\;\mathrm{kN\cdot m^2}$ at $1{,}150$~K; $R^2_{\mathrm{prior}} = -0.887$) and, after diagnosing an uncooled $N_{\mathrm{pairs}} = 14$ optical cavity blowout, an unscripted 3-domain phase-cooled Bragg bioluminescent laser relay ($N_{\mathrm{pairs}} = 13$, $940.56\;\mathrm{W/m^2}$; $R^2_{\mathrm{prior}} = 0.110$). Label-blind 43-layer LoRA weight trees recover functional clades ($r_{\mathrm{coph}} = 0.99$, $71.5\%$ nearest-neighbor match vs.\ $28.9\%$ chance), and a two-factor co-evolution law predicts formal-empirical discovery across $146$ checkpoints ($R^2 = 0.72$, $r = 0.85$).
+\vspace{4pt}
+
+\noindent\textbf{Keywords:} compositional scientific discovery; category theory; formal verification; \texttt{Lean~4}; continuum multiphysics PDEs; orthogonal multi-LoRA co-evolution; open-weight language models; emergent agent societies
+\end{minipage}\end{center}
+\vspace{3pt}
+
+% ==============================================================================
+\section{Introduction}\label{sec:intro}
+% ==============================================================================
+
+A central question in artificial intelligence for science is how a population of general-purpose foundation models can progress beyond interpolating static corpora to inventing, verifying, and consolidating genuinely novel physical mechanisms \emph{by their own making}~\cite{hu2023deep,buehler2024mechgpt,wang2023scientific,buehler2026discovery}. Over the past three years, three distinct research threads have advanced complementary pieces of this puzzle, yet each encounters a structural ceiling when deployed alone:
+\begin{enumerate}
+  \item \emph{Stigmergic multi-agent worlds with frozen neural weights.} Embodied and archival multi-agent systems---including \textsc{SwarmWorld}~\cite{pal2026swarmworld}, \textsc{ScienceClaw}~\cite{wang2026scienceclaw}, generative social simulacra~\cite{park2023generative}, and large-scale archival collectives~\cite{ahmad2026society,ghafarollahi2025sciagents,ghafarollahi2025atomagents}---demonstrate that hundreds of language-model agents coordinating via shared blackboards~\cite{grasse1959} can self-organize division of labor and technological lineages. However, when backbone parameters remain frozen ($\Delta W = 0$), learning is confined entirely to external prompt context (in-context retrieval-augmented generation, RAG). Whenever a frontier problem requires mastering unfamiliar algebraic codomain constraints or coupled nonlinear partial differential equations (PDEs) absent from pretraining templates, frozen societies hit an \emph{epistemic nullspace wall}~\cite{buehler2026discovery}: agents repeatedly emit syntactically valid proposals that fail formal or physical laws at a stationary error rate across hundreds of rounds.
+  \item \emph{Categorical mechanism composition and machine-checked formal verification.} Category theory provides a rigorous mathematical spine for composing multiscale scientific models without ad-hoc dialect converters~\cite{spivak2011category,spivak2014category,wang2026selfrevising,buehler2026atoms}. Recently, \textsc{FormalGen}~\cite{marom2026formalgen} operationalized physical design as algebraic operations---\texttt{Addition}, \texttt{Substitution}, and \texttt{Crossover}---over typed categorical string diagrams equipped with provenance coloring, while machine-checked theorem proving in \texttt{Lean~4}~\cite{moura2021lean4,alpoge2026riemann} established zero-trust kernel auditing for mathematical derivations. Yet existing neuro-symbolic pipelines either rely on static proprietary models or lack a closed evolutionary loop in which formal compiler diagnostics and physical field outcomes reshape the neural weights of a diverse specialist society.
+  \item \emph{Continual orthogonal low-rank weight evolution.} Parameter-efficient subspace adaptation~\cite{hu2022lora,buehler2024xlora,lu2025finetuning} restricted to orthogonal input/output subspaces~\cite{wang2023olora,liang2024inflora} prevents catastrophic forgetting of base language fluency while assimilating out-of-distribution ($U_\perp$) physical data, and recent closed-loop atomistic studies showed that combining a shared SVD-distilled trunk with orthogonal personal adapters enables Baldwin-like cultural--neural co-evolution~\cite{baldwin1896new,buehler2026discovery}. Until now, however, dual-tier neural weight co-evolution had not been coupled to \emph{machine-checked formal theorem proving} (\texttt{Lean~4}) or \emph{multi-biome continuum multiphysics PDEs} where unverified parameter exploration triggers catastrophic physical instabilities.
+\end{enumerate}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.84\textwidth]{../assets/principia_world_overview.jpg}\\[3pt]
+\includegraphics[width=0.84\textwidth]{../assets/principia_gameplay_closeup.jpg}
+\caption{The \textsc{Principia} 5-biome compositional discovery world (\emph{Odyssey of Laws}). \textbf{Top:} Macroscopic Archipelago topology spanning five progression-gated multiphysics frontiers---I.~Cradle Valley (ambient mechanics and optics seeds), II.~Magma Rift ($18$~m, $1{,}150$~K coupled thermo-elastic span), III.~Prism Caverns ($24$~m dispersive $490$~nm Helmholtz wave mist), IV.~Storm-Spire Piezo-Peaks ($420$~A transient piezo-inductive RLC shunt), and V.~Apex Horizon Collider (4-field cryo-superconducting ring)---around the central Academy Registry. \textbf{Bottom:} Embodied agent-level discovery loop in which $N = 256$ open-weight \texttt{google/gemma-4-E4B-it} scientists formalize wild phenomena, craft diagnostic instruments (\emph{calorimeter}, \emph{spectrometer}, \emph{oscilloscope}), splice \textsc{FormalGen} string diagrams audited by the \texttt{Lean~4.36.0} kernel prior to 2D PDE simulation, and exchange rank-$8$ orthogonal SVD LoRA mentorship.}
+\label{fig:world}
+\end{figure}
+
+\begin{table}[!t]
+\centering\small
+\caption{Progression-gated multiphysics biomes, governing continuum PDE/ODE boundary-value oracles, 6D SI dimension vectors ($2\times$ integer-exponent lattice $[\mathrm{m, kg, s, K, A, mol}]$), \texttt{Lean~4.36.0} codomains, and $U_\perp$ novelty thresholds in \textsc{Principia}.}
+\label{tab:biomes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Biome / Era & Governing continuum oracle & Target \texttt{PhysObj} \& 6D SI & \texttt{Lean~4.36.0} interval \& witness & Frontier gate \& $U_\perp$ audit \\
+\midrule
+I. Cradle Valley (Era~1 seed basin) & Four observable wild phenomena (mechanics, phototropism, optics, phase chemistry) & \texttt{NaturalReedRigidity} $[6,2,-4,0,0,0]$; \texttt{SporeIrrad} $[0,2,-6,0,0,0]$ & $[50, 4000]$ ($w=1450$); $[5, 450]$ ($w=160$) & Formalize $\ge 2$ seeds \& craft diagnostic instruments \\
+II. Magma Rift (Era~$1\to 2$) & 64-node nonlinear enthalpy-conduction + thermal-softening Euler--Bernoulli beam ($L=18$~m, $T_{\mathrm{rift}}=1{,}150$~K, $P=4.5$~kN) & \texttt{Engineered\allowbreak SpanRigidity} ($\mathrm{m^3\cdot kg\cdot s^{-2}}$) $[6,2,-4,0,0,0]$ & $[150, 15000]\;\mathrm{kN\cdot m^2}$ ($w_{\mathrm{in}}=1150$~K, $f(w_{\mathrm{in}})\ge 2400$) & $B_{\mathrm{eff}} \ge 2{,}400\;\mathrm{kN\cdot m^2}$, err $\le 22\%$, $T_{\mathrm{mid}} \le 880$~K, $R^2_{\mathrm{prior}} < 0.35$ \\
+III. Prism Caverns (Era~$2\to 3$) & 49-band dispersive mist Helmholtz transfer-matrix wave solver ($L=24$~m, $\lambda_0=490$~nm window, high-$Q$ Bragg cavity) & \texttt{Collimated\allowbreak Beam\_Wm2} ($\mathrm{kg\cdot s^{-3}}$) $[0,2,-6,0,0,0]$ & $[50, 5000]\;\mathrm{W/m^2}$ ($w_{\mathrm{in}}=1150$~K or $490$~nm, $f(w_{\mathrm{in}})\ge 520$) & $I_{\mathrm{PDE}} \ge 520\;\mathrm{W/m^2}$, err $\le 22\%$, no $N_{\mathrm{pairs}}>13$ uncooled blowout \\
+IV. Piezo-Peaks (Era~$3\to 4$) & 350-step transient aero-shock + $420$~A lightning impulse piezo-inductive RLC shunt ODE & \texttt{Rectified\allowbreak GridPower\_kW} ($\mathrm{m^2\cdot kg\cdot s^{-3}}$) $[4,2,-6,0,0,0]$ & $[200, 12000]\;\mathrm{kW}$ ($w_{\mathrm{in}}=420$~A, $f(w_{\mathrm{in}})\ge 2500$) & $P_{\mathrm{rect}} \ge 2{,}500$~kW, err $\le 24\%$, $V_{\mathrm{peak}} \le 4.8$~kV \\
+V. Horizon Collider (Era~$4\to 5$) & Coupled 4-field cryo-thermal ($T_c=118$~K), Lorentz hoop-stress, RF phase, \& beam luminosity PDE & \texttt{ColliderLuminosity} (dimensionless index) $[0,0,0,0,0,0]$ & $[100, 25000]$ ($w_{\mathrm{in}}=1150$, $f(w_{\mathrm{in}})\ge 1000$) & Multi-gen \texttt{comp\_*} splice, $\mathcal{L} \ge 1{,}000$, err $\le 25\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Here we unify all three paradigms inside \textsc{Principia} (\emph{Odyssey of Laws}; Fig.~\ref{fig:world} and Table~\ref{tab:biomes}), an open-ended compositional discovery world populated by $N = 256$ autonomous open-weight language-model scientists (\texttt{google/gemma-4-E4B-it}~\cite{gemma4_2026}). There is zero pre-scripted technology tree: every instrument-calibrated metamaterial and megastructure must be authored from scratch as a typed \textsc{FormalGen} string diagram, compiled and axiom-audited by the \texttt{Lean~4.36.0} kernel (\texttt{lean/Principia}), and tested against boundary-value continuum multiphysics solvers whose outcomes drive three-channel bi-orthogonal Dual-LoRA neural evolution.
+
+% ==============================================================================
+\section{Mathematical Formulation of Dual-Oracle Compositional Co-Evolution}\label{sec:theory}
+% ==============================================================================
+
+\subsection{Categorical Physical String Diagrams and \texorpdfstring{\texttt{Lean~4.36.0}}{Lean 4.36.0} Kernel Gate}\label{sec:formalgen}
+
+We formalize physical mechanisms in a symmetric monoidal category $\mathcal{C}_{\mathrm{Phys}}$ verified directly inside \texttt{Lean~4.36.0} (\texttt{Principia.Dim} and \texttt{Principia.Category}). Each object $A \in \mathrm{Ob}(\mathcal{C}_{\mathrm{Phys}})$ is a typed physical state space $\texttt{PhysObj}(\alpha) = (\mathrm{name}_A, \mathbf{d}_A, \mathcal{D}_A, w_A)$ equipped with a 6D SI dimension vector $\mathbf{d}_A \in \mathbb{Z}^6$ over $[\mathrm{m, kg, s, K, A, mol}]$ (stored on a $2\times$ integer lattice to represent half-integer wave exponents exactly), an admissible operating predicate $\mathcal{D}_A : \alpha \to \mathrm{Prop}$ (for integer-scaled certificates, $\mathcal{D}_A(x) \equiv L_A \le x \wedge x \le U_A$), and a constructive non-emptiness witness $\texttt{NonemptyDomain}(A) = (w_A \in \alpha, \mathcal{D}_A(w_A))$. A physical morphism $f \in \mathrm{Hom}_{\mathcal{C}_{\mathrm{Phys}}}(A, B)$ is a dependent record:
+\begin{equation}
+\texttt{PhysMap}(A, B) \;=\; \Big\{\, \mathrm{fn} : \alpha \to \beta,\quad \mathrm{preserves} : \forall x \in \alpha,\; \mathcal{D}_A(x) \implies \mathcal{D}_B(\mathrm{fn}(x)) \,\Big\},
+\label{eq:physmap}
+\end{equation}
+supporting identity $\mathrm{id}_A$, associative sequential composition $(g \circ f)(x) = g(f(x))$, monoidal product $A \otimes B$ with domain $\mathcal{D}_{A\otimes B}(p_1, p_2) \equiv \mathcal{D}_A(p_1) \wedge \mathcal{D}_B(p_2)$, parallel fanout $\langle f, g \rangle : A \to B \otimes C$, and parallel tensor product $f \otimes g : A_1 \otimes A_2 \to B_1 \otimes B_2$ (with pointwise categorical laws \texttt{id\_comp\_fn}, \texttt{comp\_id\_fn}, and \texttt{comp\_\allowbreak assoc\_fn} machine-proved by reflexivity \texttt{rfl} in \texttt{Principia.\allowbreak Category}).
+
+Players invent composite mechanisms by applying three \textsc{FormalGen} string-diagram operators~\cite{marom2026formalgen} to accepted Registry diagrams $C_{\mathrm{rec}}, C_{\mathrm{don}}$ ($C_{\mathrm{rec}} \neq C_{\mathrm{don}}$):
+\begin{equation}
+\mathcal{O}_{\mathrm{Add}}(f, g; h) \;=\; h \circ \langle f, g \rangle, \qquad
+\mathcal{O}_{\mathrm{Sub}}(g \circ f_{\mathrm{old}} \mapsto g \circ f_{\mathrm{new}}), \qquad
+\mathcal{O}_{\mathrm{Cross}}(C_{\mathrm{rec}}, C_{\mathrm{don}}; \eta, h_{\mathrm{join}}) \;=\; h_{\mathrm{join}} \circ \big(C_{\mathrm{rec}} \otimes (C_{\mathrm{don}} \circ \eta)\big),
+\label{eq:formalgen_ops}
+\end{equation}
+where $\eta$ is a domain-compatible entry adapter when $C_{\mathrm{rec}}$ and $C_{\mathrm{don}}$ originate in distinct environmental inputs (e.g., splicing a $\mathrm{ThermalEnv\_K}$ phase-cooling branch from the Magma Rift with an $\mathrm{OpticalBand\_nm}$ bioluminescent branch from Cradle Valley; Fig.~\ref{fig:deep512}e) and $h_{\mathrm{join}} : B_{\mathrm{rec}} \otimes B_{\mathrm{don}} \to D_{\mathrm{target}}$ is a newly authored assembly morphism. Under strict zero-spoiler authoring (\texttt{strict\_\allowbreak llm\_\allowbreak authoring = True}), the acting language model must emit both the explicit real algebraic constitutive law $f_{\mathbb{R}}(x, y)$ and the raw integer \texttt{Lean~4} expression $f_{\mathbb{Z}}(p_1, p_2) \in \mathbb{Z}[p_1, p_2]$ (parsed by zero-fallback recursive-descent grammars over $\{+, -, \times\}$ with zero default templates) alongside continuous physical design parameters $\boldsymbol{\theta}_{\mathrm{phys}} = (\theta_{\mathrm{fiber}}, g_{\mathrm{endo}}, N_{\mathrm{pairs}}, Q_{\mathrm{shunt}})$.
+
+Every map $m \in \mathcal{M}(C)$ carries an immutable provenance tag $c(m) \in \{\texttt{green}\text{ (kept recipient)},\allowbreak\; \texttt{pale\_yellow}\text{ (spliced donor)},\allowbreak\; \texttt{gold}\text{ (newly synthesized)}\}$ and author identifier $a(m)$. Whenever a composite diagram $C$ passes both oracles and unlocks or advances a frontier, total discovery reward $R_{\mathrm{disc}}$ is distributed across all ancestral contributors in proportion to map-complexity weights $\omega(m) = 1 + 0.5\,\mathbb{I}[m\text{ is binary join}] + 0.25\,|\boldsymbol{\theta}_m|$:
+\begin{equation}
+w_k(C) \;=\; \frac{\sum_{m \in \mathcal{M}(C) : a(m) = k} \omega(m)}{\sum_{m' \in \mathcal{M}(C)} \omega(m')}, \qquad \sum_{k=1}^{N} w_k(C) \;=\; 1,
+\label{eq:royalties}
+\end{equation}
+creating an endogenous autocatalytic incentive to publish reusable seed laws and intermediate sub-diagrams.
+
+\begin{proposition}[Zero-Fallback Formal Safety Shield and Statement-Locked Kernel Integrity]\label{prop:lean_shield}
+Let $C$ be any LLM-authored string diagram whose generated \texttt{Lean~4.36.0} file compiles under \texttt{Principia.Category} with SHA-256 statement-hash lock $\mathcal{H}_{\mathrm{stmt}}(C)$ and passes \texttt{\#print axioms} auditing restricted to $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ (zero \texttt{sorryAx}). Then: (i) every sequential and binary wire in $C$ is 6D SI-type compatible; (ii) for every $(x_1, x_2) \in [L_1, U_1] \times [L_2, U_2]$, the composed integer map satisfies $L_{\mathrm{target}} \le f_C(x_1, x_2) \le U_{\mathrm{target}}$ and meets the frontier witness inequality $f_C(w_1, w_2) \ge \tau_{\mathrm{gate}}$ (discharged constructively via \texttt{omega} and \texttt{decide\_diagram}); and (iii) all out-of-codomain algebraic overflows are intercepted prior to invoking the continuum PDE solver.
+\end{proposition}
+
+\subsection{Bi-Orthogonal Shared-Trunk + \texorpdfstring{$N$-Player}{N-Player} Personal LoRA Architecture}\label{sec:dual_lora}
+
+To endow all $N = 256$ scientists with persistent individual specialization alongside a lossless society-wide canon on a single unified-memory node, \texttt{Gemma4DualLoRALinear} wraps all $L_{\mathrm{wrap}} = 258$ linear projections (\texttt{q\_proj, k\_proj, v\_proj, o\_proj, gate\_proj, up\_proj, down\_proj} across layers $0,\dots,41$ of \texttt{google/gemma-4-E4B-it}, stripping unused vision/audio towers). For player $i \in \{1,\dots,N\}$ at discovery tick $t$, effective layer-$\ell$ weights decompose into three subspaces:
+\begin{equation}
+W_i^{(\ell)}(t) \;=\; W_0^{(\ell)} \;+\; \underbrace{\frac{\alpha_{\mathrm{tr}}}{r_{\mathrm{tr}}(t)}\, B_{\mathrm{tr}}^{(\ell)}(t)\, A_{\mathrm{tr}}^{(\ell)}(t)}_{\Delta W_{\mathrm{tr}}^{(\ell)}(t)\;:\;\text{Dual-Oracle Shared SVD Trunk}} \;+\; \underbrace{\frac{\alpha_{\mathrm{p}}}{r_{\mathrm{p}}}\, B_{i,\mathrm{p}}^{(\ell)}(t)\, A_{i,\mathrm{p}}^{(\ell)}(t)}_{\Delta W_{i,\mathrm{p}}^{(\ell)}(t)\;:\;\text{Player-$i$ Orthogonal Adapter}},
+\label{eq:dual_lora}
+\end{equation}
+where $W_0^{(\ell)} \in \mathbb{R}^{d_{\mathrm{out}}\times d_{\mathrm{in}}}$ is strictly frozen in \texttt{bfloat16}, $r_{\mathrm{p}} = 8$, and $r_{\mathrm{tr}}(t) \le r_{\mathrm{keep}} = 24$. Prior to evolution ($t=0$), passing reference scientific JSON prompts through $W_0$ extracts the top-$k_{\mathrm{ref}}$ ($k_{\mathrm{ref}} = 16$) principal input directions $V_{\mathrm{ref}}^{(\ell)} \in \mathbb{R}^{d_{\mathrm{in}}\times k_{\mathrm{ref}}}$ ($(V_{\mathrm{ref}}^{(\ell)})^\top V_{\mathrm{ref}}^{(\ell)} = I_{k_{\mathrm{ref}}}$). At every trunk consolidation and personal update step, we enforce exact bi-orthogonal projections:
+\begin{equation}
+A_{\mathrm{tr}}^{(\ell)} \;\leftarrow\; A_{\mathrm{tr}}^{(\ell)}\!\left(I_{d_{\mathrm{in}}} - V_{\mathrm{ref}}^{(\ell)} V_{\mathrm{ref}}^{(\ell)\top}\right), \quad
+A_{i,\mathrm{p}}^{(\ell)} \;\leftarrow\; A_{i,\mathrm{p}}^{(\ell)}\!\left(I_{d_{\mathrm{in}}} - V_{\mathrm{ref}}^{(\ell)} V_{\mathrm{ref}}^{(\ell)\top}\right), \quad
+B_{i,\mathrm{p}}^{(\ell)} \;\leftarrow\; \left(I_{d_{\mathrm{out}}} - Q_{\mathrm{tr}}^{(\ell)} Q_{\mathrm{tr}}^{(\ell)\top}\right) B_{i,\mathrm{p}}^{(\ell)},
+\label{eq:biorth}
+\end{equation}
+where $Q_{\mathrm{tr}}^{(\ell)} \in \mathbb{R}^{d_{\mathrm{out}}\times r_{\mathrm{tr}}(t)}$ is the orthonormal output column basis of $\Delta W_{\mathrm{tr}}^{(\ell)}(t)$ obtained via reduced QR-SVD.
+
+\begin{proposition}[Interference-Free Dual-Subspace Additivity and Active-Slice Memory Scaling]\label{prop:biorth_memory}
+Under the bi-orthogonal projections in Eq.~\eqref{eq:biorth}: (i) for any input vector $\mathbf{x} \in \mathrm{span}(V_{\mathrm{ref}}^{(\ell)})$, $(\Delta W_{\mathrm{tr}}^{(\ell)} + \Delta W_{i,\mathrm{p}}^{(\ell)})\mathbf{x} = \mathbf{0}$, protecting pretrained syntactic and JSON formatting circuits; (ii) because $(Q_{\mathrm{tr}}^{(\ell)})^\top B_{i,\mathrm{p}}^{(\ell)} = \mathbf{0}$, the trunk and personal weight updates are strictly orthogonal in Frobenius inner product, $\langle \Delta W_{\mathrm{tr}}^{(\ell)}, \Delta W_{i,\mathrm{p}}^{(\ell)} \rangle_F = \mathrm{tr}\big((B_{\mathrm{tr}}^{(\ell)})^\top B_{i,\mathrm{p}}^{(\ell)} A_{i,\mathrm{p}}^{(\ell)} (A_{\mathrm{tr}}^{(\ell)})^\top\big) = 0$, implying exact energy additivity $\|\Delta W_{\mathrm{tr}}^{(\ell)} + \Delta W_{i,\mathrm{p}}^{(\ell)}\|_F^2 = \|\Delta W_{\mathrm{tr}}^{(\ell)}\|_F^2 + \|\Delta W_{i,\mathrm{p}}^{(\ell)}\|_F^2$; and (iii) during online policy-gradient updates over $K_{\mathrm{act}} \ll N$ active non-zero-advantage players in a wave, differentiating strictly through the gathered \texttt{float32} slice $B_{\mathrm{act}}^{(\ell)} \in \mathbb{R}^{K_{\mathrm{act}}\times d_{\mathrm{out}}\times r_{\mathrm{p}}}$ while storing the $N$-player bank $B_{\mathrm{p}}^{(\ell)}$ and lazy AdamW moments in \texttt{bfloat16} reduces optimizer and gradient memory by a factor of $4N / K_{\mathrm{act}}$ ($\ge 85\times$ for $K_{\mathrm{act}} \le 12, N = 256$) with mathematically identical gradients on all active players.
+\end{proposition}
+
+\subsection{Three-Channel Cultural--Neural Co-Evolution and Population Weight Diversity}\label{sec:channels}
+
+Neural weights co-evolve online alongside the Academy Registry through three coupled channels:
+\begin{enumerate}
+  \item \emph{Channel~1 (Every Wave of $16$ Ticks): Era-Normalized Critic-Free GRPO on Personal LoRAs.} In each tick, a wave of $W = 16$ embodied players observes an $8{,}192$-token scientific prompt (listing open zones, equipped/craftable instruments, bare \texttt{AcceptedRegistryIDs}, typed \texttt{RegistryDatasheets} with real and \texttt{Lean~4} interval outputs, the latest 2D PDE assay diagnostics, pending \texttt{Lean~4} repair tickets, and the player's $10$-entry lab notebook) and samples up to $512$ completion tokens via batched \texttt{torch.bmm} routing. Every $16$ ticks ($256$ decisions $= 1$ full population round), trajectories with non-zero era-standardized advantage $\hat{A}_b = (R_b - \mu_{\mathrm{wave}})/(\sigma_{\mathrm{wave}} + 10^{-6})$ update their active player slices via clipped critic-free Group Relative Policy Optimization (GRPO)~\cite{shao2024deepseekmath,deepseek2025r1} with non-negative Schulman KL regularization:
+  \begin{equation}
+  \begin{aligned}
+  \mathcal{L}_{\mathrm{GRPO}} &\;=\; -\frac{1}{|\mathcal{B}_{\mathrm{act}}|} \sum_{b \in \mathcal{B}_{\mathrm{act}}} \Big[\min\!\big(\rho_b \hat{A}_b,\; \mathrm{clip}(\rho_b, 1-\epsilon, 1+\epsilon)\hat{A}_b\big) \;-\; \beta_{\mathrm{KL}}\big(\rho_b^{-1} - 1 + \ln \rho_b\big)\Big], \\
+  \rho_b &\;=\; \exp\!\big(\ell_\theta(y_b \mid x_b) - \ell_{\theta_{\mathrm{old}}}(y_b \mid x_b)\big),
+  \end{aligned}
+  \label{eq:grpo}
+  \end{equation}
+  where $\epsilon = 0.20$, $\beta_{\mathrm{KL}} = 0.02$, and $\ell_\theta(y_b \mid x_b)$ averages token log-probabilities strictly over completion logits (\texttt{logits\_\allowbreak to\_keep}).
+  \item \emph{Channel~2 (Every Academy Convocation, $32$ Ticks): Rank-$8$ Reduced QR-SVD Master--Apprentice Crossover.} Ranking players by cumulative direct plus royalty reward (Eq.~\eqref{eq:royalties}), the bottom $N/16 = 16$ apprentices are mentored by the top $16$ masters whenever $R_{\mathrm{mst}} > R_{\mathrm{app}} + 0.25$. Rather than forming dense $[d_{\mathrm{out}}\times d_{\mathrm{in}}]$ matrices, we concatenate low-rank factors $B_{\mathrm{cat}} = [(1-\lambda)B_{\mathrm{app}},\, \lambda B_{\mathrm{mst}},\, B_\xi] \in \mathbb{R}^{d_{\mathrm{out}}\times 3r_{\mathrm{p}}}$ and $A_{\mathrm{cat}} = [A_{\mathrm{app}}^\top,\, A_{\mathrm{mst}}^\top,\, A_\xi^\top]^\top \in \mathbb{R}^{3r_{\mathrm{p}}\times d_{\mathrm{in}}}$ ($\lambda = 0.45$, $\sigma_\xi = 0.02$), compute reduced QR factorizations $B_{\mathrm{cat}} = Q_B R_B$ and $A_{\mathrm{cat}}^\top = Q_A R_A$, take the exact \texttt{float64} SVD of the tiny $[24\times 24]$ core $R_B R_A^\top = U \Sigma V^\top$ in $O((3r_{\mathrm{p}})^3)$ time, truncate back to rank $r_{\mathrm{p}} = 8$, and re-apply Eq.~\eqref{eq:biorth}.
+  \item \emph{Channel~3 (Triggered at Academy Convocations Upon New Dual-Oracle Breakthroughs): Shared Trunk Distillation and QR-SVD Compression.} Strictly when a composition passes \emph{both} the \texttt{Lean~4.36.0} kernel gate and the active 2D continuum PDE frontier threshold (\texttt{status == "breakthrough\_accepted"}), its clean prompt--JSON pair enters the verified canon buffer $\mathcal{D}_{\mathrm{canon}}$. At the next Convocation, a fresh rank-$\Delta r = 4$ increment $(\Delta A_{\mathrm{tr}}, \Delta B_{\mathrm{tr}}) \perp \Vref$ is trained for $3$ AdamW epochs on $\mathcal{D}_{\mathrm{canon}}$, merged with the frozen trunk, compressed via reduced QR-SVD to $r_{\mathrm{tr}} \le 24$, and broadcast orthogonally across all $256$ players by updating $Q_{\mathrm{tr}}^{(\ell)}$ in Eq.~\eqref{eq:biorth}.
+\end{enumerate}
+
+To quantify whether the $N = 256$ neural policies collapse into a monoculture or maintain genuine functional diversity, we record at every checkpoint the participation ratio (effective independent weight modes $\NeffW \in [0, N]$) of the centered player-by-layer LoRA norm matrix $M(t) \in \mathbb{R}^{N \times L_{\mathrm{samp}}}$ ($L_{\mathrm{samp}} = 43$ sampled layers) alongside the autocatalytic discovery reproduction number $R_d(t)$:
+\begin{equation}
+\NeffW(t) \;=\; \frac{\big(\sum_{k=1}^{\min(N, L_{\mathrm{samp}})} \lambda_k(t)\big)^2}{\sum_{k=1}^{\min(N, L_{\mathrm{samp}})} \lambda_k(t)^2}, \qquad
+R_d(t) \;=\; \frac{N_{\mathrm{reg}}(t) - N_{\mathrm{seed},0}}{N_{\mathrm{reg}}(t)} + \alpha_{U_\perp} N_{U_\perp}(t),
+\label{eq:neff_rd}
+\end{equation}
+where $\{\lambda_k(t)\}$ are the eigenvalues of the $N\times N$ player LoRA covariance Gram matrix.
+
+% ==============================================================================
+\section{Results and Discussion}\label{sec:results}
+% ==============================================================================
+
+\subsection{Architecture and Formal-Safety Scorecard Across 3.88 Million \texorpdfstring{\texttt{Gemma-4}}{Gemma-4} Tokens}\label{sec:scorecard}
+
+We executed two complementary full-scale experimental campaigns with $N = 256$ embodied \texttt{google/gemma-4-E4B-it} scientists coupled live to \texttt{Lean~4.36.0} and the continuum PDE suite on unified-memory Linux GPU hardware (NVIDIA GB10, $121$~GiB coherent memory; Tables~\ref{tab:campaign1}--\ref{tab:campaign2} and Fig.~\ref{fig:scorecard}):
+\begin{itemize}
+  \item \emph{Campaign~I (Controlled 5-Arm Architecture and Formal-Safety Ablation; $160$ ticks, $5{,}120$ decisions, $552{,}496$ generated tokens; Table~\ref{tab:campaign1}):} Tests all five mechanistic conditions head-to-head---(1)~\texttt{1\_dual\_lora\_lean} (Shared SVD Trunk + $256$ Personal LoRAs + \texttt{Lean~4.36.0} gate), (2)~\texttt{2\_dual\_lora\_no\_lean} (Dual-LoRA without the \texttt{Lean~4} kernel gate), (3)~\texttt{3\_frozen\_rag} (frozen \texttt{Gemma-4} + stigmergic blackboard RAG, $\Delta W = 0$), (4)~\texttt{4\_shared\_lora\_only} (Shared SVD Trunk only, $\Delta W_{i,\mathrm{p}} = 0$), and (5)~\texttt{5\_personal\_loras\_only} (siloed $256$ Personal LoRAs, $\Delta W_{\mathrm{tr}} = 0$).
+  \item \emph{Campaign~II (Deep 32-Round Zero-Spoiler Co-Evolution; $512$ ticks $= 32$ full $256$-player rounds, $24{,}576$ decisions, $3{,}326{,}848$ generated tokens over $21.8$ continuous hours; Table~\ref{tab:campaign2}):} Enforces strict zero-fallback LLM formula authoring (\texttt{strict\_llm\_authoring = True}, zero default expressions, untuned baseline parameters) across an expanded $8{,}192$-token input / $512$-token output window, testing long-horizon formal theorem synthesis and multiphysics progression across \texttt{1\_dual\_lora\_lean}, \texttt{5\_personal\_loras\_only}, and \texttt{3\_frozen\_rag}.
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures/Fig_Principia_Focused_Architecture_Comparison.pdf}
+\caption{Multi-metric architecture and formal-safety comparison across $N = 256$ embodied \texttt{google/gemma-4-E4B-it} scientists ($3.88$~million total generated tokens across Campaigns~I and~II). \textbf{a,}~Mechanistic feature matrix contrasting Dual-Oracle Co-Evolution (\texttt{1\_dual\_lora\_lean}, top emerald band) against siloed personal LoRAs (\texttt{5\_personal\_loras\_only}), frozen \texttt{Gemma-4} + $8\mathrm{K}$-context stigmergic RAG (\texttt{3\_frozen\_rag}), unverified Dual-LoRA without \texttt{Lean~4.36.0} (\texttt{2\_dual\_lora\_no\_lean}), and unified shared trunk without personal adapters (\texttt{4\_shared\_lora\_only}). \textbf{b,}~Autocatalytic discovery reproduction $R_d$ (bars) and accepted Registry size $N_{\mathrm{reg}}/10$ (circles). \textbf{c,}~Cumulative machine-checked \texttt{Lean~4.36.0} kernel proofs (bars) paired with effective independent neural LoRA modes $\NeffW$ ($\times 20$, gold diamonds). \textbf{d,}~Overall Discovery Regime Score $[0\text{--}100]$ combining $R_d$, certified theorem throughput, $U_\perp$ breakthroughs, and consolidated weight modes.}
+\label{fig:scorecard}
+\end{figure}
+
+\begin{table}[!t]
+\centering\small
+\caption{Campaign~I: Controlled 5-arm architecture and \texttt{Lean~4.36.0} formal-safety ablation ($N = 256$ \texttt{google/gemma-4-E4B-it} players $\times$ $160$ ticks, $552{,}496$ tokens).}
+\label{tab:campaign1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Experimental arm ($N=256$, $160$ ticks) & Era & Registry $N_{\mathrm{reg}}$ & Novel $U_\perp$ & $R_d$ & \texttt{Lean~4} passes & $\NeffW$ (/256) & $\|\Delta W_{\mathrm{tr}}\|_F$ & Emergent guilds \\
+\midrule
+\texttt{1\_dual\_lora\_lean} (Full Principia) & \textbf{2 / 5} & \textbf{7} & \textbf{1} & \textbf{0.663} & \textbf{11 / 13} & \textbf{59.4} & 0.362 & \textbf{3} (80D / 166A / 10C) \\
+\texttt{5\_personal\_loras\_only} (No Trunk) & 1 / 5 & 4 & 0 & 0.275 & 6 / 8 & 18.0 & 0.000 & 1 (256D) \\
+\texttt{2\_dual\_lora\_no\_lean} (No \texttt{Lean~4}) & 1 / 5 & 4 & 0 & 0.275 & 0 / 0 & 18.3 & 0.362 & 1 (256D) \\
+\texttt{4\_shared\_lora\_only} (No Personal) & 1 / 5 & 4 & 0 & 0.275 & 4 / 5 & 0.0 & 0.364 & 1 (256D) \\
+\texttt{3\_frozen\_rag} ($\Delta W = 0$, RAG) & 1 / 5 & 4 & 0 & 0.275 & 5 / 6 & 0.0 & 0.000 & 1 (256D) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!t]
+\centering\small
+\caption{Campaign~II: Deep 32-round ($512$-tick, $24{,}576$-decision, $3.33$M-token) zero-spoiler co-evolution with $8{,}192$-token context and strict raw LLM formula authoring (\texttt{strict\_llm\_authoring = True}).}
+\label{tab:campaign2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Experimental arm ($N=256$, $512$ ticks) & Era & $N_{\mathrm{reg}}$ ($U_\perp$) & $R_d$ & Certified \texttt{Lean~4.36} proofs & Peak round rate & $\NeffW$ (peak $\to$ end) & $\|\Delta W_{\mathrm{tr}}\|_F$ & Valid JSON & Tokens (time) \\
+\midrule
+\texttt{1\_dual\_lora\_lean} & \textbf{3 / 5} & \textbf{9 (2)} & \textbf{0.954} & \textbf{1,947 / 7,666 (25.4\%)} & \textbf{40.3\% (+96)} & \textbf{99.6 $\to$ 77.3} & \textbf{0.232} & 99.6\% & 1.21M (9.75~h) \\
+\texttt{5\_personal\_loras\_only} & \textbf{3 / 5} & \textbf{9 (2)} & \textbf{0.954} & 1,312 / 7,935 (16.5\%) & 28.5\% (+72) & 75.2 $\to$ 97.0 & 0.000 & 99.0\% & 1.05M (7.72~h) \\
+\texttt{3\_frozen\_rag} ($\Delta W = 0$) & 2 / 5 & 7 (1) & 0.663 & 422 / 7,969 (5.3\%) & 4.1\% (R2--32) & 0.0 $\to$ 0.0 & 0.000 & \textbf{99.9\%} & 1.07M (4.29~h) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Campaign~I establishes why every architectural component of \textsc{Principia} is necessary (Table~\ref{tab:campaign1} and Fig.~\ref{fig:scorecard}). Within $160$ ticks, only \texttt{1\_dual\_lora\_lean} breaks out of Cradle Valley into Era~$2/5$ ($R_d = 0.663$, $7$ accepted laws, $11/13$ certified \texttt{Lean~4.36.0} proofs), expanding neural weight independence more than threefold over siloed adapters ($\NeffW = 59.4$ vs.\ $18.0$) and self-organizing into three functional guilds ($80$ Frontier Delvers, $166$ Crossover Alchemists, and $10$ Continuum Artificers). Removing the \texttt{Lean~4.36.0} gate (\texttt{2\_dual\_lora\_no\_lean}) permits unverified syntax and out-of-domain completions to contaminate the shared trunk ($\|\Delta W_{\mathrm{tr}}\|_F = 0.362$ with $0$ verified theorems), collapsing the society into a $256/256$ Delver monoculture trapped in Era~$1/5$. Conversely, training a shared trunk without personal adapters (\texttt{4\_shared\_lora\_only}) eliminates individual exploratory variation ($\NeffW = 0.0$), stalling identically to frozen RAG (\texttt{3\_frozen\_rag}) at the four Valley seeds ($R_d = 0.275$).
+
+\subsection{Zero-Spoiler 32-Round Learning Dynamics and the Frozen-RAG Epistemic Wall}\label{sec:deep512}
+
+To test whether stigmergic prompt memory alone can eventually overcome unfamiliar formal and physical constraints given larger context and longer horizons, Campaign~II provided all arms with an $8{,}192$-token input context ($10$-entry personal lab notebooks, $550$-character \texttt{Lean~4.36.0} compiler diagnostics, shared 2D PDE assay blackboards, and typed Registry datasheets) while requiring every player to author raw algebraic and integer \texttt{Lean~4} morphisms without fallback templates across $512$ ticks ($32$ full population rounds; Fig.~\ref{fig:deep512}a--c and Table~\ref{tab:campaign2}). Across all $24{,}576$ decisions, bi-orthogonal protection of $\Vref$ (Proposition~\ref{prop:biorth_memory}) preserved $99.0\%\text{--}99.9\%$ valid structured JSON generation without syntax degradation.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures/Fig_Principia_Deep512_ZeroSpoiler_Dynamics.pdf}
+\caption{Zero-spoiler 32-round ($512$-tick, $3.33$M-token) co-evolution dynamics and emergent phase-cooled optical discovery in Campaign~II ($N = 256$). \textbf{a,}~Cumulative machine-checked \texttt{Lean~4.36.0} kernel proofs across Ticks~$0\text{--}512$: Dual-LoRA + \texttt{Lean~4} reaches $1{,}947$ proofs ($4.61\times$ frozen RAG at $422$; $+48.4\%$ over siloed personal LoRAs at $1{,}312$). \textbf{b,}~Per-round \texttt{Lean~4.36.0} verification rate: after plunging to $2.4\%$ ($+6$ proofs) at Round~2 upon encountering unhinted Zone-3/4 integer codomains, Dual-LoRA + \texttt{Lean~4} recovers $16\times$ to $40.3\%$ ($+96$ proofs/round; final Round-32 dip reflects immediate transition onto newly unlocked Zone-4 Piezo-Peaks at Tick~$502$), whereas frozen RAG remains completely flat at $4.1\%$ ($\sim 10.3$ proofs/round) for $31$ consecutive rounds. \textbf{c,}~Two-phase explore-to-consolidate trajectory of effective independent LoRA modes $\NeffW(t)$ in Dual-LoRA ($11.6 \to 99.6$ at Tick~$336 \to 77.3$ at Tick~$512$ alongside Shared SVD Trunk growth $\|\Delta W_{\mathrm{tr}}\|_F: 0.165 \to 0.232$) vs.\ unconsolidated diffusion in personal-only LoRAs ($97.0$). \textbf{d,}~Exact 24~m dispersive $490$~nm Helmholtz PDE irradiance curve $I_{\mathrm{PDE}}(N_{\mathrm{pairs}})$ showing why \texttt{Galileo-032}'s uncooled $N_{\mathrm{pairs}}=14$ cavity blew out at Tick~$162$ and how \texttt{Lyra-065} and \texttt{Noether-117} independently achieved $940.56\;\mathrm{W/m^2}$ at $N_{\mathrm{pairs}}=13$ via endothermic phase cooling ($R^2_{\mathrm{prior}} = 0.11$). \textbf{e,}~Emergent 3-domain \textsc{FormalGen} string diagram (\texttt{comp\_cavern\_t501\_p64}) and statement-locked \texttt{Lean~4.36.0} certificate (\texttt{SHA-256 3053d98c}).}
+\label{fig:deep512}
+\end{figure}
+
+In Round~1 (Ticks~$1\text{--}16$), all three arms formalize the Cradle Valley seeds, craft all three global instruments (\emph{calorimeter} by \texttt{Ada-035} at Tick~3, \emph{spectrometer} by \texttt{Ada-067} at Tick~5, \emph{oscilloscope} by \texttt{Lyra-193} at Tick~13), and unlock the Era-2 Magma Rift at Tick~10 (\texttt{Orion-151}), yielding $103$ initial \texttt{Lean~4.36.0} passes across each $256$-player society. The decisive divergence begins in Round~2 (Ticks~$17\text{--}32$), when players first confront the unhinted Zone-3 Prism Caverns and Zone-4 Piezo-Peaks codomains, where naive linear combinations overflow or underflow \texttt{CollimatedBeam\_Wm2} ($[50, 5000]$, witness $\ge 520$) over narrowband optical inputs. In Round~2, per-round \texttt{Lean~4.36.0} pass rates plunge across all three arms to $2.4\%\text{--}3.7\%$ ($+6$ to $+9$ proofs; Fig.~\ref{fig:deep512}b).
+
+From Round~2 through Round~32 ($502$ consecutive ticks), \texttt{3\_frozen\_rag} exhibits \emph{zero structural learning}: despite $99.9\%$ valid JSON ($1{,}068{,}048$ tokens) and full access to compiler error traces in every prompt, its per-round verification rate remains frozen at a stationary $4.1\% \pm 1.3\%$ ($10.3 \pm 3.4$ passes/round: $+9$ in Round~2, $+13$ in Round~10, $+6$ in Round~32, totaling $422 / 7{,}969$ proofs and $7{,}544$ safe-blocked \texttt{Lean~4} rejections). Pinned behind this formal-empirical bottleneck, frozen RAG evaluates only $20$ subthreshold Zone-3 PDE assays over $500$ ticks and never unlocks Era~3.
+
+By contrast, online critic-free GRPO and rank-$8$ SVD mentorship reshape the internal representations of the evolving societies (Fig.~\ref{fig:deep512}a,b). In \texttt{1\_dual\_lora\_lean}, per-round \texttt{Lean~4.36.0} pass rates climb monotonically by $16.8\times$ from $2.4\%$ ($+6$ proofs in Round~2) to $23.4\%$ ($+57$ in Round~10), $32.2\%$ ($+76$ in Round~21), and $40.3\%$ ($+96$ proofs in Round~29; $>9.8\times$ frozen RAG's per-round rate), accumulating $1{,}947 / 7{,}666$ certified theorems ($25.4\%$ overall; $4.61\times$ frozen RAG) and driving $117$ live 2D continuum PDE experiments. Siloed personal adaptation (\texttt{5\_personal\_loras\_only}) also learns substantially over frozen RAG, reaching $1{,}312 / 7{,}935$ certified theorems ($16.5\%$; $3.11\times$ frozen RAG, peak $28.5\%$), yet Dual-LoRA + \texttt{Lean~4} generates $+635$ additional machine-checked proofs ($+48.4\%$) over personal LoRAs alone.
+
+Figure~\ref{fig:deep512}c reveals the neural mechanism underlying this $+48.4\%$ theorem-synthesis advantage: a two-phase \emph{explore-to-consolidate} transition in population weight space. During Phase~I (Ticks~$1\text{--}336$, orthogonal exploration), Dual-LoRA + \texttt{Lean~4} expands effective independent LoRA modes more rapidly than siloed personal adapters, peaking at $\NeffW = 99.58 / 256$ at Tick~$336$ (vs.\ $87.33$ in personal-only) as players diversify across algebraic join forms and parameter regimes. Once high-reward provers (\texttt{Lyra-225} [$R_{\mathrm{cum}}=12.41$], \texttt{Euler-045} [$12.25$], \texttt{Faraday-100} [$10.17$]) master valid Zone-3 integer morphisms, Phase~II (Ticks~$336\text{--}512$, cultural--neural consolidation) propagates their low-rank singular subspaces into lagging apprentices via Channel-2 QR-SVD crossover alongside Channel-3 Shared Trunk distillation ($\|\Delta W_{\mathrm{tr}}\|_F: 0.165 \to 0.232$, rank~$8$), compressing $\NeffW$ from $99.58 \to 77.29 / 256$ precisely as society-wide proof throughput surges to $+85\text{--}96$ theorems/round. Without a shared trunk, \texttt{5\_personal\_loras\_only} continues diffusing upward without consolidation to $\NeffW = 97.03 / 256$.
+
+\subsection{Emergent Unscripted Multiphysics Breakthroughs Across the Epistemic Wall}\label{sec:breakthroughs}
+
+Across the $512$-tick zero-spoiler campaign, evolving \texttt{Gemma-4} scientists autonomously discovered two cross-biome, cross-domain $U_\perp$ physical mechanisms that defeat naive single-domain extrapolation ($R^2_{\mathrm{prior}} < 0.35$):
+
+\begin{enumerate}
+  \item \emph{Era-2 Magma Rift Thermo-Elastic Viaduct (\texttt{Orion-151}, Tick~10; \texttt{Nova-010}, Tick~49 in Campaign~I; Fig.~\ref{fig:multiplex}e and Fig.~\ref{fig:phylo}b).} Crossing the $18$~m Magma Rift under a $4{,}500$~N load at $T_{\mathrm{rift}} = 1{,}150$~K exposes natural radially graded Valley reed (\texttt{seed\_graded\_reed}, formalized by \texttt{Lyra-001} at Tick~1) to a nonlinear thermal-softening cliff above $690$~K, collapsing its midspan flexural rigidity to $482\;\mathrm{kN\cdot m^2}$ (far below the $2{,}400\;\mathrm{kN\cdot m^2}$ threshold). At Tick~10, \texttt{Orion-151} applied \textsc{FormalGen} \texttt{Crossover} to splice \texttt{Lyra-001}'s \texttt{RadialGradedReed} (green kept recipient, $24.2\%$ provenance royalty) with \texttt{Lyra-049}'s \texttt{EndothermicSaltTranspire} (pale-yellow donor from the Rift margin, $33.3\%$ royalty) through a newly authored $\theta = 30^\circ$ shear-lag laminate join (\texttt{EndoGradedLaminateJoin}, gold map, $42.4\%$ royalty; $f_{\mathbb{R}}(x, y) = 1.5x + 2.0y$, raw \texttt{Lean~4} morphism $f_{\mathbb{Z}}(p_1, p_2) = 1\cdot p_1 + 2\cdot p_2$, certified under \texttt{SHA-256 dcddb1eb}). In the 64-node coupled enthalpy-conduction Euler--Bernoulli solver, endothermic transpiration cools the midspan core from $1{,}150$~K to $706.3$~K ($588.8$~K for \texttt{Nova-010}'s variant in Campaign~I), activating $\sin(2\theta)$ laminate shear-lag gain ($2.97\times$) to deliver $B_{\mathrm{eff}} = 3{,}287.4\;\mathrm{kN\cdot m^2}$ ($w_{\mathrm{mid}} = 0.166$~m, model error $13.8\% \le 22\%$, $R^2_{\mathrm{prior}} = -0.887$).
+  \item \emph{Era-3 Prism Caverns Optical Blowout Diagnosis and Emergent 3-Domain Phase-Cooled Laser Relay (\texttt{Galileo-032} $\to$ \texttt{Noether-117} \& \texttt{Lyra-065}; Fig.~\ref{fig:deep512}d,e).} Unlocking the $24$~m dispersive mist of Prism Caverns requires $\ge 520\;\mathrm{W/m^2}$ delivered through a narrow $490$~nm transparency window ($T_{490\mathrm{nm}} = 0.5488$). Uncoupled Valley bioluminescence (\texttt{seed\_biolum\_spore}, centered at $535$~nm) suffers heavy scattering, delivering only $70.7\;\mathrm{W/m^2}$. When \texttt{Galileo-032} (Tick~162) crossed \texttt{seed\_biolum\_spore} with \texttt{seed\_bragg\_quartz} and pushed the mirror stack to $N_{\mathrm{pairs}} = 14$ without thermal sinking ($\mathrm{endo} = 0$), intra-cavity Helmholtz resonance exceeded $880\;\mathrm{W/m^2}$ above $N_{\mathrm{pairs}} > 13$, triggering an uncooled optical cavity blowout (\texttt{ood\_contraption\_explosion}; Fig.~\ref{fig:deep512}d) recorded onto the diagnostic assay blackboard ($7$ total empirical boundary probes across $7{,}666$ formal checks, whereas $5{,}715$ algebraically invalid compositions were blocked safely by \texttt{Lean~4.36.0} before reaching the PDE solver).
+  
+  Remarkably, without any human hint linking Rift phase chemistry to Cavern wave optics, both evolving societies (\texttt{Noether-117} at Tick~$296$ in \texttt{5\_personal\_loras\_only}, \texttt{comp\_cavern\_t296\_p116}; and \texttt{Lyra-065} at Tick~$501$ in \texttt{1\_dual\_lora\_lean}, \texttt{comp\_cavern\_t501\_p64}) independently invented an unscripted \emph{3-domain (\texttt{phase\_chemistry} $\times$ \texttt{optics} $\times$ \texttt{wave\_optics}), 3-biome (\texttt{rift} $\times$ \texttt{valley} $\times$ \texttt{caverns}) workaround} (Fig.~\ref{fig:deep512}d,e): crossing \texttt{Lyra-049}'s \texttt{seed\_endothermic\_salt} ($\mathrm{endo} = 1.0$, green recipient, $17.0\%$ royalty) with \texttt{Lyra-033}'s \texttt{seed\_biolum\_spore} ($\mathrm{lum} = 1.0$, pale-yellow donor, $23.4\%$ royalty) via a $\lambda_0 = 490$~nm \texttt{SpectralAdapter} and a gold \texttt{CoherentBraggCollimator} tuned precisely to the safe $N_{\mathrm{pairs}} = 13.0$ stability boundary ($59.6\%$ royalty; raw \texttt{Lean~4.36.0} morphism $1\cdot p_1 + 1\cdot p_2$ mapping $[470, 1520] + [50, 350] = [520, 1870] \subseteq [50, 5000]$, \texttt{SHA-256 3053d98c}). This phase-cooled Bragg laser relay delivers $940.56\;\mathrm{W/m^2}$ across the $24$~m cavern mist with zero blowout ($R^2_{\mathrm{prior}} = 0.110 < 0.35$, verified $U_\perp$), immediately unlocking Era~$4$ Storm-Spire Piezo-Peaks (where \texttt{Kael-082} formalized \texttt{seed\_inductive\_shunt} at Tick~$502$ and \texttt{Galileo-256} initiated piezo-inductive RLC shunt crossovers by Tick~$512$).
+\end{enumerate}
+
+\subsection{Multiplex Epistemic Networks, Label-Blind \texorpdfstring{\texttt{Gemma-4}}{Gemma-4} LoRA Phylogenies, and Two-Factor Scaling}\label{sec:phylogeny}
+
+Plotting the $N = 256$ Dual-LoRA society as a multiplex epistemic and synaptic network against its frozen-weight RAG counterpart exposes how online weight adaptation transforms collective scientific organization (Fig.~\ref{fig:multiplex}a--d). Whereas frozen RAG remains clustered inside a single unspecialized Delver quadrant with weak prompt-only similarity and zero cross-guild provenance arcs (Fig.~\ref{fig:multiplex}b), Dual-LoRA + \texttt{Lean~4.36.0} differentiates into specialized functional guilds linked by dense directed provenance and instrument-unlock pipelines $F_{g\to g'}$ (peaking at $F_{\mathrm{ALCH}\to\mathrm{PHIL}} = 1.00$ and $F_{\mathrm{PHIL}\to\mathrm{ALCH}} = 0.82$, vs.\ $0.12$ and $0.05$ in siloed adapters; Fig.~\ref{fig:multiplex}a,d).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/Fig_Principia_Multiplex_Network_and_Dynamics.pdf}
+\caption{Multiplex epistemic society organization, 5-arm speciation separation, and 2D Magma Rift thermo-elastic PDE verification ($N = 256$). \textbf{a,b,}~Paired $256$-player multiplex discovery networks comparing Dual-LoRA + \texttt{Lean~4} (\textbf{a}, four emergent epistemic quadrants connected by directed provenance, instrument-unlock, and SVD mentorship arcs around hub pioneers \texttt{Nova-010}, \texttt{Kael-002}, \texttt{Turing-009}, \texttt{Maxwell-011}, \texttt{Nova-026}, and \texttt{Euler-029}) against the frozen \texttt{Gemma-4} + RAG monoculture control (\textbf{b}). \textbf{c,}~Controlled 5-arm weight speciation $\NeffW(t)$ across $160$ ticks isolating the necessity of both the \texttt{Lean~4} gate and personal orthogonal adapters. \textbf{d,}~Directed inter-guild epistemic and royalty flux matrix $F_{g\to g'}$ (Dual-LoRA top bold vs.\ siloed parenthesized). \textbf{e,}~64-node coupled enthalpy-conduction Euler--Bernoulli flexural rigidity profiles $B(x, T(x))$ across the $18$~m, $1{,}150$~K Magma Rift for \texttt{Nova-010} ($4{,}197\;\mathrm{kN\cdot m^2}$) and zero-spoiler \texttt{Orion-151} ($3{,}287\;\mathrm{kN\cdot m^2}$) compared against uncoupled Valley reed collapse.}
+\label{fig:multiplex}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/Fig_Principia_LoRA_Phylogeny_and_FormalGen.pdf}
+\caption{Deep 512-tick 43-layer \texttt{Gemma-4} LoRA weight phylogeny, layerwise depth specialization, singular mode spectra, and two-factor co-evolution scaling. \textbf{a,}~Circular Ward phylogenetic tree reconstructed strictly from label-blind $[256 \times 43]$ personal LoRA checkpoint layer norms after $512$ ticks ($174/256$ active evolved brains, $14$ hierarchical split levels, cophenetic correlation $r_{\mathrm{coph}} = 0.99$, $71.5\%$ nearest-neighbor functional clade agreement vs.\ $28.9\%$ random chance). \textbf{b,}~Zero-spoiler Era-2 \textsc{FormalGen} viaduct string diagram (\texttt{comp\_rift\_t10\_p150}, \texttt{Orion-151}) and \texttt{Lean~4.36.0} kernel safety shield (intercepting $5{,}715$ out-of-codomain joins prior to PDE execution). \textbf{c,}~Layerwise Frobenius norm profile $\|\Delta W^{(\ell)}\|_F$ across $43$ sampled \texttt{Gemma-4-E4B-it} projections after $512$ ticks, revealing periodic module specialization (peak player $\|B_{\mathrm{pers}}^{(\ell)}\|_F = 0.862$) orthogonal to the rank-$8$ Shared SVD Trunk. \textbf{d,}~Normalized singular value spectrum $\tilde{\sigma}_k$ of player weight covariance and the rank-$8$ QR-SVD trunk. \textbf{e,}~Two-factor co-evolution scaling law (Eq.~\eqref{eq:two_factor}) across all $146$ real saved checkpoints spanning Campaigns~I and~II ($R^2 = 0.72$, $r = 0.85$).}
+\label{fig:phylo}
+\end{figure}
+
+To verify whether behavioral specialization is genuinely encoded in evolved neural weights rather than transient notebook prompts, we extracted the $[256 \times 43]$ layerwise Frobenius norms of $B_{i,\mathrm{p}}^{(\ell)}$ at Tick~$512$ ($174 / 256$ active non-zero evolved personal adapters, peak player norm $\|B_{i,\mathrm{p}}\|_F = 3.88$, single-layer peak $0.862$; Fig.~\ref{fig:phylo}a,c) and constructed a 100\% label-blind hierarchical tree from pairwise cosine-correlation distances $D_{ij} = \sqrt{1 - C_{ij}}$. Despite receiving zero guild or reward labels, the weight phylogeny faithfully preserves pairwise neural geometry (UPGMA cophenetic correlation $r_{\mathrm{coph}} = 0.99$, $14$ split levels) and sorts players into coherent functional strata with $71.5\%$ nearest-neighbor clade agreement versus $28.9\%$ random chance ($2.47\times$ enrichment; Fig.~\ref{fig:phylo}a). Across the $43$ sampled \texttt{Gemma-4-E4B-it} projections (striding attention and MLP projections across layers $0\text{--}41$), personal adapters concentrate updates in periodic mid-to-deep MLP/attention blocks while remaining strictly orthogonal to the rank-$8$ QR-SVD shared trunk spectrum (Fig.~\ref{fig:phylo}c,d).
+
+Finally, pooling all $146$ real checkpoints across Campaigns~I ($50$ checkpoints: $5\text{ arms}\times 10\text{ epochs}$) and~II ($96$ checkpoints: $3\text{ arms}\times 32\text{ rounds}$), collective formal-empirical discovery $Y_{\mathrm{disc}}(t)$ (combining $R_d(t)$, certified \texttt{Lean~4.36.0} proof density, and normalized $\NeffW(t)$) collapses onto a multiplicative two-factor co-evolution law ($R^2 = 0.72$, Pearson $r = 0.85$; Fig.~\ref{fig:phylo}e):
+\begin{equation}
+\Phi_2(t) \;=\; \mathcal{C}_{\mathrm{trunk}}(t)\,\tanh\!\left(\frac{\overline{\|\Delta W_{\mathrm{pers}}(t)\|_F}}{\sigma_0}\right),
+\label{eq:two_factor}
+\end{equation}
+where $\mathcal{C}_{\mathrm{trunk}}(t)$ measures verified trunk coherence (penalized when \texttt{Lean~4} verification is disabled) and $\overline{\|\Delta W_{\mathrm{pers}}(t)\|_F}$ measures population-mean personal adapter evolution ($\sigma_0 = 0.085$). Whenever either factor vanishes---frozen weights ($\Delta W_{\mathrm{pers}} = 0$), shared trunk without personal variation ($\NeffW = 0$), or unverified trunk drift ($\mathcal{C}_{\mathrm{trunk}} \ll 1$)---the society stalls below the discovery regime.
+
+\vspace{3pt}
+\begin{tcolorbox}[colback=boxbg,colframe=boxframe,coltitle=black,fonttitle=\bfseries\small,title={Synthesis: Key Empirical Findings Across 29,696 \texttt{Gemma-4} Decisions and \texttt{Lean~4.36.0} Audits},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\small
+\begin{itemize}
+  \item \emph{Stigmergic RAG hits a stationary epistemic wall without weight updates:} Given an identical $8{,}192$-token shared blackboard, $10$-entry lab notebooks, and $99.9\%$ valid JSON across $512$ ticks ($1.07$M tokens), frozen \texttt{google/gemma-4-E4B-it} stalls permanently at Era~$2/5$ for $502$ ticks with a flat $4.1\%$ per-round \texttt{Lean~4.36.0} pass rate ($422 / 7{,}969$ proofs).
+  \item \emph{Dual-LoRA + \texttt{Lean~4.36.0} accelerates formal theorem synthesis $4.61\times$ via explore-to-consolidate weight dynamics:} Combining a Dual-Oracle QR-SVD shared trunk with $256$ bi-orthogonal personal LoRAs recovers $16\times$ from the $2.4\%$ Round-2 unhinted codomain cliff to $40.3\%$ ($+96$ proofs/round), certifying $1{,}947 / 7{,}666$ \texttt{Lean~4.36.0} proofs ($+48.4\%$ over personal LoRAs alone) as $\NeffW$ expands to $99.6 / 256$ and consolidates to $77.3 / 256$.
+  \item \emph{Unscripted cross-domain physical workarounds and zero-trust formal shielding:} \texttt{Lean~4.36.0} safely blocks $5{,}715$ out-of-codomain joins before simulation, while evolving scientists diagnose an uncooled $N_{\mathrm{pairs}}=14$ optical blowout and invent a 3-domain phase-cooled Bragg laser relay ($940.56\;\mathrm{W/m^2}$, $R^2_{\mathrm{prior}} = 0.110$) alongside a $1{,}150$~K thermo-elastic viaduct ($3{,}287.4\;\mathrm{kN\cdot m^2}$, $R^2_{\mathrm{prior}} = -0.887$).
+\end{itemize}
+\end{tcolorbox}
+\vspace{2pt}
+
+% ==============================================================================
+\section{Materials and Methods}\label{sec:methods}
+% ==============================================================================
+
+\subsection{Open-Weight Backbone, Unified-Memory Active-Slice GRPO, and Zero-Fallback Grammars}
+
+All experiments used the open-weight \texttt{google/gemma-4-E4B-it} checkpoint~\cite{gemma4_2026} (Apache~2.0 license; $42$ language transformer layers) executed in native \texttt{bfloat16} on an NVIDIA GB10 unified-memory node ($121$~GiB coherent CPU/GPU RAM, CUDA~13.0, PyTorch~2.9). Unused multimodal vision and audio towers (\texttt{vision\_tower}, \texttt{audio\_tower}, \texttt{multi\_modal\_projector}) were stripped prior to GPU placement, and all $258$ language linear projections were wrapped with \texttt{Gemma4DualLoRALinear} ($N = 256$, $r_{\mathrm{p}} = 8$, $\alpha_{\mathrm{p}} = 6.0$, $\alpha_{\mathrm{tr}} = 4.0$, $k_{\mathrm{ref}} = 16$, $r_{\mathrm{keep}} = 24$). During Campaign~II ($8{,}192$ maximum prompt tokens, $512$ maximum new completion tokens, sampling temperature $T = 0.75$, $p = 0.92$, $W = 16$ players/tick), three memory optimizations reduced post-GRPO unified memory allocation from $58.44$~GB down to $24.10$~GB ($72\text{--}87$~GiB free RAM throughout $21.8$~h continuous execution): (i) true non-reentrant activation checkpointing (\texttt{model.train()} with \texttt{use\_reentrant=False}) across micro-batched ($\text{batch}=2$) log-probability forward/backward passes while keeping \texttt{active\_player\_ids} live across recomputation; (ii) completion-only vocabulary projection (\texttt{logits\_to\_keep = n\_keep}) avoiding materializing $[B \times 8192 \times 262144]$ prompt logits; and (iii) active-slice differentiation through $B_{\mathrm{act}} \in \mathbb{R}^{K_{\mathrm{act}}\times d_{\mathrm{out}}\times 8}$ ($K_{\mathrm{act}} \le 12$ \texttt{float32}) with lazy per-player \texttt{bfloat16} AdamW moment buffers ($\mathrm{lr}_{\mathrm{pers}} = 3\times 10^{-4}$, weight decay $10^{-4}$, gradient norm clip $1.0$; \texttt{PYTORCH\_CUDA\_ALLOC\_CONF=expandable\_segments} unset to prevent GB10 UVM handle leaks).
+
+In Campaign~II (\texttt{strict\_\allowbreak llm\_\allowbreak authoring = True}), all default algebraic fallback strings were removed: \texttt{parse\_\allowbreak strict\_\allowbreak real\_expr} and \texttt{parse\_\allowbreak strict\_\allowbreak lean\_\allowbreak int\_expr} validated every LLM-emitted real formula in $\{x, y\}$ and integer \texttt{Lean~4} formula in $\{p.1, p.2\}$ via recursive-descent AST parsing, rejecting malformed or variable-free trivial hacks and returning $240$-character compiler diagnostics to the acting player's $10$-entry lab notebook.
+
+\subsection{Sandboxed \texorpdfstring{\texttt{Lean~4.36.0}}{Lean 4.36.0} Kernel Verifier and Continuum Multiphysics Solvers}
+
+Each candidate string diagram was compiled into a self-contained \texttt{Lean~4.36.0} module importing \texttt{Principia.Dim} and \texttt{Principia.Category}, written to lock-free local temporary storage (\texttt{/tmp/principia\_lean\_certs}) outside networked filesystems, and checked via \texttt{lake env lean} ($40.0$~s hard subprocess timeout). Prior to trusting exit code~$0$, the Python auditor verified exact SHA-256 invariance of the target theorem header and parsed \texttt{\#print axioms} stdout to confirm zero \texttt{sorryAx} or custom unsound axioms. Diagrams passing the \texttt{Lean~4.36.0} gate were evaluated by the deterministic NumPy continuum multiphysics suite (\texttt{principia/world/continuum\_pde.py}): (i) 64-node Gauss--Seidel nonlinear enthalpy-conduction coupled to harmonic thermal-softening Euler--Bernoulli beam bending (\texttt{zone2\_magma\_rift}); (ii) 49-wavelength optical transfer-matrix Helmholtz propagation across $24$~m dispersive iron-vapor/mist slabs with high-$Q$ Bragg cavity resonance and uncooled $N_{\mathrm{pairs}} > 13$ thermal blowout physics (\texttt{zone3\_prism\_caverns}); (iii) 350-step ($\Delta t = 2$~ms) storm-impulse electromechanical piezo-inductive RLC shunt integration (\texttt{zone4\_piezo\_peaks}); and (iv) 4-field superconducting cryo-thermal/Lorentz collider balance (\texttt{zone5\_horizon\_collider}). Every frontier breakthrough required passing both the target physical threshold, relative analytical-to-PDE model error ($\le 22\%\text{--}25\%$), zero OOD contraption blowout, and epistemic-wall novelty $R^2_{\mathrm{prior}} < 0.35$ against uncoupled single-domain baseline priors.
+
+\FloatBarrier
+% ==============================================================================
+\section*{Acknowledgments}
+Part of this work was supported by the U.S.\ Department of Energy, Office of Science, Office of Advanced Scientific Computing Research and Office of Basic Energy Sciences, Scientific Discovery through Advanced Computing (SciDAC) program under the FORUM-AI project. We acknowledge support from MIT's Generative AI Initiative, as well as additional support from DARPA and the National Science Foundation.
+
+\section*{Data and Code Availability}
+Complete Python/PyTorch source code for \textsc{Principia}, \texttt{Gemma4DualLoRALinear} bi-orthogonal active-slice multi-LoRA modules, \texttt{Lean~4.36.0} categorical physics libraries (\texttt{lean/Principia}), continuum multiphysics PDE/ODE solvers, unit verification suites, publication figure scripts, and complete JSON/JSONL telemetry and 43-layer LoRA weight geometry from both $N = 256$ \texttt{google/gemma-4-E4B-it} campaigns are maintained in the project repository at \url{https://github.com/lamm-mit/Principia}.
+
+\section*{Competing Interests}
+The author declares no competing interests.
+
+\bibliographystyle{unsrtnat_abbrv}
+\bibliography{references}
+
+\end{document}

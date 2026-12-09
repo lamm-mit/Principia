@@ -34,3 +34,13 @@ checkpoints/
 .DS_Store
 .vscode/
 .idea/
+
+# LaTeX build intermediates (keep main.tex, references.bib, *.bst, and main.pdf)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc

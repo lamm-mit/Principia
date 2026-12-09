@@ -36,11 +36,11 @@
 ### Campaign II — Primary 32-Round (`512`-Tick, `24,576`-Decision, `3.33M`-Token) Zero-Spoiler Co-Evolution
 *(Strict zero-fallback raw LLM formula authoring `strict_llm_authoring = True`, `8,192` input / `512` output tokens; [`results/real_v046_512_n256/`](results/real_v046_512_n256/))*
 
-| Experimental Arm (`N = 256`, `512` Ticks) | Era (Tick) | Registry ($U_\perp$) | Reproduction $R_d$ | Certified `Lean 4` Proofs | Proofs / GPU-Hour | Peak Round Rate | Bilinear Weight Modes $N_{\text{eff}}^W$ (Peak $\to$ End) | Trunk $\|\Delta W_{\text{tr}}\|_F$ | Valid JSON |
+| Experimental Arm (`N = 256`, `512` Ticks) | Era (Optical Tick) | Optical Pred. (`Sim = 940.5621 W/m²`) | Registry ($U_\perp$) | Certified `Lean 4` Proofs | Proofs / GPU-Hour | Peak Rate (Tick) | Bilinear Modes $N_{\text{eff}}^W$ (Peak $\to$ 496 $\to$ 512) | Trunk $\|\Delta W_{\text{tr}}\|_F$ | Valid JSON |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`1_dual_lora_lean` *(Shared SVD Trunk + 256 Personal LoRAs + Lean 4)*** | **3 / 5** *(t=501)* | **9 (2)** | **0.954** | **1,947 / 7,666 (25.4%)** *(4.61× RAG)* | **199.6 / h** *(2.03× RAG)* | **40.3% (+96/rnd)** | **99.6 $\to$ 77.3 / 256** *(Consolidated)* | **0.232** | 99.6% |
-| **`5_personal_loras_only` *(256 Personal LoRAs Only, No Trunk)*** | **3 / 5** *(**t=296**)* | **9 (2)** | **0.954** | 1,312 / 7,935 (16.5%) *(3.11× RAG)* | 169.9 / h *(1.73× RAG)* | 28.5% (+72/rnd) | 75.2 $\to$ 97.0 / 256 *(Diffuse)* | 0.000 | 99.0% |
-| **`3_frozen_rag` *(Frozen Gemma-4 + 8K Stigmergic RAG, $\Delta W = 0$)*** | 2 / 5 *(t=10, Stalled 502t)* | 7 (1) | 0.663 | 422 / 7,969 (5.3%) | 98.4 / h | 4.1% *(Flat R2–32)* | 0.0 $\to$ 0.0 / 256 | 0.000 | **99.9%** |
+| **`1_dual_lora_lean` *(Shared Trunk + 256 Personal LoRAs + Lean 4)*** | **3 / 5** *(t=501)* | $768.8\text{ W/m}^2$ *(18.26% err, $x+0y$)* | **9 (2)** | **1,947 / 7,666 (25.4%)** *(4.61× RAG)* | **199.6 / h** *(2.03× RAG)* | **40.3%** *(t=464)* | **99.6 $\to$ 80.2 $\to$ 77.3 / 256** | **0.165 $\to$ 0.232** | 99.6% |
+| **`5_personal_loras_only` *(256 Personal LoRAs Only, No Trunk)*** | **3 / 5** *(**t=296**)* | **$940.6\text{ W/m}^2$ *(0.0040% err, $x+y$)* ** | **9 (2)** | 1,312 / 7,935 (16.5%) *(3.11× RAG)* | 169.9 / h *(1.73× RAG)* | 28.5% *(t=480)* | 75.2 $\to$ 96.7 $\to$ 97.0 / 256 | 0.000 | 99.0% |
+| **`3_frozen_rag` *(Frozen Gemma-4 + 8K Stigmergic RAG, $\Delta W = 0$)*** | 2 / 5 *(Unreached)* | — | 7 (1) | 422 / 7,969 (5.3%) | 98.4 / h | 4.1% *(Flat R2–32)* | 0.0 $\to$ 0.0 $\to$ 0.0 / 256 | 0.000 | **99.9%** |
 
 ### Campaign I — Preliminary 5-Arm Architectural Screen (`160` Ticks, `12,800` Decisions, `552k` Tokens)
 *([`results/real_first_run_n256/`](results/real_first_run_n256/))*

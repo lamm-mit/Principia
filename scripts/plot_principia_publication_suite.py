@@ -15,7 +15,7 @@ House Style Conventions (`Discovery_Regime_arXiv`):
     Steel Blue `#1F618D`, Royal Purple `#7D3C98`, Gold `#F39C12` / `#F4D03F`, Terracotta `#CA6F1E`, Crimson `#88281F`.
   - 100% real DGX Spark #2 `google/gemma-4-E4B-it` + `Lean 4.36.0` telemetry from:
       * Campaign II (`results/real_v046_512_n256/`: N = 256 × 512 ticks [32 rounds], 24,576 zero-spoiler decisions, 3.33M tokens)
-      * Campaign I  (`results/real_first_run_n256/`: N = 256 × 160 ticks, 5-arm architecture & Lean-gate ablation, 552k tokens)
+      * Campaign I  (`results/real_first_run_n256/`: N = 256 × 160 ticks, 12,800 decisions, 5-arm preliminary ablation, 552k tokens)
 """
 from __future__ import annotations
 
@@ -489,14 +489,8 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
         neff_peak = max(float(x["lora_phylogeny"]["n_eff_weights"]) for x in d["timeline"])
         l_pass = int(s["total_lean_passes"])
         l_chk = int(s["total_lean_checks"])
-        # Composite Discovery Regime Score [0 -> 100]:
-        # 35% Autocatalytic R_d + 35% Certified Lean 4.36 Throughput (/1950) + 15% U_perp (/2) + 15% Weight Speciation (/80)
-        score = 100.0 * (
-            0.35 * min(1.0, rd)
-            + 0.35 * min(1.0, float(l_pass) / 1950.0)
-            + 0.15 * min(1.0, float(u_perp) / 2.0)
-            + 0.15 * min(1.0, neff / 80.0)
-        )
+        hrs = max(1e-6, float(d.get("elapsed_sec", 3600.0)) / 3600.0)
+        proofs_per_hr = float(l_pass) / hrs
         return {
             "rd": rd,
             "era": era,
@@ -506,10 +500,11 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
             "neff_peak": neff_peak,
             "l_pass": l_pass,
             "l_chk": l_chk,
-            "score": score,
+            "hrs": hrs,
+            "proofs_per_hr": proofs_per_hr,
             "tokens_m": float(d["total_tokens_generated"]) / 1e6,
             "json_rate": 100.0 * float(d["json_parse_rate"]),
-            "horizon": "512 Ticks",
+            "horizon": f"512t · {hrs:.2f} h",
         }
 
     def extract_160_ctrl(key: str) -> dict:
@@ -523,12 +518,8 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
         neff = float(lp["n_eff_weights"])
         l_pass = int(s["total_lean_passes"])
         l_chk = int(s["total_lean_checks"])
-        score = 100.0 * (
-            0.35 * min(1.0, rd)
-            + 0.35 * min(1.0, float(l_pass) / 1950.0)
-            + 0.15 * min(1.0, float(u_perp) / 2.0)
-            + 0.15 * min(1.0, neff / 80.0)
-        )
+        hrs = max(1e-6, float(d.get("elapsed_sec", 3600.0)) / 3600.0)
+        proofs_per_hr = float(l_pass) / hrs
         return {
             "rd": rd,
             "era": era,
@@ -538,10 +529,11 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
             "neff_peak": neff,
             "l_pass": l_pass,
             "l_chk": l_chk,
-            "score": score,
+            "hrs": hrs,
+            "proofs_per_hr": proofs_per_hr,
             "tokens_m": float(d["total_tokens_generated"]) / 1e6,
             "json_rate": 100.0 * float(d["json_parse_rate"]),
-            "horizon": "160-Tick Abl.",
+            "horizon": f"160t Ctrl · {hrs:.2f} h",
         }
 
     m1 = extract_512("1_dual_lora_lean")
@@ -553,7 +545,7 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
     ROWS = [
         (
             "Dual-LoRA Co-Evolution + Lean 4.36 Gate",
-            f"N = 256 × 512 Ticks  (Era 3/5 Prism Caverns  |  {m1['tokens_m']:.2f}M tok, {m1['json_rate']:.1f}% JSON)",
+            f"Campaign II (512 Ticks, 9.75 h)  |  Era 3/5 (t=501)  |  {m1['tokens_m']:.2f}M tok, {m1['json_rate']:.1f}% JSON",
             [1, 1, 1, 1, 1, 1],
             m1,
             "#085846",
@@ -561,7 +553,7 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
         ),
         (
             "Siloed 256 Personal LoRAs (No Shared Trunk)",
-            f"N = 256 × 512 Ticks  (Era 3/5, Diffuse $N_{{\\mathrm{{eff}}}}^W$={m5['neff']:.1f}, −32.6% Lean Proofs vs. Dual-LoRA)",
+            f"Campaign II (512 Ticks, 7.72 h)  |  Era 3/5 (t=296), Diffuse $N_{{\\mathrm{{eff}}}}^W$={m5['neff']:.1f}, −32.6% Proofs",
             [1, 1, 1, 0, 1, 0.5],
             m5,
             "#CA6F1E",
@@ -569,23 +561,23 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
         ),
         (
             "Frozen Gemma-4-E4B-it + 8K Stigmergic RAG",
-            f"N = 256 × 512 Ticks  (Stalled Era 2/5 for 502 Ticks, Flat ~10 Proofs/Round, {m3['json_rate']:.1f}% JSON)",
+            f"Campaign II (512 Ticks, 4.29 h)  |  Stalled Era 2/5 Over Ticks 10–512, {m3['json_rate']:.1f}% JSON",
             [1, 1, 1, 0, 0, 0],
             m3,
             "#88281F",
             False,
         ),
         (
-            "Dual-LoRA Without Lean 4 Kernel Gate (Control)",
-            "N = 256 × 160-Tick Ablation  (0 Verified Proofs, Unverified Trunk Drift, Stalled Era 1/5)",
+            "Dual-LoRA Without Lean 4 Gate (160t Control)",
+            "Campaign I (160 Ticks, 0.64 h)  |  Verification Disabled (0 Certified), Unverified Trunk, Era 1/5",
             [1, 0, 0.5, 1, 1, 0],
             m2,
             "#2471A3",
             False,
         ),
         (
-            "Unified Shared SVD Trunk Only (Control)",
-            "N = 256 × 160-Tick Ablation  (Zero Individual Weight Speciation $N_{\\mathrm{eff}}^W$=0, Stalled Era 1/5)",
+            "Unified Shared SVD Trunk Only (160t Control)",
+            "Campaign I (160 Ticks, 0.33 h)  |  Zero Personal Weight Diversity ($N_{\\mathrm{eff}}^W$=0), Era 1/5",
             [1, 1, 0.5, 1, 0, 0],
             m4,
             "#5D6D7E",
@@ -599,13 +591,15 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
         yv = float(n_rows - 1 - idx) * 1.12
         if idx == 0:
             yv += 0.38
+        if idx <= 2:
+            yv += 0.38  # cleanly separate 512-tick Campaign II (top 3) from 160-tick Campaign I controls (bottom 2)
         y_coords.append(yv)
     y_coords = np.array(y_coords, dtype=np.float64)
 
-    fig = plt.figure(figsize=(18.8, 7.0), dpi=240)
+    fig = plt.figure(figsize=(18.8, 7.2), dpi=240)
     gs = fig.add_gridspec(
         1, 4,
-        width_ratios=[1.48, 1.14, 1.24, 1.08],
+        width_ratios=[1.48, 1.14, 1.24, 1.10],
         wspace=0.14,
         left=0.312, right=0.982, top=0.790, bottom=0.125,
     )
@@ -617,6 +611,7 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
 
     y_min, y_max = -0.68, y_coords[0] + 0.84
     div_winner_y = 0.5 * (y_coords[0] + y_coords[1])
+    div_horizon_y = 0.5 * (y_coords[2] + y_coords[3])
 
     for ax_any in (ax_chk, ax_rd, ax_sp, ax_sc):
         ax_any.set_ylim(y_min, y_max)
@@ -625,6 +620,7 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
             if r_i >= 1 and r_i % 2 == 1:
                 ax_any.axhspan(yc - 0.45, yc + 0.45, color="#F6F8F9", zorder=0)
         ax_any.axhline(div_winner_y, color="#117A65", ls="--", lw=1.25, alpha=0.82, zorder=2)
+        ax_any.axhline(div_horizon_y, color="#7F8C8D", ls=":", lw=1.15, alpha=0.85, zorder=2)
 
     # --- Panel a: Mechanism Matrix + Rank Badges ---
     n_f = len(FEAT_COLS)
@@ -677,13 +673,18 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
 
     ax_chk.text(
         -6.55, y_coords[0] + 0.60,
-        "DUAL-ORACLE CO-EVOLUTION — 1,947 Certified Lean 4.36 Proofs (4.61× Frozen RAG, +48.4% vs. Personal-Only; N = 256)",
-        fontsize=8.35, fontweight="bold", color="#085846", clip_on=False,
+        "DUAL-ORACLE CO-EVOLUTION — 1,947 Certified Proofs (199.6/h; 4.61× Total / 2.03× Hourly vs. Frozen RAG; N = 256)",
+        fontsize=8.25, fontweight="bold", color="#085846", clip_on=False,
     )
     ax_chk.text(
         -6.55, div_winner_y - 0.25,
-        "Controlled Architecture & Formal-Safety Ablations on DGX Spark #2 (3.88M Total Gemma-4-E4B-it Tokens Across 2 Campaigns)",
-        fontsize=7.95, fontweight="bold", color="#34495E", clip_on=False,
+        "Campaign II Zero-Spoiler 512-Tick Baselines (#2–#3) & Campaign I 160-Tick Architectural Controls (#4–#5; 37,376 Total Decisions)",
+        fontsize=7.85, fontweight="bold", color="#34495E", clip_on=False,
+    )
+    ax_chk.text(
+        -6.55, div_horizon_y - 0.14,
+        "Preliminary 160-Tick Architectural Controls (Campaign I — Distinct Horizon From 512-Tick Campaign II Above):",
+        fontsize=7.35, fontweight="bold", color="#5D6D7E", clip_on=False,
     )
 
     ax_chk.set_yticks([])
@@ -776,44 +777,53 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
     ax_sp.set_xlabel("Certified Lean 4.36.0 Proofs (↑ longer = better)", fontsize=8.5, fontweight="bold")
     ax_sp.legend(
         [h_lean_bar, h_neff_mk],
-        ["Bar: Machine-Checked Lean 4.36 Proofs", "Diamond: Independent LoRA Modes $N_{\\mathrm{eff}}^W$ (×20)"],
+        ["Bar: Machine-Checked Lean 4.36 Proofs", "Diamond: Bilinear Weight Modes $N_{\\mathrm{eff}}^W$ (×20)"],
         loc="lower left", bbox_to_anchor=(0.01, 1.012), ncol=1, fontsize=7.25, frameon=False,
         handlelength=1.35, labelspacing=0.22,
     )
 
-    # --- Panel d: Overall Discovery Regime Score [0 -> 100] ---
+    # --- Panel d: Wall-Clock Formal Productivity (Certified Proofs per GPU-Hour) ---
     for r_i, (_, _, _, m, col, is_win) in enumerate(ROWS):
         yc = y_coords[r_i]
-        sc_v = m["score"]
-        ax_sc.barh([yc], [sc_v], height=0.60, color=col, alpha=0.92 if is_win else 0.84, edgecolor="white", lw=0.9, zorder=3)
-        x_lbl = sc_v + 1.8
+        pph_v = m["proofs_per_hr"]
+        ax_sc.barh([yc], [pph_v], height=0.60, color=col, alpha=0.92 if is_win else 0.84, edgecolor="white", lw=0.9, zorder=3)
+        x_lbl = pph_v + 4.5
+        if r_i == 0:
+            top_lbl = f"{pph_v:.1f} / h  (2.03× RAG)"
+        elif r_i == 1:
+            top_lbl = f"{pph_v:.1f} / h  (1.73× RAG)"
+        elif r_i == 2:
+            top_lbl = f"{pph_v:.1f} / h  (1.00× RAG)"
+        else:
+            top_lbl = f"{pph_v:.1f} / h"
         ax_sc.text(
-            x_lbl, yc + 0.16, f"{sc_v:.1f}",
-            va="center", ha="left", fontsize=8.4 if is_win else 7.95,
+            x_lbl, yc + 0.16, top_lbl,
+            va="center", ha="left", fontsize=8.05 if is_win else 7.65,
             fontweight="bold", color=col,
         )
         era_str = f"Era {m['era']}/5 ({m['horizon']})"
         ax_sc.text(
             x_lbl, yc - 0.16, era_str,
-            va="center", ha="left", fontsize=6.95,
+            va="center", ha="left", fontsize=6.9,
             fontweight="bold" if is_win else "normal",
             color=col, alpha=0.92,
         )
 
-    ax_sc.set_xlim(0.0, 134.0)
-    ax_sc.set_xticks([0, 25, 50, 75, 100])
+    ax_sc.axvline(m3["proofs_per_hr"], color="#88281F", ls=":", lw=1.0, alpha=0.65, zorder=2)
+    ax_sc.set_xlim(0.0, 342.0)
+    ax_sc.set_xticks([0, 50, 100, 150, 200])
     ax_sc.set_yticks([])
     ax_sc.spines["top"].set_visible(False)
     ax_sc.spines["right"].set_visible(False)
     ax_sc.spines["left"].set_color("#BDC3C7")
     ax_sc.grid(True, axis="x", alpha=0.25, ls="--")
-    ax_sc.set_xlabel("Overall Discovery Score [0–100] (↑)", fontsize=8.5, fontweight="bold")
+    ax_sc.set_xlabel("Certified Proofs per GPU-Hour [/h] (↑)", fontsize=8.4, fontweight="bold")
 
     y_hdr = 0.915
     fig.text(0.312, y_hdr, "a  Principia Mechanisms", fontsize=10.7, fontweight="bold", color="#1C2833")
     fig.text(0.518, y_hdr, "b  Autocatalytic Yield ($R_d$, ↑)", fontsize=10.7, fontweight="bold", color="#1C2833")
     fig.text(0.678, y_hdr, "c  Certified Proofs & Modes (↑)", fontsize=10.7, fontweight="bold", color="#1C2833")
-    fig.text(0.852, y_hdr, "d  Discovery Score (↑)", fontsize=10.7, fontweight="bold", color="#1C2833")
+    fig.text(0.848, y_hdr, "d  Proofs / GPU-Hour (↑)", fontsize=10.7, fontweight="bold", color="#1C2833")
 
     h_k1 = plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#0E6E58", markersize=9.5, label="Enabled")
     h_k2 = plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#D4AC0D", markersize=9.5, label="Partial (diffuse / guided)")
@@ -833,11 +843,11 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
 # ==============================================================================
 
 def draw_cavern_relay_formalgen_panel(ax) -> None:
-    """Renders Lyra-065 / Noether-117's zero-spoiler 3-domain Phase-Cooled Laser Relay string diagram + Lean 4.36 gate."""
+    """Renders Lyra-065 / Noether-117's zero-spoiler Bragg-collimated optical relay string diagram + Lean 4.36 integer surrogate gate."""
     ax.set_xlim(0.0, 1.0)
     ax.set_ylim(0.0, 1.0)
     ax.axis("off")
-    ax.set_title("e  Emergent 3-Domain Phase-Cooled Relay & Lean 4.36 Certificate", loc="left", fontsize=10.4, fontweight="bold", pad=6)
+    ax.set_title("e  Zero-Spoiler Optical Relay & Integer Surrogate Lean 4.36 Gate", loc="left", fontsize=10.4, fontweight="bold", pad=6)
 
     # Top card: FormalGen 4-map String Diagram (`comp_cavern_t501_p64`, Lyra-065, Tick 501)
     ax.add_patch(FancyBboxPatch(
@@ -872,7 +882,7 @@ def draw_cavern_relay_formalgen_panel(ax) -> None:
         fc="#E8F6F3", ec="#117A65", lw=1.3, zorder=3,
     ))
     ax.text(0.3725, 0.865, "Kept: EndothermicSaltTranspire", ha="center", va="center", fontsize=7.3, fontweight="bold", color="#085846", zorder=4)
-    ax.text(0.3725, 0.818, "Lyra-049 (Rift) · 1.12x + 220 W (endo=1.0)\nPhase-cools cavity below N>13 blowout!", ha="center", va="center", fontsize=6.35, color="#1C2833", zorder=4)
+    ax.text(0.3725, 0.818, "Lyra-049 (Rift) · 1.12x + 220 W\nScales [470, 1520] wire into [50, 5000] codomain", ha="center", va="center", fontsize=6.25, color="#1C2833", zorder=4)
 
     # Bottom branch step 1 (Gold Adapter): SpectralAdapter(490 nm)
     ax.add_patch(FancyBboxPatch(
@@ -908,7 +918,7 @@ def draw_cavern_relay_formalgen_panel(ax) -> None:
         fc="#E8F8F5", ec="#085846", lw=1.35, zorder=3,
     ))
     ax.text(0.911, 0.775, "CollimatedBeam", ha="center", va="center", fontsize=7.15, fontweight="bold", color="#085846", zorder=4)
-    ax.text(0.911, 0.725, "[50, 5000] W/m²\nPDE: 940.6 W/m²", ha="center", va="center", fontsize=6.35, color="#1C2833", zorder=4)
+    ax.text(0.911, 0.725, "[50, 5000] W/m²\nSim: 940.6 W/m²", ha="center", va="center", fontsize=6.35, color="#1C2833", zorder=4)
 
     wires = [
         ((0.172, 0.770), (0.217, 0.842), "#5D6D7E", 0.12),
@@ -975,8 +985,8 @@ def draw_cavern_relay_formalgen_panel(ax) -> None:
     ))
     ax.text(
         0.50, 0.043,
-        "1,947 / 7,666 Lean 4.36 proofs certified  |  940.56 W/m² (R²_prior = 0.11)  |  Era 3 -> 4 unlocked",
-        ha="center", va="center", fontsize=7.55, fontfamily="monospace", fontweight="bold", color="#085846", zorder=3,
+        "1,947 / 7,666 integer proofs certified  |  940.56 W/m² (18.3% match)  |  Era 3 -> 4 unlocked",
+        ha="center", va="center", fontsize=7.45, fontfamily="monospace", fontweight="bold", color="#085846", zorder=3,
     )
 
 
@@ -1025,15 +1035,22 @@ def render_fig2_deep512_dynamics(arms_512: dict[str, dict]) -> Path:
     )
     ax_a.annotate(
         "t=162: Galileo-032\nBragg=14 Blowout Probe",
-        xy=(162, 435), xytext=(155, 1040),
-        fontsize=6.85, fontweight="bold", color="#88281F",
-        bbox=dict(boxstyle="round,pad=0.16", fc="white", ec="#E6B0AA", alpha=0.93),
+        xy=(162, 435), xytext=(125, 1130),
+        fontsize=6.8, fontweight="bold", color="#88281F",
+        bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="#E6B0AA", alpha=0.93),
         arrowprops=dict(arrowstyle="->", color="#88281F", lw=0.9), zorder=7,
     )
     ax_a.annotate(
-        "t=501: Lyra-065\nEra-3 Relay (4.61× RAG)",
-        xy=(501, 1912), xytext=(275, 1740),
-        fontsize=7.0, fontweight="bold", color="#085846",
+        "t=296: Noether-117\nPersonal-Only Era-3",
+        xy=(296, 730), xytext=(300, 340),
+        fontsize=6.75, fontweight="bold", color="#CA6F1E",
+        bbox=dict(boxstyle="round,pad=0.15", fc="#FEF9E7", ec="#F5B041", alpha=0.95),
+        arrowprops=dict(arrowstyle="->", color="#CA6F1E", lw=0.95), zorder=7,
+    )
+    ax_a.annotate(
+        "t=501: Lyra-065\nDual-LoRA Era-3 (+48.4% Proofs)",
+        xy=(501, 1912), xytext=(228, 1740),
+        fontsize=6.9, fontweight="bold", color="#085846",
         bbox=dict(boxstyle="round,pad=0.16", fc="#E8F8F5", ec="#76D7C4", alpha=0.95),
         arrowprops=dict(arrowstyle="->", color="#085846", lw=1.0), zorder=7,
     )
@@ -1109,11 +1126,11 @@ def render_fig2_deep512_dynamics(arms_512: dict[str, dict]) -> Path:
     ax_c.spines["right"].set_visible(False)
     ax_c.grid(True, alpha=0.22, ls="--")
     ax_c.set_xlabel("Principia Discovery Tick $t$  (Convocation Every 32 Ticks)", fontsize=8.5)
-    ax_c.set_ylabel("Independent LoRA Modes $N_{\\mathrm{eff}}^W(t)$", fontsize=8.7)
+    ax_c.set_ylabel("Bilinear Weight Modes $N_{\\mathrm{eff}}^W(t)$ [/256]", fontsize=8.7)
     ax_c.legend(loc="lower right", fontsize=6.75, frameon=True, facecolor="white", framealpha=0.94, edgecolor="#D5D8DC")
     ax_c.set_title("c  Explore $\\to$ Consolidate Neural Phase Transition", loc="left", fontsize=10.2, fontweight="bold", pad=6)
 
-    # --- Panel d: Exact 2D Helmholtz Optical Cavity PDE & Phase-Cooled Blowout Avoidance ---
+    # --- Panel d: 49-Band Dispersive Spectral Cavity Model & Stability Boundary (N_pairs <= 13) ---
     ax_d = fig.add_subplot(gs_bot[0, 0])
     wavelengths_nm = np.linspace(410.0, 650.0, 49)
     alpha_mist = 0.22 - 0.195 * np.exp(-((wavelengths_nm - 490.0) / 18.0) ** 2)
@@ -1141,11 +1158,11 @@ def render_fig2_deep512_dynamics(arms_512: dict[str, dict]) -> Path:
 
     mask_safe = n_pairs_grid <= 13.0
     mask_ood = n_pairs_grid >= 13.0
-    ax_d.plot(n_pairs_grid[mask_safe], irr_coupled[mask_safe], color="#085846", lw=2.5, label="Phase-Cooled Bragg×Biolum Cavity (endo = 1.0)", zorder=5)
-    ax_d.plot(n_pairs_grid[mask_ood], irr_coupled[mask_ood], color="#88281F", lw=2.2, ls="--", label="Uncooled Cavity Blowout (N > 13, endo = 0)", zorder=4)
-    ax_d.axhline(irr_spore_only, color="#7D3C98", lw=1.6, ls="-.", label=f"Uncoupled Spore Prior ({irr_spore_only:.1f} W/m², $R^2_{{\\mathrm{{prior}}}}=0.11$)", zorder=3)
+    ax_d.plot(n_pairs_grid[mask_safe], irr_coupled[mask_safe], color="#085846", lw=2.5, label="Coupled Bragg×Biolum Spectral Cavity ($N_{\\mathrm{pairs}} \\leq 13$ Safe)", zorder=5)
+    ax_d.plot(n_pairs_grid[mask_ood], irr_coupled[mask_ood], color="#88281F", lw=2.2, ls="--", label="Uncooled Instability Region ($N_{\\mathrm{pairs}} > 13, \\mathrm{endo} = 0$)", zorder=4)
+    ax_d.axhline(irr_spore_only, color="#7D3C98", lw=1.6, ls="-.", label=f"Uncoupled Spore Baseline ({irr_spore_only:.1f} W/m², $R^2_{{\\mathrm{{prior}}}}=0.11$)", zorder=3)
 
-    # Plot Galileo-032 blowout (N=14) and Lyra-065 / Noether-117 safe optimum (N=13, 940.56 W/m²)
+    # Plot Galileo-032 blowout (N=14) and Lyra-065 / Noether-117 safe boundary design (N=13, 940.56 W/m²)
     irr_13 = float(np.interp(13.0, n_pairs_grid, irr_coupled))
     irr_14 = float(np.interp(14.0, n_pairs_grid, irr_coupled))
     ax_d.scatter([13.0], [irr_13], s=85, marker="D", color="#F4D03F", edgecolors="#085846", lw=1.4, zorder=7)
@@ -1153,9 +1170,9 @@ def render_fig2_deep512_dynamics(arms_512: dict[str, dict]) -> Path:
 
     ax_d.text(2.35, 542.0, "Prism Caverns Target Threshold (520 W/m²)", fontsize=7.1, fontweight="bold", color="#88281F")
     ax_d.annotate(
-        "Lyra-065 (t=501) & Noether-117 (t=296)\nEndoSalt × BiolumSpore (N = 13, endo = 1)\n940.56 W/m² ($U_\\perp$, 0 Blowout!)",
-        xy=(13.0, irr_13), xytext=(3.1, 860.0),
-        fontsize=7.2, fontweight="bold", color="#085846",
+        "Lyra-065 (t=501) & Noether-117 (t=296)\n$N_{\\mathrm{pairs}} = 13 \\leq 13$ + [50, 5000] Codomain Match\n940.56 W/m² (18.3% Model Match, 0 Blowout)",
+        xy=(13.0, irr_13), xytext=(2.85, 855.0),
+        fontsize=7.05, fontweight="bold", color="#085846",
         bbox=dict(boxstyle="round,pad=0.20", fc="#E8F8F5", ec="#76D7C4", alpha=0.95),
         arrowprops=dict(arrowstyle="->", color="#085846", lw=1.1, shrinkB=5), zorder=8,
     )
@@ -1172,10 +1189,10 @@ def render_fig2_deep512_dynamics(arms_512: dict[str, dict]) -> Path:
     ax_d.spines["top"].set_visible(False)
     ax_d.spines["right"].set_visible(False)
     ax_d.grid(True, alpha=0.22, ls="--")
-    ax_d.set_xlabel("Bragg Mirror Stack Pairs $N_{\\mathrm{pairs}}$  (24 m Dispersive 490 nm Helmholtz PDE)", fontsize=8.5)
-    ax_d.set_ylabel("Delivered 24 m Mist Irradiance $I_{\\mathrm{PDE}}$ [W/m²]", fontsize=8.7)
-    ax_d.legend(loc="lower right", fontsize=6.9, frameon=True, facecolor="white", framealpha=0.94, edgecolor="#D5D8DC")
-    ax_d.set_title("d  Optical Blowout Cliff vs. Emergent Phase-Cooled Relay", loc="left", fontsize=10.4, fontweight="bold", pad=6)
+    ax_d.set_xlabel("Bragg Mirror Stack Pairs $N_{\\mathrm{pairs}}$  (24 m 490 nm Spectral Attenuation Model)", fontsize=8.45)
+    ax_d.set_ylabel("Delivered 24 m Mist Irradiance $I_{\\mathrm{cav}}$ [W/m²]", fontsize=8.7)
+    ax_d.legend(loc="lower right", fontsize=6.75, frameon=True, facecolor="white", framealpha=0.94, edgecolor="#D5D8DC")
+    ax_d.set_title("d  Dispersive Spectral Cavity Model & Stability Limit ($N_{\\mathrm{pairs}} \\leq 13$)", loc="left", fontsize=10.3, fontweight="bold", pad=6)
 
     # --- Panel e: Lyra-065 Zero-Spoiler FormalGen String Diagram + Lean 4.36 Certificate ---
     ax_e = fig.add_subplot(gs_bot[0, 1])
@@ -1340,6 +1357,15 @@ def render_fig3_multiplex_and_dynamics(arms_160: dict[str, dict], geom_160: dict
         ax_b, soc_froz, "b",
         "Frozen Gemma-4 + RAG Control (N = 256)  [D=256, A=0, C=0 | L=5]",
     )
+    ax_b.text(
+        0.34, -0.30,
+        "Unoccupied Specialist Quadrants (0 / 256 Agents)\n"
+        "Static Weights ($\\Delta W = 0$) Collapse Into a 100% DELV\n"
+        "Monoculture With Zero Cross-Guild Provenance Flux",
+        ha="center", va="center", fontsize=7.65, fontweight="bold", color="#5D6D7E",
+        bbox=dict(boxstyle="round,pad=0.32", fc="#F8F9F9", ec="#ABB2B9", ls="--", lw=1.15, alpha=0.94),
+        zorder=8,
+    )
 
     ax_c = fig.add_subplot(gs_bot[0, 0])
     tl_1 = arms_160["1_dual_lora_lean"]["timeline"]
@@ -1366,8 +1392,8 @@ def render_fig3_multiplex_and_dynamics(arms_160: dict[str, dict], geom_160: dict
     ax_c.set_ylim(-2.0, 65.0)
     ax_c.spines["top"].set_visible(False)
     ax_c.spines["right"].set_visible(False)
-    ax_c.set_xlabel("Principia Discovery Tick $t$  (5-Arm Controlled Ablation)", fontsize=8.6)
-    ax_c.set_ylabel("Independent LoRA Modes $N_{\\mathrm{eff}}^W(t)$", fontsize=8.8)
+    ax_c.set_xlabel("Principia Discovery Tick $t$  (5-Arm Preliminary Ablation)", fontsize=8.6)
+    ax_c.set_ylabel("Bilinear Weight Modes $N_{\\mathrm{eff}}^W(t)$ [/256]", fontsize=8.8)
     ax_c.legend(
         loc="upper left", bbox_to_anchor=(0.01, 0.80), fontsize=7.1,
         frameon=True, facecolor="white", framealpha=0.94, edgecolor="#D5D8DC",
@@ -1437,22 +1463,23 @@ def render_fig3_multiplex_and_dynamics(arms_160: dict[str, dict], geom_160: dict
     mid_idx = 32
     ax_e.scatter([x_m[mid_idx]], [B_orion[mid_idx]], s=56, marker="D", color="#F4D03F", edgecolors="#1C2833", lw=1.1, zorder=6)
     ax_e.annotate(
-        "Orion-151 (30° Laminate + EndoSalt)\nLean SHA dcddb1eb | $w_{\\mathrm{mid}}=0.17$ m",
-        xy=(x_m[mid_idx], B_orion[mid_idx]), xytext=(2.8, 4920.0),
-        fontsize=7.05, fontweight="bold", color="#085846",
-        bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="#A3E4D7", alpha=0.94),
+        "Orion-151 (30° + EndoSalt): 3,287 kN·m² [PASS]\n"
+        "Counterfactuals: −Endo 778 [1,007 K Boom] · $\\theta$=0° 2,378 [Fail] · −Grad 1,287",
+        xy=(x_m[mid_idx], B_orion[mid_idx]), xytext=(0.75, 4880.0),
+        fontsize=6.65, fontweight="bold", color="#085846",
+        bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="#A3E4D7", alpha=0.95),
         arrowprops=dict(arrowstyle="->", color="#085846", lw=1.0, shrinkB=4),
         zorder=7,
     )
 
     ax_e.set_xlim(0.0, 18.0)
-    ax_e.set_ylim(0.0, 5750.0)
+    ax_e.set_ylim(0.0, 5850.0)
     ax_e.spines["top"].set_visible(False)
     ax_e.spines["right"].set_visible(False)
-    ax_e.set_xlabel("Magma Rift Span Coordinate $x$ [m]  (64-Node Coupled PDE)", fontsize=8.5)
+    ax_e.set_xlabel("Magma Rift Span Coordinate $x$ [m]  (64-Node Enthalpy + Beam Model)", fontsize=8.45)
     ax_e.set_ylabel("Flexural Rigidity $B(x, T(x))$ [kN·m²]", fontsize=8.8)
     ax_e.legend(loc="lower right", fontsize=6.65, frameon=True, facecolor="white", framealpha=0.94, edgecolor="#D5D8DC")
-    ax_e.set_title("e  2D Thermo-Elastic PDE Verification ($U_\\perp$ Viaducts)", loc="left", fontsize=10.0, fontweight="bold", pad=6)
+    ax_e.set_title("e  Thermo-Elastic Beam Model & Counterfactual Removal", loc="left", fontsize=9.9, fontweight="bold", pad=6)
 
     out_png = FIG_DIR / "Fig_Principia_Multiplex_Network_and_Dynamics.png"
     out_pdf = FIG_DIR / "Fig_Principia_Multiplex_Network_and_Dynamics.pdf"
@@ -1685,15 +1712,15 @@ def draw_principia_circular_phylogram(ax, soc: dict) -> None:
     ax.set_xlim(-1.42, 1.68)
     ax.set_ylim(-1.39, 1.37)
     ax.axis("off")
-    ax.set_title("a  256-Player Gemma-4 LoRA Phylogeny (After 512 Ticks)", loc="left", fontsize=11.4, fontweight="bold", pad=6)
+    ax.set_title("a  256-Player Gemma-4 Weight-Similarity Dendrogram (512 Ticks)", loc="left", fontsize=11.1, fontweight="bold", pad=6)
 
 
 def draw_rift_formalgen_and_lean_panel(ax) -> None:
-    """Renders Era-2 Endo-Cooled Viaduct (`Orion-151` / `Nova-010`) FormalGen String Diagram + Lean 4.36 Gate."""
+    """Renders Era-2 Endo-Cooled Viaduct (`Orion-151` / `Nova-010`) FormalGen String Diagram + Lean 4.36 Integer Surrogate Gate."""
     ax.set_xlim(0.0, 1.0)
     ax.set_ylim(0.0, 1.0)
     ax.axis("off")
-    ax.set_title("b  Era-2 Viaduct FormalGen Crossover & Lean 4.36 Safety Shield", loc="left", fontsize=11.2, fontweight="bold", pad=6)
+    ax.set_title("b  Era-2 Viaduct FormalGen Crossover & Integer Surrogate Gate", loc="left", fontsize=11.1, fontweight="bold", pad=6)
 
     ax.add_patch(FancyBboxPatch(
         (0.01, 0.545), 0.98, 0.435,
@@ -1741,7 +1768,7 @@ def draw_rift_formalgen_and_lean_panel(ax) -> None:
         fc="#FCF3CF", ec="#D68910", lw=1.45, zorder=3,
     ))
     ax.text(0.6775, 0.785, "Join: EndoLaminate", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#7E5109", zorder=4)
-    ax.text(0.6775, 0.734, "$1.5\\,B_0 + 2.0\\,Q_{\\mathrm{sink}}$ (θ=30°)\nLean: 1*p.1 + 2*p.2", ha="center", va="center", fontsize=6.55, color="#1C2833", zorder=4)
+    ax.text(0.6775, 0.734, "Real: $1.5\\,B_0 + 2.0\\,Q_s$ (θ=30°)\nInt Surrogate: 1*p.1 + 2*p.2", ha="center", va="center", fontsize=6.4, color="#1C2833", zorder=4)
 
     ax.add_patch(FancyBboxPatch(
         (0.835, 0.705), 0.140, 0.115,
@@ -1899,46 +1926,33 @@ def render_fig4_phylogeny_and_formalgen(
     ax_d.legend(loc="upper right", fontsize=6.7, frameon=True, facecolor="white", framealpha=0.94, edgecolor="#D5D8DC")
     ax_d.set_title("d  Player Covariance & Rank-8 QR-SVD Trunk Spectrum", loc="left", fontsize=10.2, fontweight="bold", pad=6)
 
-    # --- Panel e: Two-Factor Co-Evolution Law Across All 146 Real Checkpoints (Campaigns I + II) ---
+    # --- Panel e: Strictly Non-Circular Lagged Neural-to-Formal Scaling Across Campaign II (90 Transitions) ---
     ax_e = fig.add_subplot(gs_bot[0, 2])
-    series_specs = [
-        (arms_512["1_dual_lora_lean"],      "Dual-LoRA + Lean (512t)", "#085846", "o", True,  True),
-        (arms_512["5_personal_loras_only"], "Personal-Only (512t)",    "#CA6F1E", "^", True,  False),
-        (arms_512["3_frozen_rag"],          "Frozen RAG (512t)",       "#88281F", "D", True,  False),
-        (arms_160["1_dual_lora_lean"],      "Dual-LoRA + Lean (160t)", "#117A65", "p", False, True),
-        (arms_160["2_dual_lora_no_lean"],   "Dual-LoRA w/o Lean",      "#2471A3", "s", False, False),
-        (arms_160["4_shared_lora_only"],    "Shared Trunk Only",       "#5D6D7E", "v", False, True),
-        (arms_160["5_personal_loras_only"], "Personal-Only (160t)",    "#E67E22", "<", False, False),
-        (arms_160["3_frozen_rag"],          "Frozen RAG (160t)",       "#C0392B", ">", False, False),
+    lagged_specs = [
+        (arms_512["1_dual_lora_lean"],      "Dual-LoRA + Lean (r=2..31 -> 3..32)", "#085846", "o"),
+        (arms_512["5_personal_loras_only"], "Personal-Only (r=2..31 -> 3..32)",    "#CA6F1E", "^"),
+        (arms_512["3_frozen_rag"],          "Frozen RAG (r=2..31 -> 3..32)",       "#88281F", "D"),
     ]
     all_x, all_y = [], []
-    for arm_d, lbl, col, mk, is_512, has_verified_trunk in series_specs:
+    for arm_d, lbl, col, mk in lagged_specs:
         tl = arm_d["timeline"]
+        lp_cum = np.array([0] + [int(s["total_lean_passes"]) for s in tl], dtype=np.float64)
+        lc_cum = np.array([0] + [int(s["total_lean_checks"]) for s in tl], dtype=np.float64)
+        round_rates = 100.0 * np.diff(lp_cum) / np.maximum(1.0, np.diff(lc_cum))
         xs, ys = [], []
-        for s in tl:
-            lp = s["lora_phylogeny"]
-            tr_f = float(lp["trunk_frob"])
-            mp_f = float(lp["mean_player_frob"])
-            if has_verified_trunk and tr_f > 0:
-                c_trunk = 0.52 + 0.48 * math.tanh(tr_f / 0.16)
-            elif tr_f > 0:  # unverified trunk (no-lean)
-                c_trunk = 0.24 * math.tanh(tr_f / 0.16)
-            else:
-                c_trunk = 0.50
-            m_pers = math.tanh(mp_f / 0.085)
-            two_fac = c_trunk * m_pers
-            # Joint Formal-Empirical Discovery Index: combines R_d, Lean proof density, and weight speciation
-            lean_norm = min(1.0, float(s["total_lean_passes"]) / 1950.0) if is_512 else min(1.0, float(s["total_lean_passes"]) / 35.0) * 0.35
-            y_disc = (
-                0.42 * float(s["discovery_reproduction_Rd"])
-                + 0.33 * lean_norm
-                + 0.25 * min(1.0, float(lp["n_eff_weights"]) / 80.0)
-            )
-            xs.append(two_fac)
-            ys.append(y_disc)
-            all_x.append(two_fac)
-            all_y.append(y_disc)
-        ax_e.scatter(xs, ys, s=36 if is_512 else 30, color=col, marker=mk, edgecolors="white", linewidths=0.45, alpha=0.90, label=lbl, zorder=4)
+        # All 30 post-seed round transitions per trajectory: weight state at end of Round r (idx=1..30)
+        # predicts external Lean 4.36 verification rate in Round r+1 (idx+1=2..31)
+        for idx in range(1, len(tl) - 1):
+            phy = tl[idx]["lora_phylogeny"]
+            tr_f = float(phy["trunk_frob"])
+            mp_f = float(phy["mean_player_frob"])
+            phi_w = (1.0 + 2.5 * tr_f) * math.tanh(mp_f / 0.09)
+            next_rate = float(round_rates[idx + 1])
+            xs.append(phi_w)
+            ys.append(next_rate)
+            all_x.append(phi_w)
+            all_y.append(next_rate)
+        ax_e.scatter(xs, ys, s=36, color=col, marker=mk, edgecolors="white", linewidths=0.45, alpha=0.90, label=lbl, zorder=4)
 
     all_x_arr = np.array(all_x)
     all_y_arr = np.array(all_y)
@@ -1947,24 +1961,25 @@ def render_fig4_phylogeny_and_formalgen(
     r2_fit = 1.0 - float(np.sum((all_y_arr - y_hat) ** 2)) / max(1e-12, float(np.sum((all_y_arr - np.mean(all_y_arr)) ** 2)))
     r_corr = float(np.corrcoef(all_x_arr, all_y_arr)[0, 1])
 
-    x_line = np.linspace(0.0, max(0.95, float(np.max(all_x_arr)) * 1.04), 100)
+    x_line = np.linspace(0.0, float(np.max(all_x_arr)) * 1.05, 100)
     ax_e.plot(x_line, slope * x_line + intercept, color="#1C2833", ls="--", lw=1.6, zorder=3)
     ax_e.text(
-        0.03, 0.87,
-        f"{len(all_x)} Real Checkpoints (Campaigns I + II)\n$R^2 = {r2_fit:.2f}$ ($r = {r_corr:.2f}$)",
-        fontsize=7.3, fontweight="bold", color="#085846",
+        0.04, 41.2,
+        f"{len(all_x)} Post-Seed Transitions (3 Trajectories)\nNon-Circular Lagged Fit: $R^2 = {r2_fit:.2f}$ ($r = {r_corr:.2f}$)",
+        fontsize=7.1, fontweight="bold", color="#085846",
         bbox=dict(boxstyle="round,pad=0.20", fc="#E8F8F5", ec="#76D7C4", alpha=0.95),
         zorder=6,
     )
 
-    ax_e.set_xlim(-0.03, 1.02)
-    ax_e.set_ylim(0.08, 1.02)
+    ax_e.set_xlim(-0.06, float(np.max(all_x_arr)) * 1.09)
+    ax_e.set_ylim(0.0, 49.0)
     ax_e.spines["top"].set_visible(False)
     ax_e.spines["right"].set_visible(False)
-    ax_e.set_xlabel("Two-Factor Index $\\mathcal{C}_{\\mathrm{trunk}}\\tanh(\\|\\Delta W_{\\mathrm{pers}}\\|_F / \\sigma_0)$", fontsize=8.5)
-    ax_e.set_ylabel("Formal-Empirical Discovery Index", fontsize=8.8)
-    ax_e.legend(loc="lower right", ncol=2, fontsize=5.95, frameon=True, facecolor="white", framealpha=0.94, edgecolor="#D5D8DC", columnspacing=0.5, handletextpad=0.25)
-    ax_e.set_title(f"e  Two-Factor Co-Evolution Law ({len(all_x)} Checkpoints)", loc="left", fontsize=10.2, fontweight="bold", pad=6)
+    ax_e.grid(True, alpha=0.22, ls="--")
+    ax_e.set_xlabel("Lagged Weight State $\\Phi_W(r) = (1 + 2.5\\|\\Delta W_{\\mathrm{tr}}\\|_F)\\tanh(\\|\\Delta W_{\\mathrm{pers}}\\|_F / \\sigma_0)$", fontsize=8.1)
+    ax_e.set_ylabel("Next-Round External Lean Pass Rate $p(r+1)$ [%]", fontsize=8.5)
+    ax_e.legend(loc="lower right", ncol=1, fontsize=6.45, frameon=True, facecolor="white", framealpha=0.94, edgecolor="#D5D8DC")
+    ax_e.set_title("e  Lagged Weight-to-Verification Scaling (Non-Circular)", loc="left", fontsize=10.0, fontweight="bold", pad=6)
 
     out_png = FIG_DIR / "Fig_Principia_LoRA_Phylogeny_and_FormalGen.png"
     out_pdf = FIG_DIR / "Fig_Principia_LoRA_Phylogeny_and_FormalGen.pdf"

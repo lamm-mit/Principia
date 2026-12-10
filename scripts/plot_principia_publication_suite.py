@@ -772,7 +772,7 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
     )
     ax_chk.text(
         -6.55, div_horizon_y - 0.14,
-        "Preliminary 160-Tick Architectural Controls (Campaign I — Distinct Horizon From 512-Tick Campaign II Above):",
+        "Campaign I Architectural Controls (160 Ticks, 2,560 Decisions/Arm):",
         fontsize=7.35, fontweight="bold", color="#5D6D7E", clip_on=False,
     )
 
@@ -1194,7 +1194,7 @@ def render_fig2_deep512_dynamics(arms_512: dict[str, dict]) -> Path:
     ax_c.axvline(496, color="#1F618D", ls=":", lw=1.1, alpha=0.90, zorder=2)
 
     ax_c.plot(ticks, neff_1, color="#085846", lw=2.35, marker="o", ms=3.5, markevery=2, label="Dual-LoRA $N_{\\mathrm{eff}}^W$ ($99.6 \\to 80.2 \\to 77.3$)", zorder=5)
-    ax_c.plot(ticks, neff_5, color="#CA6F1E", lw=1.95, ls="--", marker="^", ms=3.5, markevery=2, label="Personal-Only $N_{\\mathrm{eff}}^W$ (97.0, Diffuse)", zorder=4)
+    ax_c.plot(ticks, neff_5, color="#CA6F1E", lw=1.95, ls="--", marker="^", ms=3.5, markevery=2, label="Personal-Only $N_{\\mathrm{eff}}^W$ (97.0, Unconsolidated)", zorder=4)
     ax_c.plot(ticks, trunk_1 * 280.0, color="#1F618D", lw=1.75, ls="-.", label="Shared Trunk $\\|\\Delta W_{\\mathrm{tr}}\\|_F$ (0.165; 0.232 at t=512)", zorder=4)
     ax_c.plot(ticks, neff_3, color="#88281F", lw=1.6, ls=":", label="Frozen Gemma-4 + RAG (0.0)", zorder=3)
 

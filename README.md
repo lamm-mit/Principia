@@ -2,7 +2,9 @@
 
 **Through Formal Categorical String-Diagram Verification (`Lean 4`), Multiphysics Simulation, and `google/gemma-4-E4B-it` Dual-LoRA Weight Evolution**
 
-📄 **Manuscript:** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex))
+**Markus J. Buehler**  
+*Laboratory for Atomistic and Molecular Mechanics (LAMM), Massachusetts Institute of Technology (MIT)*  
+**Preprint:** [By Their Own Making: Shared Representations, Emergent Capabilities, and the Discovery Regime in Science](https://www.alphaxiv.org/abs/2611.shared-representations-scientific-discovery)
 
 <p align="center">
   <img src="assets/principia_world_overview.jpg" width="95%" alt="PRINCIPIA 5-Frontier Archipelago Overview"/>
@@ -20,8 +22,8 @@
 
 1. **Compositional Categorical Mechanisms (`FormalGen` String Diagrams):**
    - Every composite mechanism is authored online by applying **FormalGen** (`Marom & Buehler, 2026`) string-diagram operators—**`Addition`**, **`Substitution`**, and **`Crossover`**—over 6D SI-typed physical ports (`[m, kg, s, K, A, mol]`), tracking **green** (kept recipient), **pale-yellow** (spliced donor), and **gold** (newly synthesized) map provenance royalties.
-2. **Statement-Locked `Lean 4.36.0` Categorical Interface & Integer-Surrogate Gate (`lean/Principia`):**
-   - Every candidate string diagram compiles an immutable, SHA-256 statement-locked `Lean 4.36.0` file verifying **categorical port & 6D SI wire interface unification**, **nonempty operating witnesses**, **integer-surrogate codomain interval preservation** (`omega` + `decide_diagram`), and **strict kernel axiom hygiene** (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorryAx`) *before* invoking numerical simulation (while real-valued constitutive prediction accuracy is audited empirically by the simulator).
+2. **Statement-Locked `Lean 4.36.0` Categorical Interface & Integer-Surrogate Formal Verification (`lean/Principia`):**
+   - Every candidate string diagram compiles an immutable statement-locked `Lean 4.36.0` file verifying **categorical port & 6D SI wire interface unification**, **nonempty operating witnesses**, **integer-surrogate codomain interval preservation** (`omega` + `decide`), and **strict kernel axiom hygiene** (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorryAx`) *before* invoking numerical simulation (while real-valued constitutive prediction accuracy is validated numerically by the simulator).
 3. **Numerical Multiphysics Simulators & Counterfactual Mechanism Audits:**
    - Ground-truth frontier challenges evaluate a **64-node nonlinear enthalpy-conduction PDE + softening beam compliance model**, a **49-band dispersive 24 m spectral cavity-attenuation model**, a **350-step storm-impulse piezo-inductive RLC transient ODE**, and a **4-field cryo-Lorentz collider balance**, audited via counterfactual single-mechanism removal and uncoupled-baseline departure ($R^2_{\text{prior}} < 0.35$).
 4. **Online Bi-Orthogonal Three-Channel Dual-LoRA Co-Evolution (`Gemma4DualLoRALinear`):**
@@ -96,8 +98,22 @@ python3 -m principia.cli real-gemma \
   --out results/real_v046_512_n256
 ```
 
-### 3. Regenerate Publication Figures & Compile Manuscript
-```bash
-python3 scripts/plot_principia_publication_suite.py
-cd paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+---
+
+## Citation
+
+If you find this repository or study useful in your research, please cite:
+
+```bibtex
+@misc{2611.shared-representations-scientific-discovery,
+      title={By Their Own Making: Shared Representations, Emergent Capabilities, and the Discovery Regime in Science},
+      author={Markus J. Buehler},
+      year={2026},
+      publisher={alphaXiv},
+      url={https://www.alphaxiv.org/abs/2611.shared-representations-scientific-discovery},
+}
 ```
+
+## License
+
+Licensed under the Apache License, Version 2.0 (`Apache-2.0`). Copyright 2026 Markus J. Buehler, Laboratory for Atomistic and Molecular Mechanics (LAMM), Massachusetts Institute of Technology (MIT). See [`LICENSE`](LICENSE) for the full text.

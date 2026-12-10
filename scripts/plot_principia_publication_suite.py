@@ -1748,7 +1748,7 @@ def draw_principia_circular_phylogram(ax, soc: dict) -> None:
         chosen_lbls: list[int] = []
         for aid in ranked_hubs:
             dg_a = leaf_pos_deg[aid]
-            if dg_a < 26.0 or dg_a > 334.0:
+            if dg_a < 26.0 or dg_a > 334.0 or (275.0 <= dg_a <= 334.0):
                 continue
             if all(abs(dg_a - leaf_pos_deg[prev]) >= 22.0 for prev in chosen_lbls):
                 chosen_lbls.append(aid)

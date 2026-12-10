@@ -1072,12 +1072,12 @@ def draw_cavern_relay_formalgen_panel(ax) -> None:
 
     code_lines = [
         (" 1", "import Principia   open Principia   -- verbatim kernel-verified statements:", "#085846"),
-        (" 2", "def Map_bragg_collimator_asm_643b6d0d :", "#085846"),
+        (" 2", "def Map_bragg_collimator_join :", "#085846"),
         (" 3", "    PhysMap (PhysMap.prodObj Obj_endo_cool_W Obj_raw_irrad_Wm2) Obj_laser_irrad_Wm2 where", "#085846"),
         (" 4", "  fn := fun p => 1 * p.1 + 1 * p.2   -- Noether-117 (f_R=x+y) & Lyra-065 (f_R=x+0y)", "#1C2833"),
         (" 5", "  preserves := by intro p hp; simp [PhysMap.prodObj, ...] at *; try omega", "#1F618D"),
         (" 6", "def composedMechanism : PhysMap Obj_temp_K Obj_laser_irrad_Wm2 :=", "#085846"),
-        (" 7", "  PhysMap.addition wire_0_w0 wire_2_xdon_0_w0 Map_bragg_collimator_asm_643b6d0d", "#1C2833"),
+        (" 7", "  PhysMap.addition wire_0_w0 wire_2_xdon_0_w0 Map_bragg_collimator_join", "#1C2833"),
         (" 8", "theorem behavioral_response_claim : composedMechanism.fn 1150 >= 520 := by decide", "#117A65"),
     ]
     y_ln = 0.380
@@ -1936,12 +1936,12 @@ def draw_rift_formalgen_and_lean_panel(ax) -> None:
         (" 1", "import Principia   open Principia", "#085846"),
         (" 2", "-- 1) 5,715 out-of-codomain LLM compositions blocked BEFORE simulation:", "#88281F"),
         (" 3", "--    e.g. NaturalReedRigidity [50, 4000] overflow 5270 > 4000 -> SAFE-BLOCKED", "#88281F"),
-        (" 4", "def Map_endo_laminate_asm_1ed19f9d :", "#085846"),
+        (" 4", "def Map_endo_laminate_join :", "#085846"),
         (" 5", "    PhysMap (PhysMap.prodObj Obj_raw_rig_kNm2 Obj_endo_cool_W) Obj_comp_rig_kNm2 where", "#085846"),
         (" 6", "  fn := fun p => 1 * p.1 + 2 * p.2", "#1C2833"),
         (" 7", "  preserves := by intro p hp; simp [PhysMap.prodObj, ...] at *; try omega", "#1F618D"),
         (" 8", "def composedMechanism : PhysMap Obj_temp_K Obj_comp_rig_kNm2 :=", "#085846"),
-        (" 9", "  PhysMap.addition wire_0_w0 wire_1_xdon_0_w0 Map_endo_laminate_asm_1ed19f9d", "#1C2833"),
+        (" 9", "  PhysMap.addition wire_0_w0 wire_1_xdon_0_w0 Map_endo_laminate_join", "#1C2833"),
         ("10", "theorem behavioral_response_claim : composedMechanism.fn 1150 >= 2400 := by decide", "#117A65"),
     ]
     y_line = 0.415

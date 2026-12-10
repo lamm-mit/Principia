@@ -526,12 +526,12 @@ def draw_full_height_formalgen_and_lean_panel(ax, panel_letter: str = "e") -> No
 
     code_lines = [
         (" 1", "import Principia   open Principia   -- verbatim kernel-verified statements:", "#085846"),
-        (" 2", "def Map_bragg_collimator_asm_643b6d0d :", "#085846"),
+        (" 2", "def Map_bragg_collimator_join :", "#085846"),
         (" 3", "    PhysMap (PhysMap.prodObj Obj_endo_cool_W Obj_raw_irrad_Wm2) Obj_laser_irrad_Wm2 where", "#085846"),
         (" 4", "  fn := fun p => 1 * p.1 + 1 * p.2   -- Noether-117 (f_R=x+y) & Lyra-065 (f_R=x+0y)", "#1C2833"),
         (" 5", "  preserves := by intro p hp; simp [PhysMap.prodObj, ...] at *; try omega", "#1F618D"),
         (" 6", "def composedMechanism : PhysMap Obj_temp_K Obj_laser_irrad_Wm2 :=", "#085846"),
-        (" 7", "  PhysMap.addition wire_0_w0 wire_2_xdon_0_w0 Map_bragg_collimator_asm_643b6d0d", "#1C2833"),
+        (" 7", "  PhysMap.addition wire_0_w0 wire_2_xdon_0_w0 Map_bragg_collimator_join", "#1C2833"),
         (" 8", "theorem behavioral_response_claim : composedMechanism.fn 1150 >= 520 := by decide", "#117A65"),
         (" 9", "#print axioms behavioral_response_claim  -- [propext, Classical.choice, Quot.sound] (0 sorryAx)", "#566573"),
     ]

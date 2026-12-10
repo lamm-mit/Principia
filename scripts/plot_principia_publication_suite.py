@@ -30,6 +30,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection, PatchCollection
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Wedge
+from matplotlib.path import Path as MplPath
 import numpy as np
 
 plt.rcParams.update({
@@ -928,6 +929,34 @@ def render_fig1_focused_comparison(arms_512: dict[str, dict], arms_160: dict[str
 # FIGURE 2 (Paper Fig. 3): `Fig_Principia_Deep512_ZeroSpoiler_Dynamics.{png,pdf}`
 # ==============================================================================
 
+def draw_port_wire(ax, x0: float, y0: float, x1: float, y1: float, color: str, lw: float = 1.35) -> None:
+    """Draws a clean horizontal-tangent cubic-Bezier port wire stopping strictly outside box borders."""
+    if abs(y1 - y0) < 1e-4:
+        ax.add_patch(FancyArrowPatch(
+            posA=(x0, y0), posB=(x1, y1),
+            arrowstyle="-|>,head_length=4.4,head_width=2.5",
+            shrinkA=0.0, shrinkB=0.0,
+            color=color, lw=lw, zorder=5,
+        ))
+        return
+    lead = min(0.008, 0.22 * max(0.01, x1 - x0))
+    xb = x1 - lead
+    c1x = x0 + 0.52 * (xb - x0)
+    c2x = xb - 0.52 * (xb - x0)
+    ts = np.linspace(0.0, 1.0, 36)
+    omt = 1.0 - ts
+    xs = (omt ** 3) * x0 + 3.0 * (omt ** 2) * ts * c1x + 3.0 * omt * (ts ** 2) * c2x + (ts ** 3) * xb
+    ys = (omt ** 3) * y0 + 3.0 * (omt ** 2) * ts * y0 + 3.0 * omt * (ts ** 2) * y1 + (ts ** 3) * y1
+    verts = np.vstack([np.column_stack([xs, ys]), [[x1, y1]]])
+    codes = [MplPath.MOVETO] + [MplPath.LINETO] * (len(verts) - 1)
+    ax.add_patch(FancyArrowPatch(
+        path=MplPath(verts, codes),
+        arrowstyle="-|>,head_length=4.4,head_width=2.5",
+        shrinkA=0.0, shrinkB=0.0,
+        color=color, lw=lw, zorder=5,
+    ))
+
+
 def draw_cavern_relay_formalgen_panel(ax) -> None:
     """Renders the two recorded Zone-3 optical relay discoveries (`Noether-117` t=296 & `Lyra-065` t=501) + Lean 4.36 gate."""
     ax.set_xlim(0.0, 1.0)
@@ -952,45 +981,45 @@ def draw_cavern_relay_formalgen_panel(ax) -> None:
     )
 
     ax.add_patch(FancyBboxPatch(
-        (0.025, 0.690), 0.145, 0.125,
-        boxstyle="round,pad=0.006,rounding_size=0.014",
+        (0.022, 0.684), 0.142, 0.136,
+        boxstyle="round,pad=0.0,rounding_size=0.014",
         fc="#EEF4F8", ec="#5D6D7E", lw=1.1, zorder=3,
     ))
-    ax.text(0.0975, 0.772, "ThermalEnv_K", ha="center", va="center", fontsize=7.4, fontweight="bold", color="#1C2833", zorder=4)
-    ax.text(0.0975, 0.725, "SI [0,0,0,2,0,0]\n[250, 1300] K", ha="center", va="center", fontsize=6.45, color="#34495E", zorder=4)
+    ax.text(0.093, 0.776, "ThermalEnv_K", ha="center", va="center", fontsize=7.4, fontweight="bold", color="#1C2833", zorder=4)
+    ax.text(0.093, 0.726, "SI [0,0,0,2,0,0]\n[250, 1300] K", ha="center", va="center", fontsize=6.45, color="#34495E", zorder=4)
 
     ax.add_patch(FancyBboxPatch(
-        (0.220, 0.790), 0.305, 0.110,
-        boxstyle="round,pad=0.006,rounding_size=0.014",
+        (0.214, 0.786), 0.334, 0.122,
+        boxstyle="round,pad=0.0,rounding_size=0.014",
         fc="#E8F6F3", ec="#117A65", lw=1.3, zorder=3,
     ))
-    ax.text(0.3725, 0.865, "Kept: EndothermicSaltTranspire", ha="center", va="center", fontsize=7.3, fontweight="bold", color="#085846", zorder=4)
-    ax.text(0.3725, 0.818, "Lyra-049 · f_R(490) = 768.8 W\nScales [470, 1520] wire into [50, 5000] codomain", ha="center", va="center", fontsize=6.25, color="#1C2833", zorder=4)
+    ax.text(0.381, 0.870, "Kept: EndothermicSaltTranspire", ha="center", va="center", fontsize=7.3, fontweight="bold", color="#085846", zorder=4)
+    ax.text(0.381, 0.821, "Lyra-049 · f_R(490) = 768.8 W\nScales [470, 1520] wire into [50, 5000] codomain", ha="center", va="center", fontsize=6.25, color="#1C2833", zorder=4)
 
     ax.add_patch(FancyBboxPatch(
-        (0.215, 0.595), 0.145, 0.110,
-        boxstyle="round,pad=0.006,rounding_size=0.014",
+        (0.214, 0.588), 0.138, 0.122,
+        boxstyle="round,pad=0.0,rounding_size=0.014",
         fc="#FCF3CF", ec="#D68910", lw=1.25, zorder=3,
     ))
-    ax.text(0.2875, 0.670, "SpectralAdapter", ha="center", va="center", fontsize=7.0, fontweight="bold", color="#7E5109", zorder=4)
-    ax.text(0.2875, 0.623, "$\\lambda_0 = 490$ nm\n[400, 700] nm", ha="center", va="center", fontsize=6.35, color="#1C2833", zorder=4)
+    ax.text(0.283, 0.672, "SpectralAdapter", ha="center", va="center", fontsize=7.0, fontweight="bold", color="#7E5109", zorder=4)
+    ax.text(0.283, 0.623, "$\\lambda_0 = 490$ nm\n[400, 700] nm", ha="center", va="center", fontsize=6.35, color="#1C2833", zorder=4)
 
     ax.add_patch(FancyBboxPatch(
-        (0.388, 0.595), 0.165, 0.110,
-        boxstyle="round,pad=0.006,rounding_size=0.014",
+        (0.390, 0.588), 0.158, 0.122,
+        boxstyle="round,pad=0.0,rounding_size=0.014",
         fc="#FEF9E7", ec="#D4AC0D", lw=1.3, zorder=3,
     ))
-    ax.text(0.4705, 0.670, "Donor: BiolumSpore", ha="center", va="center", fontsize=7.05, fontweight="bold", color="#9A7D0A", zorder=4)
-    ax.text(0.4705, 0.623, "f_R(490) = 171.8\nLean: x − 350", ha="center", va="center", fontsize=6.35, color="#1C2833", zorder=4)
+    ax.text(0.469, 0.672, "Donor: BiolumSpore", ha="center", va="center", fontsize=7.05, fontweight="bold", color="#9A7D0A", zorder=4)
+    ax.text(0.469, 0.623, "f_R(490) = 171.8\nLean: x − 350", ha="center", va="center", fontsize=6.35, color="#1C2833", zorder=4)
 
     ax.add_patch(FancyBboxPatch(
-        (0.585, 0.672), 0.232, 0.158,
-        boxstyle="round,pad=0.006,rounding_size=0.014",
+        (0.598, 0.666), 0.218, 0.170,
+        boxstyle="round,pad=0.0,rounding_size=0.014",
         fc="#FCF3CF", ec="#D68910", lw=1.45, zorder=3,
     ))
-    ax.text(0.701, 0.798, "Join: BraggCollimator (N=13)", ha="center", va="center", fontsize=7.0, fontweight="bold", color="#7E5109", zorder=4)
+    ax.text(0.707, 0.804, "Join: BraggCollimator (N=13)", ha="center", va="center", fontsize=7.0, fontweight="bold", color="#7E5109", zorder=4)
     ax.text(
-        0.701, 0.726,
+        0.707, 0.728,
         "Both Lean f_Z: 1*p.1 + 1*p.2\n"
         "Pers f_R: x+y = 940.6 (0.004% err)\n"
         "Dual f_R: x+0y = 768.8 (18.26% err)",
@@ -998,28 +1027,23 @@ def draw_cavern_relay_formalgen_panel(ax) -> None:
     )
 
     ax.add_patch(FancyBboxPatch(
-        (0.848, 0.690), 0.130, 0.125,
-        boxstyle="round,pad=0.006,rounding_size=0.014",
+        (0.854, 0.684), 0.126, 0.136,
+        boxstyle="round,pad=0.0,rounding_size=0.014",
         fc="#E8F8F5", ec="#085846", lw=1.35, zorder=3,
     ))
-    ax.text(0.913, 0.775, "CollimatedBeam", ha="center", va="center", fontsize=7.05, fontweight="bold", color="#085846", zorder=4)
-    ax.text(0.913, 0.725, "[50, 5000] W/m²\nSim: 940.56 W/m²", ha="center", va="center", fontsize=6.25, color="#1C2833", zorder=4)
+    ax.text(0.917, 0.778, "CollimatedBeam", ha="center", va="center", fontsize=7.05, fontweight="bold", color="#085846", zorder=4)
+    ax.text(0.917, 0.726, "[50, 5000] W/m²\nSim: 940.56 W/m²", ha="center", va="center", fontsize=6.25, color="#1C2833", zorder=4)
 
     wires = [
-        ((0.172, 0.770), (0.217, 0.842), "#5D6D7E", 0.12),
-        ((0.172, 0.730), (0.212, 0.652), "#5D6D7E", -0.12),
-        ((0.362, 0.650), (0.386, 0.650), "#B7950B", 0.0),
-        ((0.528, 0.842), (0.582, 0.778), "#117A65", -0.10),
-        ((0.556, 0.650), (0.582, 0.724), "#B7950B", 0.10),
-        ((0.820, 0.752), (0.845, 0.752), "#085846", 0.0),
+        (0.170, 0.776, 0.208, 0.847, "#5D6D7E"),
+        (0.170, 0.728, 0.208, 0.649, "#5D6D7E"),
+        (0.358, 0.649, 0.384, 0.649, "#B7950B"),
+        (0.554, 0.847, 0.592, 0.784, "#117A65"),
+        (0.554, 0.649, 0.592, 0.718, "#B7950B"),
+        (0.822, 0.751, 0.848, 0.751, "#085846"),
     ]
-    for pA, pB, wcol, rad_v in wires:
-        ax.add_patch(FancyArrowPatch(
-            posA=pA, posB=pB,
-            connectionstyle=f"arc3,rad={rad_v}",
-            arrowstyle="-|>,head_length=4.4,head_width=2.6",
-            color=wcol, lw=1.3, zorder=5,
-        ))
+    for x0, y0, x1, y1, wcol in wires:
+        draw_port_wire(ax, x0, y0, x1, y1, wcol, lw=1.30)
 
     swatches = [
         (0.06, "#E8F6F3", "#117A65", "Kept recipient (green: Rift)"),
@@ -1042,7 +1066,7 @@ def draw_cavern_relay_formalgen_panel(ax) -> None:
     ))
     ax.text(
         0.025, 0.441,
-        "Statement-locked Lean 4.36.0 · SHA dec73fa33a19c1ad (t=296) & 3053d98c1847eb8a (t=501)",
+        "Machine-checked Lean 4.36.0 gate · Noether-117 (t=296) & Lyra-065 (t=501)",
         fontsize=7.55, fontfamily="monospace", color="#2C3E50", va="center", zorder=3,
     )
 
@@ -1834,59 +1858,54 @@ def draw_rift_formalgen_and_lean_panel(ax) -> None:
     )
 
     ax.add_patch(FancyBboxPatch(
-        (0.03, 0.705), 0.165, 0.115,
-        boxstyle="round,pad=0.008,rounding_size=0.015",
+        (0.026, 0.698), 0.162, 0.130,
+        boxstyle="round,pad=0.0,rounding_size=0.015",
         fc="#EEF4F8", ec="#5D6D7E", lw=1.1, zorder=3,
     ))
-    ax.text(0.1125, 0.778, "ThermalEnv_K", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#1C2833", zorder=4)
-    ax.text(0.1125, 0.735, "SI [0,0,0,2,0,0]\n[250, 1300] K", ha="center", va="center", fontsize=6.7, color="#34495E", zorder=4)
+    ax.text(0.107, 0.784, "ThermalEnv_K", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#1C2833", zorder=4)
+    ax.text(0.107, 0.738, "SI [0,0,0,2,0,0]\n[250, 1300] K", ha="center", va="center", fontsize=6.7, color="#34495E", zorder=4)
 
     ax.add_patch(FancyBboxPatch(
-        (0.255, 0.800), 0.255, 0.105,
-        boxstyle="round,pad=0.008,rounding_size=0.015",
+        (0.254, 0.794), 0.254, 0.120,
+        boxstyle="round,pad=0.0,rounding_size=0.015",
         fc="#E8F6F3", ec="#117A65", lw=1.35, zorder=3,
     ))
-    ax.text(0.3825, 0.870, "Kept: RadialGradedReed", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#085846", zorder=4)
-    ax.text(0.3825, 0.826, "Lyra-001 · max(120, 2150−1.45T)\nSI → [6,2,−4,0,0,0] (kN·m²)", ha="center", va="center", fontsize=6.55, color="#1C2833", zorder=4)
+    ax.text(0.381, 0.876, "Kept: RadialGradedReed", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#085846", zorder=4)
+    ax.text(0.381, 0.830, "Lyra-001 · max(120, 2150−1.45T)\nSI → [6,2,−4,0,0,0] (kN·m²)", ha="center", va="center", fontsize=6.55, color="#1C2833", zorder=4)
 
     ax.add_patch(FancyBboxPatch(
-        (0.255, 0.605), 0.255, 0.105,
-        boxstyle="round,pad=0.008,rounding_size=0.015",
+        (0.254, 0.598), 0.254, 0.120,
+        boxstyle="round,pad=0.0,rounding_size=0.015",
         fc="#FEF9E7", ec="#D4AC0D", lw=1.35, zorder=3,
     ))
-    ax.text(0.3825, 0.675, "Donor: EndothermicSalt", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#9A7D0A", zorder=4)
-    ax.text(0.3825, 0.631, "Lyra-049 · 1.12T + 220 W\nSI → [4,2,−6,0,0,0] (Sink W)", ha="center", va="center", fontsize=6.55, color="#1C2833", zorder=4)
+    ax.text(0.381, 0.680, "Donor: EndothermicSalt", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#9A7D0A", zorder=4)
+    ax.text(0.381, 0.634, "Lyra-049 · 1.12T + 220 W\nSI → [4,2,−6,0,0,0] (Sink W)", ha="center", va="center", fontsize=6.55, color="#1C2833", zorder=4)
 
     ax.add_patch(FancyBboxPatch(
-        (0.570, 0.700), 0.215, 0.125,
-        boxstyle="round,pad=0.008,rounding_size=0.015",
+        (0.574, 0.692), 0.214, 0.142,
+        boxstyle="round,pad=0.0,rounding_size=0.015",
         fc="#FCF3CF", ec="#D68910", lw=1.45, zorder=3,
     ))
-    ax.text(0.6775, 0.785, "Join: EndoLaminate", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#7E5109", zorder=4)
-    ax.text(0.6775, 0.734, "Real: $1.5\\,B_0 + 2.0\\,Q_s$ (θ=30°)\nInt Surrogate: 1*p.1 + 2*p.2", ha="center", va="center", fontsize=6.4, color="#1C2833", zorder=4)
+    ax.text(0.681, 0.792, "Join: EndoLaminate", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#7E5109", zorder=4)
+    ax.text(0.681, 0.738, "Real: $1.5\\,B_0 + 2.0\\,Q_s$ (θ=30°)\nInt Surrogate: 1*p.1 + 2*p.2", ha="center", va="center", fontsize=6.4, color="#1C2833", zorder=4)
 
     ax.add_patch(FancyBboxPatch(
-        (0.835, 0.705), 0.140, 0.115,
-        boxstyle="round,pad=0.008,rounding_size=0.015",
+        (0.840, 0.698), 0.136, 0.130,
+        boxstyle="round,pad=0.0,rounding_size=0.015",
         fc="#E8F8F5", ec="#085846", lw=1.35, zorder=3,
     ))
-    ax.text(0.905, 0.780, "CompRigidity", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#085846", zorder=4)
-    ax.text(0.905, 0.735, "[150, 15000]\n80-it: 3,287 kN·m²", ha="center", va="center", fontsize=6.45, color="#1C2833", zorder=4)
+    ax.text(0.908, 0.786, "CompRigidity", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#085846", zorder=4)
+    ax.text(0.908, 0.738, "[150, 15000]\n80-it: 3,287 kN·m²", ha="center", va="center", fontsize=6.45, color="#1C2833", zorder=4)
 
     wire_specs = [
-        ((0.198, 0.775), (0.252, 0.848), "#5D6D7E", 0.14),
-        ((0.198, 0.745), (0.252, 0.660), "#5D6D7E", -0.14),
-        ((0.513, 0.850), (0.567, 0.782), "#117A65", -0.12),
-        ((0.513, 0.658), (0.567, 0.740), "#B7950B", 0.12),
-        ((0.788, 0.762), (0.832, 0.762), "#085846", 0.0),
+        (0.195, 0.786, 0.247, 0.854, "#5D6D7E"),
+        (0.195, 0.740, 0.247, 0.658, "#5D6D7E"),
+        (0.515, 0.854, 0.567, 0.792, "#117A65"),
+        (0.515, 0.658, 0.567, 0.734, "#B7950B"),
+        (0.795, 0.763, 0.833, 0.763, "#085846"),
     ]
-    for pA, pB, wcol, rad_v in wire_specs:
-        ax.add_patch(FancyArrowPatch(
-            posA=pA, posB=pB,
-            connectionstyle=f"arc3,rad={rad_v}",
-            arrowstyle="-|>,head_length=4.6,head_width=2.7",
-            color=wcol, lw=1.35, zorder=5,
-        ))
+    for x0, y0, x1, y1, wcol in wire_specs:
+        draw_port_wire(ax, x0, y0, x1, y1, wcol, lw=1.35)
 
     swatch_items = [
         (0.16, "#E8F6F3", "#117A65", "Kept recipient (green)"),
@@ -1909,7 +1928,7 @@ def draw_rift_formalgen_and_lean_panel(ax) -> None:
     ))
     ax.text(
         0.03, 0.471,
-        "Statement-locked Lean 4.36.0 gate · SHA-256 dcddb1eb34062457",
+        "Machine-checked Lean 4.36.0 gate · Orion-151 (comp_rift_t10_p150)",
         fontsize=8.0, fontfamily="monospace", color="#2C3E50", va="center", zorder=3,
     )
 

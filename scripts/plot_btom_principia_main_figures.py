@@ -167,7 +167,7 @@ def render_btom_main1_world_and_scorecard(
         ),
         (
             "Siloed 256 Personal LoRAs (No Shared Trunk)",
-            f"Campaign II (512t, 7.72 h)  |  Era 3/5 (t=296, 0.004% pred err), $N_{{\\mathrm{{eff}}}}^W$={m5['neff']:.1f}, −32.6% Proofs",
+            f"Campaign II (512t, 7.72 h)  |  Era 3/5 (t=296, 0.004% pred err), $N_{{\\mathrm{{eff}}}}^W$={m5['neff']:.1f}, −32.6% Verif.",
             [1, 1, 1, 0, 1, 0.5], m5, "#CA6F1E", False,
         ),
         (
@@ -177,7 +177,7 @@ def render_btom_main1_world_and_scorecard(
         ),
         (
             "Dual-LoRA Without Lean 4 Gate (160t Control)",
-            "Campaign I (160 Ticks, 0.64 h)  |  Verification Disabled (0 Certified), Unverified Trunk, Era 1/5",
+            "Campaign I (160 Ticks, 0.64 h)  |  Verification Disabled (0 Verified), Unverified Trunk, Era 1/5",
             [1, 0, 0.5, 1, 1, 0], m2, "#2471A3", False,
         ),
         (
@@ -272,7 +272,7 @@ def render_btom_main1_world_and_scorecard(
 
     ax_chk.text(
         -6.55, y_coords[0] + 0.60,
-        "DUAL-ORACLE CO-EVOLUTION — 1,947 Certified Proofs (199.6/h; 4.61× Total / 2.03× Hourly vs. Frozen RAG; N = 256)",
+        "DUAL-ORACLE CO-EVOLUTION — 1,947 Formal Verifications (199.6/h; 4.61× Total / 2.03× Hourly vs. Frozen RAG; N = 256)",
         fontsize=8.1, fontweight="bold", color="#085846", clip_on=False,
     )
     ax_chk.text(
@@ -355,10 +355,10 @@ def render_btom_main1_world_and_scorecard(
     ax_sp.spines["right"].set_visible(False)
     ax_sp.spines["left"].set_color("#BDC3C7")
     ax_sp.grid(True, axis="x", alpha=0.25, ls="--")
-    ax_sp.set_xlabel("Certified Lean 4.36.0 Proofs (↑ longer = better)", fontsize=8.35, fontweight="bold")
+    ax_sp.set_xlabel("Successful Lean 4.36 Formal Verifications (↑)", fontsize=8.3, fontweight="bold")
     ax_sp.legend(
         [h_lean_bar, h_neff_mk],
-        ["Bar: Machine-Checked Lean 4.36 Proofs", "Diamond: Bilinear Weight Modes $N_{\\mathrm{eff}}^W$ (×20)"],
+        ["Bar: Successful Lean 4.36 Verifications", "Diamond: Bilinear Weight Modes $N_{\\mathrm{eff}}^W$ (×20)"],
         loc="lower left", bbox_to_anchor=(0.01, 1.01), ncol=1, fontsize=7.1, frameon=False,
         handlelength=1.35, labelspacing=0.20,
     )
@@ -383,13 +383,13 @@ def render_btom_main1_world_and_scorecard(
     ax_sc.spines["right"].set_visible(False)
     ax_sc.spines["left"].set_color("#BDC3C7")
     ax_sc.grid(True, axis="x", alpha=0.25, ls="--")
-    ax_sc.set_xlabel("Certified Proofs per GPU-Hour [/h] (↑)", fontsize=8.3, fontweight="bold")
+    ax_sc.set_xlabel("Formal Verifications per GPU-Hour [/h] (↑)", fontsize=8.1, fontweight="bold")
 
     y_hdr = 0.502
     fig.text(0.312, y_hdr, "c  Principia Mechanisms", fontsize=10.6, fontweight="bold", color="#1C2833")
     fig.text(0.518, y_hdr, "d  Autocatalytic Yield ($R_d$, ↑)", fontsize=10.6, fontweight="bold", color="#1C2833")
-    fig.text(0.678, y_hdr, "e  Certified Proofs & Modes (↑)", fontsize=10.6, fontweight="bold", color="#1C2833")
-    fig.text(0.848, y_hdr, "f  Proofs / GPU-Hour (↑)", fontsize=10.6, fontweight="bold", color="#1C2833")
+    fig.text(0.678, y_hdr, "e  Formal Verifications & Modes (↑)", fontsize=10.4, fontweight="bold", color="#1C2833")
+    fig.text(0.848, y_hdr, "f  Verifications / Hour (↑)", fontsize=10.4, fontweight="bold", color="#1C2833")
 
     h_k1 = plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#0E6E58", markersize=8.8, label="Enabled")
     h_k2 = plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#D4AC0D", markersize=8.8, label="Partial (unconsolidated)")
@@ -520,8 +520,8 @@ def draw_full_height_formalgen_and_lean_panel(ax, panel_letter: str = "e") -> No
     ))
     ax.text(
         0.024, 0.456,
-        "Machine-checked Lean 4.36.0 certificate · Noether-117 (t=296) & Lyra-065 (t=501)",
-        fontsize=7.75, fontfamily="monospace", color="#2C3E50", va="center", zorder=3,
+        "Machine-checked Lean 4.36.0 integer-surrogate verification · Noether-117 (t=296) & Lyra-065 (t=501)",
+        fontsize=7.4, fontfamily="monospace", color="#2C3E50", va="center", zorder=3,
     )
 
     code_lines = [
@@ -548,7 +548,7 @@ def draw_full_height_formalgen_and_lean_panel(ax, panel_letter: str = "e") -> No
     ))
     ax.text(
         0.50, 0.039,
-        "Lean 4.36.0 certified (0 sorryAx) | Dual-LoRA: 1,947 proofs (18.26% err) | Personal: t=296 (0.0040% err)",
+        "Lean 4.36.0 verified (0 sorryAx) | Dual: 1,947 verifications (18.26% err) | Personal: t=296 (0.0040% err)",
         ha="center", va="center", fontsize=7.15, fontfamily="monospace", fontweight="bold", color="#085846", zorder=3,
     )
 
@@ -596,7 +596,7 @@ def render_btom_main2_coevolution_and_formal_physics(
     ax_a.annotate("t=10: Orion-151\nEra-2 Viaduct ($U_\\perp$)", xy=(16, 103), xytext=(32, 440), fontsize=6.7, fontweight="bold", color="#1C2833", bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="#BDC3C7", alpha=0.93), arrowprops=dict(arrowstyle="->", color="#1C2833", lw=0.9), zorder=7)
     ax_a.annotate("t=162: Galileo-032\nBragg=14 Blowout Probe", xy=(162, 435), xytext=(108, 1140), fontsize=6.65, fontweight="bold", color="#88281F", bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="#E6B0AA", alpha=0.93), arrowprops=dict(arrowstyle="->", color="#88281F", lw=0.9), zorder=7)
     ax_a.annotate("t=296: Noether-117 (Personal)\n$x+y \\to 940.6$ W/m² (0.004% err)", xy=(296, 730), xytext=(252, 280), fontsize=6.45, fontweight="bold", color="#CA6F1E", bbox=dict(boxstyle="round,pad=0.15", fc="#FEF9E7", ec="#F5B041", alpha=0.95), arrowprops=dict(arrowstyle="->", color="#CA6F1E", lw=0.95), zorder=7)
-    ax_a.annotate("t=501: Lyra-065 (Dual, +48.4% Proofs)\n$x+0y \\to 768.8$ W/m² (18.26% err)", xy=(501, 1912), xytext=(184, 1730), fontsize=6.55, fontweight="bold", color="#085846", bbox=dict(boxstyle="round,pad=0.15", fc="#E8F8F5", ec="#76D7C4", alpha=0.95), arrowprops=dict(arrowstyle="->", color="#085846", lw=1.0), zorder=7)
+    ax_a.annotate("t=501: Lyra-065 (Dual, +48.4% Verif.)\n$x+0y \\to 768.8$ W/m² (18.26% err)", xy=(501, 1912), xytext=(184, 1730), fontsize=6.55, fontweight="bold", color="#085846", bbox=dict(boxstyle="round,pad=0.15", fc="#E8F8F5", ec="#76D7C4", alpha=0.95), arrowprops=dict(arrowstyle="->", color="#085846", lw=1.0), zorder=7)
 
     ax_a.set_xlim(0, 522)
     ax_a.set_ylim(0, 2120)
@@ -604,9 +604,9 @@ def render_btom_main2_coevolution_and_formal_physics(
     ax_a.spines["right"].set_visible(False)
     ax_a.grid(True, alpha=0.22, ls="--")
     ax_a.set_xlabel("Principia Discovery Tick $t$  (32 Full 256-Player Rounds)", fontsize=8.4)
-    ax_a.set_ylabel("Cumulative Certified Lean 4.36 Proofs", fontsize=8.6)
+    ax_a.set_ylabel("Cumulative Lean 4.36 Formal Verifications", fontsize=8.5)
     ax_a.legend(loc="upper left", fontsize=6.85, frameon=True, facecolor="white", framealpha=0.94, edgecolor="#D5D8DC")
-    ax_a.set_title("a  Cumulative Theorem Synthesis (3.33M Tokens)", loc="left", fontsize=10.2, fontweight="bold", pad=6)
+    ax_a.set_title("a  Cumulative Formal Verifications (3.33M Tokens)", loc="left", fontsize=10.0, fontweight="bold", pad=6)
 
     # --- Panel b: Zero-Spoiler Formal Codomain Learning Curve ---
     ax_b = fig.add_subplot(gs_top[0, 1])

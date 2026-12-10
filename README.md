@@ -57,6 +57,20 @@
 
 ---
 
+## 512-Tick Co-Evolution & Multiphysics Dynamics
+
+<p align="center">
+  <img src="figures/Anim_Principia_Multiplex_and_FormalDynamics_512t.gif" width="98%" alt="512-Tick Live 256-Agent Multiplex Discovery Society & 3-Arm Co-Evolution Dynamics"/>
+</p>
+
+<p align="center">
+  <img src="figures/Anim_Principia_Dendrogram_and_Multiphysics_512t.gif" width="98%" alt="512-Tick Curriculum-Free Circular LoRA Weight Dendrogram, FormalGen String Diagrams & Multiphysics Simulators"/>
+</p>
+
+*(Full 1080p H.264 MP4s: [`Anim_Principia_Multiplex_and_FormalDynamics_512t.mp4`](figures/Anim_Principia_Multiplex_and_FormalDynamics_512t.mp4) · [`Anim_Principia_Dendrogram_and_Multiphysics_512t.mp4`](figures/Anim_Principia_Dendrogram_and_Multiphysics_512t.mp4))*
+
+---
+
 ## Publication Figure Suite
 
 <p align="center">
